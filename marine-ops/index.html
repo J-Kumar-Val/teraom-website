@@ -209,6 +209,7 @@ a{color:#8fd3ff}
   <div id="tabs" role="tablist">
     <button role="tab" aria-selected="true" data-p="pSite">Site forecast</button>
     <button role="tab" aria-selected="false" data-p="pMission">Mission plan</button>
+    <button role="tab" aria-selected="false" data-p="pRep">Reports</button>
     <button role="tab" aria-selected="false" data-p="pAssets">Assets</button>
     <button role="tab" aria-selected="false" data-p="pJourney">Crew journey</button>
     <button role="tab" aria-selected="false" data-p="pTrip">Trip &amp; expenses</button>
@@ -269,6 +270,33 @@ a{color:#8fd3ff}
 
       <section class="card pane" id="pMission" hidden aria-labelledby="mh"><h2 id="mh">Mission plan</h2><p style="margin:0">Departure port, transit, time on site and return, checked hour by hour against the operation limits.</p><div id="mout"></div></section>
 
+      <section class="card pane" id="pRep" hidden aria-labelledby="rph2">
+        <h2 id="rph2">Reports and data export</h2>
+        <p style="margin:0">Compare past, present and forecast conditions at any site, then print or download the report.</p>
+        <label class="f" for="rploc">Location</label><select class="f" id="rploc"></select>
+        <div class="lims"><div><label class="f" for="rplat">Latitude (°, WGS 84)</label><input class="f" id="rplat" type="number" step="0.001" inputmode="decimal"></div><div><label class="f" for="rplon">Longitude (°)</label><input class="f" id="rplon" type="number" step="0.001" inputmode="decimal"></div></div>
+        <label class="f" for="rpp">Parameter</label><select class="f" id="rpp"></select>
+        <fieldset style="border:1px solid var(--line);border-radius:10px;padding:6px 12px;margin:12px 0 0"><legend class="note" style="padding:0 6px">Periods (choose any)</legend>
+          <label class="chk"><input type="checkbox" id="rph" checked> <span><b>Historic</b> · reanalysis <select id="rphr" aria-label="Historic range" style="margin-left:6px;padding:4px;border-radius:6px;border:1px solid var(--line);background:var(--deep)"><option value="30">last 30 days</option><option value="365">last 12 months</option><option value="730" selected>last 24 months</option><option value="3650">last 10 years</option></select></span></label>
+          <label class="chk"><input type="checkbox" id="rpn" checked> <span><b>Present</b> · month to date</span></label>
+          <label class="chk"><input type="checkbox" id="rpf" checked> <span><b>Forecast</b> · next 10 to 16 days, with model spread</span></label>
+        </fieldset>
+        <label class="chk"><input type="checkbox" id="rptr"> <span>Show trend and how the present compares with past years</span></label>
+        <label class="chk"><input type="checkbox" id="rplim" checked> <span>Show the operating limit from Operation &amp; limits</span></label>
+        <div class="row"><button class="btn p" id="rpgo" type="button">Build report</button><span class="note" id="rpmsg" role="status"></span></div>
+        <div id="rpout" hidden>
+          <p id="rpstatus" style="margin:12px 0 4px"></p>
+          <canvas id="rpc" role="img" aria-label="Chart of the selected parameter for the chosen periods" style="width:100%;height:340px;display:block;border-radius:10px"></canvas>
+          <p class="note" id="rpsrc"></p>
+          <div id="rpsum"></div>
+          <p id="rptrend" hidden style="background:var(--deep);border-radius:10px;padding:10px"></p>
+          <details id="rptab"></details>
+          <h3>Print and download</h3>
+          <div class="row"><button class="btn p" data-rps="pdf" type="button">PDF</button><button class="btn" data-rps="docx" type="button">Word</button><button class="btn" data-rps="xlsx" type="button">Excel</button><button class="btn" data-rps="csv" type="button">CSV</button><button class="btn" data-rps="json" type="button">JSON</button><button class="btn" data-rps="png" type="button">Chart image</button><button class="btn" id="rpprint" type="button">Print</button></div>
+          <p class="note">Every file carries the report ID, location, parameter, periods, data sources, data status and "Prepared by TERAOM Limited".</p>
+        </div>
+      </section>
+
       <section class="card pane" id="pAssets" hidden aria-labelledby="ash">
         <h2 id="ash">Assets</h2>
         <div id="acard"></div>
@@ -304,6 +332,21 @@ a{color:#8fd3ff}
         <div id="rsout"></div>
         <div class="row"><button class="btn" id="rsfind" type="button">Find stations and toilets along the route</button><label class="chk" style="margin:0"><input type="checkbox" id="rauto"> <span>Auto update during the drive</span></label></div>
         <p class="note" id="rsmsg" role="status"></p>
+        <h3>Public transport: train stations, bus stops and the port</h3>
+        <p class="note" style="margin:0">Stations and stops near your start point and the port, with routes and journey planners.</p>
+        <div class="row"><button class="btn" id="ptfind" type="button">Find stations, stops and terminals</button></div>
+        <p class="note" id="ptmsg" role="status"></p>
+        <div id="ptout"></div>
+        <h3>Travel carbon: compare ways to get there</h3>
+        <div class="lims">
+          <div><label class="f" for="tcfuel">Your car</label><select class="f" id="tcfuel"><option value="petrol">Petrol</option><option value="diesel">Diesel</option><option value="hybrid">Hybrid</option><option value="ev">Battery electric</option></select></div>
+          <div><label class="f" for="tcocc">People in the car</label><input class="f" id="tcocc" type="number" min="1" max="8" step="1" value="1"></div>
+        </div>
+        <label class="chk"><input type="checkbox" id="tcrt" checked> <span>Include the return journey</span></label>
+        <div id="tcout"></div>
+        <h3>Carbon credits and the UN Sustainable Development Goals</h3>
+        <div id="ofout"></div>
+        <details style="margin-top:8px"><summary>Choose UN goals to focus on</summary><div id="ofsdg" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0 10px"></div></details>
         <div class="row"><button class="btn p" id="j2trip" type="button">Open trip itinerary, bookings and expenses</button></div>
         <h3>Share this journey</h3>
         <p class="note" style="margin:0">Off by default. Your home address is never shared, only the start town or area.</p>
@@ -605,7 +648,7 @@ const t0=new Date();t0.setMinutes(0,0,0);
 const fmtT=h=>new Date(t0.getTime()+Math.round(h*12)/12*3600e3).toLocaleString('en-GB',{weekday:'short',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'UTC'})+' UTC';
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let COAST50=null,COAST110=null,ISL=[];
-const OMB=k=>CONFIG.OM_PROXY?`${CONFIG.OM_PROXY}/${k}`:{marine:'https://marine-api.open-meteo.com',forecast:'https://api.open-meteo.com',aq:'https://air-quality-api.open-meteo.com'}[k];
+const OMB=k=>CONFIG.OM_PROXY?`${CONFIG.OM_PROXY}/${k}`:{marine:'https://marine-api.open-meteo.com',forecast:'https://api.open-meteo.com',aq:'https://air-quality-api.open-meteo.com',archive:'https://archive-api.open-meteo.com'}[k];
 const RG=(n,bbox,step,o={})=>{const [W,E,S,N]=bbox,m=o.m??step;const lon0=o.lon0??W+m,lat1=o.lat1??N-m,lon1=o.lon1??E-m,lat0=o.lat0??S+m;
   return {n,bbox,lon0,lat1,dlon:step,dlat:step,nx:Math.floor((lon1-lon0)/step+1e-6)+1,ny:Math.floor((lat1-lat0)/step+1e-6)+1,ports:o.ports||[]}};
 const REG={
@@ -1107,7 +1150,7 @@ const CONFIG={ /* fill these when deploying; leave blank in prototypes */
   PARTNERS:{aid:'',desk:{email:'',whatsapp:''},hotel:[],car:[]}, /* e.g. hotel:[{n:'PartnerName',url:'https://partner.example/search?lat={lat}&lon={lon}&checkin={in}&checkout={out}&aid={aid}'}] */
   SALES_EMAIL:'jagadish@teraom.co.uk'            /* TERAOM backend: POST journey status / positions, UK or EU hosted */
 };
-const APP={version:'1.0.0',release:'TMO-REL-2026-001',built:'2026-12-17'};
+const APP={version:'1.1.0',release:'TMO-REL-2026-003',built:'2026-12-17'};
 const HOSTED=!/claude\.ai|claudeusercontent|^$|^localhost$/.test(location.hostname)&&location.protocol.startsWith('http');
 /* ---------------- global offshore wind farms (indicative centroids, built-in starter set) ----------------
    [name, lat, lon, country, status, MW, foundation]. Replace or extend with EMODnet (CC BY 4.0), GEM Global Wind Power Tracker,
@@ -1327,7 +1370,7 @@ function journey(){const box=$('jout');if(!D.hs){return}fillJourneySelects();J=p
   </ol>
   <div class="row"><a class="btn" href="${gm}" target="_blank" rel="noopener">Road directions in Google Maps</a></div>
   <p class="note">Road leg is a straight-line estimate at 70 km/h${HOSTED&&CONFIG.ROUTER?'; live road routing is on':'; live road routing turns on when hosted'}. Mode limits are indicative; follow your company's marine and aviation procedures.</p>`;
-  box.insertAdjacentHTML('beforeend',apLine('trip'));contactsUI();roadUI()}
+  box.insertAdjacentHTML('beforeend',apLine('trip'));contactsUI();roadUI();if($('ptout'))ptUI()}
 for(const id of ['jfrom','jasset','jmode','jshift','rveh','rrange','rlvl','rbrk'])$(id).addEventListener('input',journey);
 $('jgeo').onclick=()=>{if(!consent.loc){$('jmsg').textContent='Turn on “Use my location during active journeys” in Privacy & GDPR first.';showTab('pPriv');return}
   if(!navigator.geolocation){$('jmsg').textContent='Location is not available on this device.';return}
@@ -1353,6 +1396,191 @@ $('jlive').onclick=()=>{if(!canShare())return;if(document.querySelector('[name=j
   $('jsmsg').textContent='Live sharing on. It stops 1 hour after planned arrival.';audit('Started live journey sharing')};
 function stopShare(why){if(watchId!==null&&navigator.geolocation)navigator.geolocation.clearWatch(watchId);const was=watchId!==null;watchId=null;$('jsmsg').textContent=was?`Sharing stopped${why?' ('+why+')':''}.`:'Nothing is being shared.';if(was)audit('Stopped live journey sharing'+(why?' ('+why+')':''))}
 $('jstop').onclick=()=>stopShare();
+/* ================= Public transport, travel carbon and offsetting ================= */
+/* Factors: UK Government (DESNZ) GHG conversion factors 2025, business travel, tank-to-wheel, kg CO2e. Cars are per vehicle-km (divide by occupants); others per passenger-km. EV is approximate. */
+const TCF={petrol:{n:'Car, petrol (average)',f:.16272,veh:1},diesel:{n:'Car, diesel (average)',f:.17304,veh:1},hybrid:{n:'Car, hybrid (average)',f:.12825,veh:1},ev:{n:'Car, battery electric (approx.)',f:.05,veh:1,approx:1},
+ taxi:{n:'Taxi',f:.14861},rail:{n:'National rail',f:.03546},coach:{n:'Coach',f:.02776},bus:{n:'Local bus',f:.10385},ferry:{n:'Ferry, foot passenger',f:.01871}};
+const PT0=[['Aberdeen',57.143,-2.098,[['rail','Aberdeen railway station',57.1437,-2.0984],['bus','Union Square bus station',57.1432,-2.0972],['ferry','Aberdeen ferry terminal (Northlink)',57.1445,-2.0921]]],
+ ['Peterhead',57.503,-1.79,[['bus','Peterhead bus station',57.5048,-1.7859],['note','No railway: nearest station is Aberdeen (about 50 km)']]],
+ ['Lerwick',60.155,-1.145,[['bus','Viking bus station',60.1562,-1.1474],['ferry','Holmsgarth ferry terminal (Northlink)',60.1617,-1.1514],['note','No railway on Shetland']]],
+ ['Hull',53.744,-0.34,[['rail','Hull Paragon Interchange (rail)',53.7442,-0.3459],['bus','Hull Paragon Interchange (bus and coach)',53.7440,-0.3449],['ferry','King George Dock ferry terminal (P&O)',53.7432,-0.2785]]],
+ ['Grimsby',53.567,-0.08,[['rail','Grimsby Town railway station',53.5636,-0.0870]]],['Great Yarmouth',52.608,1.73,[['rail','Great Yarmouth railway station',52.6122,1.7208]]],['Lowestoft',52.474,1.75,[['rail','Lowestoft railway station',52.4741,1.7491]]]];
+const PTI={rail:'Train station',bus:'Bus or coach stop',ferry:'Ferry terminal',note:'Note'};
+let PTL=null;
+async function ptFind(){if(!J)return;const pts=[['Journey start',J.o.lat,J.o.lon],['Port / heliport: '+J.hub.n,J.hub.lat,J.hub.lon]],out=[];
+  if(HOSTED){$('ptmsg').textContent='Looking up stations, stops and terminals…';for(const [lab,la,lo] of pts){const q=`[out:json][timeout:20];(node["railway"="station"](around:15000,${la},${lo});node["amenity"="bus_station"](around:8000,${la},${lo});node["highway"="bus_stop"](around:800,${la},${lo});nwr["amenity"="ferry_terminal"](around:15000,${la},${lo}););out center 60;`;
+    try{const j=await (await fetch('https://overpass-api.de/api/interpreter',{method:'POST',body:'data='+encodeURIComponent(q)})).json();const L=j.elements.map(e=>{const t=e.tags,la2=e.lat??e.center?.lat,lo2=e.lon??e.center?.lon;return {k:t.railway==='station'?'rail':t.amenity==='ferry_terminal'?'ferry':'bus',n:t.name||(t.highway==='bus_stop'?'Bus stop':'Unnamed'),lat:la2,lon:lo2,op:t.operator||t.network||''}}).filter(x=>x.lat);
+      for(const x of L)x.km=km({lat:la,lon:lo},x);const pick=k=>L.filter(x=>x.k===k).sort((a,b)=>a.km-b.km).slice(0,k==='bus'?4:3);out.push({lab,items:[...pick('rail'),...pick('bus'),...pick('ferry')]})}catch(e){out.push({lab,items:[],err:1})}}
+    $('ptmsg').textContent='From OpenStreetMap (ODbL). Check times with the operator.'}
+  else{for(const [lab,la,lo] of pts){const b=PT0.map(p=>({p,d:km({lat:la,lon:lo},{lat:p[1],lon:p[2]})})).sort((a,b)=>a.d-b.d)[0];out.push({lab,items:b&&b.d<40?b.p[3].map(([k,n,a,o])=>({k,n,lat:a,lon:o,km:a?km({lat:la,lon:lo},{lat:a,lon:o}):null})):[],starter:1})}
+    $('ptmsg').textContent='Starter list for main UK crew-change ports (positions approximate). The hosted app finds stations, stops and terminals anywhere.'}
+  PTL=out;ptUI()}
+function ptUI(){const box=$('ptout');if(!J){box.innerHTML='';return}const gm=`https://www.google.com/maps/dir/?api=1&origin=${J.o.lat},${J.o.lon}&destination=${encodeURIComponent(J.hub.n)}%40${J.hub.lat},${J.hub.lon}&travelmode=transit`,uk=J.o.lat>49.8&&J.o.lat<61&&J.o.lon>-8.7&&J.o.lon<2;
+  box.innerHTML=(PTL?PTL.map(g=>`<p style="margin:10px 0 4px"><b>${esc(g.lab)}</b></p>${g.items.length?`<ol class="legs">${g.items.map(x=>`<li><i class="${x.k==='note'?'a':'g'}"></i><div><b>${esc(PTI[x.k])}: ${esc(x.n)}</b><small>${x.km!=null?x.km.toFixed(1)+' km away':''}${x.op?' · '+esc(x.op):''}${x.lat?` · <a href="https://www.google.com/maps/dir/?api=1&destination=${x.lat},${x.lon}&travelmode=walking" target="_blank" rel="noopener">walking route</a>`:''}</small></div></li>`).join('')}</ol>`:'<p class="note">None found nearby.</p>'}`).join(''):'')+
+  `<div class="row"><a class="btn p" href="${gm}" target="_blank" rel="noopener">Public transport route to ${esc(J.hub.n)}</a>${uk?'<a class="btn" href="https://www.nationalrail.co.uk/" target="_blank" rel="noopener">National Rail journey planner</a><a class="btn" href="https://www.traveline.info/" target="_blank" rel="noopener">Traveline (buses)</a>':''}</div>`;tcUI()}
+function tcCalc(){if(!J)return null;const km1=J.roadKm,occ=Math.max(1,+$('tcocc').value||1),rt=$('tcrt').checked?2:1,cur=$('rveh').value==='ev'?'ev':$('tcfuel').value;
+  const rows=Object.entries(TCF).filter(([k])=>k!=='ferry').map(([k,c])=>({k,n:c.n,kg:(c.veh?c.f/occ:c.f)*km1*rt,approx:c.approx})),mine=rows.find(r=>r.k===cur);return {km1,occ,rt,cur,rows,mine}}
+function tcUI(){const box=$('tcout');const T=tcCalc();if(!T){box.innerHTML='<p class="note">Plan a crew journey first.</p>';return}const mx=Math.max(...T.rows.map(r=>r.kg));
+  box.innerHTML=`<p class="note" style="margin:4px 0">${T.km1.toFixed(0)} km road distance${T.rt===2?' × 2 (return)':''}. Your mode: <b>${esc(TCF[T.cur].n)}</b>${TCF[T.cur].veh?`, ${T.occ} ${T.occ>1?'people':'person'} in the car`:''}.</p>
+  <div style="overflow:auto"><table><thead><tr><th>Mode</th><th>kg CO2e per person</th><th>vs your mode</th><th style="width:35%"></th></tr></thead><tbody>${T.rows.sort((a,b)=>a.kg-b.kg).map(r=>`<tr${r.k===T.cur?' style="font-weight:800"':''}><td>${esc(r.n)}${r.k===T.cur?' (yours)':''}</td><td>${r.kg.toFixed(1)}</td><td>${r.k===T.cur?'–':((r.kg-T.mine.kg)>=0?'+':'')+(r.kg-T.mine.kg).toFixed(1)}</td><td><span style="display:block;height:8px;border-radius:4px;background:${r.k===T.cur?'var(--acc)':r.kg<=T.mine.kg?'var(--ok)':'#4a6470'};width:${(100*r.kg/mx).toFixed(0)}%"></span></td></tr>`).join('')}</tbody></table></div>
+  <p class="note">Road leg only; the sea or air transfer is in the mission report's ESG section. Factors: UK Government (DESNZ) 2025 greenhouse gas conversion factors for business travel; electric car approximate. Rail and coach routes are often longer than the road, so treat them as estimates.</p>`;ofUI()}
+const SDG=['No poverty','Zero hunger','Good health and well-being','Quality education','Gender equality','Clean water and sanitation','Affordable and clean energy','Decent work and economic growth','Industry, innovation and infrastructure','Reduced inequalities','Sustainable cities and communities','Responsible consumption and production','Climate action','Life below water','Life on land','Peace, justice and strong institutions','Partnerships for the goals'];
+function ofUI(){const T=tcCalc(),box=$('ofout');if(!T){box.innerHTML='';return}const t=T.mine.kg/1000,sel=[...document.querySelectorAll('[data-sdg]:checked')].map(x=>+x.dataset.sdg);
+  box.innerHTML=`<p style="margin:6px 0">This trip by your mode: <b>${T.mine.kg.toFixed(1)} kg CO2e</b> (${t.toFixed(3)} t). One carbon credit covers 1 tonne, so ${t<1?'one credit covers about '+Math.floor(1/Math.max(t,.001))+' trips like this':'about '+Math.ceil(t)+' credit(s) are needed'}.</p>
+  <ol style="margin:6px 0;padding-left:20px"><li><b>Reduce first.</b> ${T.rows.filter(r=>r.kg<T.mine.kg*.6).map(r=>esc(r.n)).slice(0,3).join(', ')||'Car-share'} would cut this trip's emissions substantially${T.cur!=='ev'&&TCF[T.cur].veh?'; each extra person sharing the car divides the car figure':''}.</li>
+   <li><b>Then compensate with retired, high-quality credits.</b> Buy credits to be retired in your or your employer's name, never to hold or resell. Prefer credits carrying the ICVCM Core Carbon Principles (CCP) label, from programmes such as Gold Standard or Verra.</li>
+   <li><b>Match the UN goals you care about.</b> ${sel.length?`You chose: ${sel.map(i=>`SDG ${i+1} ${esc(SDG[i])}`).join(', ')}. Search the registries for projects with verified contributions to these goals (Gold Standard certifies SDG impacts).`:'Tick goals below to focus your search.'}</li>
+   <li><b>Keep the proof.</b> Record the registry serial numbers and the retirement certificate in your trip expenses.</li></ol>
+  <div class="row"><a class="btn" href="https://icvcm.org/core-carbon-principles/" target="_blank" rel="noopener">ICVCM: Core Carbon Principles</a><a class="btn" href="https://registry.goldstandard.org/" target="_blank" rel="noopener">Gold Standard registry</a><a class="btn" href="https://registry.verra.org/" target="_blank" rel="noopener">Verra registry</a><a class="btn" href="https://offset.climateneutralnow.org/" target="_blank" rel="noopener">UN Carbon Offset Platform</a><button class="btn" id="oflog" type="button">Log a retired credit in expenses</button></div>
+  <div style="background:var(--deep);border-left:4px solid var(--warn);border-radius:8px;padding:10px;margin-top:10px"><b>Carbon credits are not a safe investment.</b> The UK Financial Conduct Authority does not regulate carbon credits, so buyers have no access to the Financial Services Compensation Scheme or the Financial Ombudsman, and many people who bought them as investments could not sell them. Ignore anyone offering returns, cold calls or "secure" carbon investments, and check firms on the <a href="https://www.fca.org.uk/consumers/carbon-credit-trading-scams" target="_blank" rel="noopener">FCA carbon credit scams page</a>. TERAOM gives information, not financial advice.</div>`;
+  $('oflog').onclick=()=>{showTab('pTrip');expForm(null);$('xcat').value='Carbon credits (retired)';$('xnotes').value=`Retired credits for ${T.mine.kg.toFixed(1)} kg CO2e (${TCF[T.cur].n}, ${T.km1.toFixed(0)} km). Registry and serial numbers: `;$('xrate').value=0;setTimeout(()=>$('xmer').focus(),50)}}
+
+$('ofsdg').innerHTML=SDG.map((s,i)=>`<label class="chk" style="margin:4px 0"><input type="checkbox" data-sdg="${i}"${i===12||i===13?' checked':''}> <span>SDG ${i+1}: ${esc(s)}</span></label>`).join('');
+$('ofsdg').onchange=ofUI;$('ptfind').onclick=ptFind;for(const id of ['tcfuel','tcocc','tcrt'])$(id).addEventListener('input',tcUI);
+
+/* ================= Reports: Historic / Present / Forecast, plot, trend, print and download ================= */
+const RPP={hs:{n:'Significant wave height',s:'Hs',u:'m',api:'marine',v:'wave_height',lim:()=>lim().hs,d:1},tp:{n:'Peak / mean wave period',s:'Tp',u:'s',api:'marine',v:'wave_period',lim:()=>lim().tp,d:1},
+ ws10:{n:'Wind speed at 10 m',s:'Wind 10 m',u:'kn',api:'atm',v:'wind_speed_10m',lim:()=>lim().ws,d:0},ws100:{n:'Wind speed at 100 m (turbine hub height)',s:'Wind 100 m',u:'kn',api:'atm',v:'wind_speed_100m',d:0},
+ gust:{n:'Wind gust at 10 m',s:'Gust',u:'kn',api:'atm',v:'wind_gusts_10m',d:0},t2:{n:'Air temperature at 2 m',s:'Air temp',u:'°C',api:'atm',v:'temperature_2m',d:1},sst:{n:'Sea surface temperature',s:'SST',u:'°C',api:'marine',v:'sea_surface_temperature',d:1}};
+const RPH={'30':30,'365':365,'730':730,'3650':3650};
+let RPD=null;
+const day=86400000,iso10=ms=>new Date(ms).toISOString().slice(0,10),fmtD=ms=>new Date(ms).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'});
+function rpLocs(){const L=[];if(MSITE)L.push(['Mission site',MSITE.lat,MSITE.lon]);for(const s of sites)L.push([s.n||'Saved site',s.lat,s.lon]);for(const a of (myAssets||[]).slice(0,40))L.push([a.n,a.lat,a.lon]);
+  if(typeof J!=='undefined'&&J){L.push([J.a.n,J.a.lat,J.a.lon],[J.hub.n+' (port)',J.hub.lat,J.hub.lon])}
+  for(const p of (R.ports||[]).slice(0,12))L.push([(p.n??p[0])+' (port)',p.lat??p[1],p.lon??p[2]]);return L.filter((x,i,a)=>x[0]&&isFinite(x[1])&&isFinite(x[2])&&a.findIndex(y=>y[0]===x[0])===i)}
+function rpSample(P,lat,lon,t0,t1,step,kind){const out=[],ph=(hashi(P+lat.toFixed(2)+lon.toFixed(2))%1000)/159;
+  const base={hs:1.6,tp:7,ws10:16,ws100:20,gust:22,t2:9,sst:10}[P],amp={hs:.7,tp:1.3,ws10:4,ws100:5,gust:6,t2:-5,sst:-3}[P],nz={hs:.55,tp:1.1,ws10:5,ws100:6,gust:7,t2:2,sst:.3}[P];
+  for(let t=t0;t<=t1;t+=step){const d=t/day,doy=((d%365.25)+365.25)%365.25/365.25,sea=Math.cos(2*Math.PI*(doy-0.03));
+    const n=(Math.sin(d*2*Math.PI/4.3+ph)*.5+Math.sin(d*2*Math.PI/9.7+ph*2)*.3+Math.sin(d*2*Math.PI/1.9+ph*3)*.2+Math.sin(d*2*Math.PI/0.5+ph)*.08);
+    const v=Math.max(P==='t2'||P==='sst'?-30:0.05,base+amp*sea+nz*n),o={t,v:+v.toFixed(2)};
+    if(kind==='fc'){const k=(t-t0)/day;o.lo=+Math.max(0,v-nz*.06*k).toFixed(2);o.hi=+(v+nz*.07*k).toFixed(2)}out.push(o)}return out}
+async function omJSON(url){const r=await fetch(url,{headers:authHdr()});if(!r.ok)throw new Error(r.status);return r.json()}
+const tz='&timezone=GMT',arr=(j,v)=>(j.hourly.time||[]).map((t,i)=>({t:Date.parse(t+':00Z'),v:j.hourly[v]?.[i]})).filter(x=>x.v!=null);
+async function rpFetch(P,lat,lon,opt){const C=RPP[P],now=Date.now(),res={hist:null,pres:null,fc:null,src:{},sample:{}};const ll=`latitude=${lat.toFixed(3)}&longitude=${lon.toFixed(3)}`,wu=C.api==='atm'?'&wind_speed_unit=kn':'',live=LIVE_OK();
+  const hEnd=now-6*day,hStart=hEnd-RPH[opt.hr]*day,mStart=Date.UTC(new Date(now).getUTCFullYear(),new Date(now).getUTCMonth(),1),pDays=Math.max(2,Math.ceil((now-mStart)/day));
+  const job=async(k,f,fb)=>{if(!opt[k])return;try{if(!live)throw 0;res[k]=await f();res.sample[k]=false}catch(e){res[k]=fb();res.sample[k]=true;res.src[k]='Sample data (illustrative, not measured)'}};
+  await Promise.all([
+   job('hist',async()=>{const u=C.api==='marine'?`${OMB('marine')}/v1/marine?${ll}&hourly=${C.v}&start_date=${iso10(hStart)}&end_date=${iso10(hEnd)}&models=era5_ocean${tz}`:`${OMB('archive')}/v1/archive?${ll}&hourly=${C.v}&start_date=${iso10(hStart)}&end_date=${iso10(hEnd)}${wu}${tz}`;
+     const a=arr(await omJSON(u),C.v);if(!a.length)throw 0;res.src.hist=C.api==='marine'?'ERA5-Ocean reanalysis (ECMWF, via Open-Meteo)':'ERA5 reanalysis (ECMWF, via Open-Meteo)';return a},()=>rpSample(P,lat,lon,hStart,hEnd,3*3600e3,'hist')),
+   job('pres',async()=>{const u=`${OMB(C.api==='marine'?'marine':'forecast')}/v1/${C.api==='marine'?'marine':'forecast'}?${ll}&hourly=${C.v}&past_days=${Math.min(92,pDays)}&forecast_days=1${wu}${tz}`;
+     const a=arr(await omJSON(u),C.v).filter(x=>x.t>=mStart&&x.t<=now);if(!a.length)throw 0;res.src.pres='Best-match model analysis, month to date (Open-Meteo)';return a},()=>rpSample(P,lat,lon,mStart,now,3600e3,'pres')),
+   job('fc',async()=>{const M=C.api==='marine'?['ecmwf_wam025','ncep_gfswave025','meteofrance_wave']:['ecmwf_ifs025','gfs_seamless','icon_seamless'];
+     const u=`${OMB(C.api==='marine'?'marine':'forecast')}/v1/${C.api==='marine'?'marine':'forecast'}?${ll}&hourly=${C.v}&models=${M.join(',')}&forecast_days=${C.api==='marine'?10:16}${wu}${tz}`,j=await omJSON(u);
+     const out=j.hourly.time.map((t,i)=>{const vs=M.map(m=>j.hourly[`${C.v}_${m}`]?.[i]).filter(v=>v!=null).sort((a,b)=>a-b);if(!vs.length)return null;return {t:Date.parse(t+':00Z'),v:+vs[Math.floor((vs.length-1)/2)].toFixed(2),lo:vs[0],hi:vs[vs.length-1],n:vs.length}}).filter(x=>x&&x.t>=now-3600e3);
+     if(!out.length)throw 0;res.src.fc=`Median of ${C.api==='marine'?'ECMWF WAM, NOAA GFS-Wave and Météo-France MFWAM':'ECMWF IFS, NOAA GFS and DWD ICON'}; band shows the spread between models`;return out},()=>rpSample(P,lat,lon,now,now+(C.api==='marine'?10:16)*day,3600e3,'fc'))]);
+  return res}
+const LIVE_OK=()=>HOSTED&&(CONFIG.LIVE_DATA||!!CONFIG.OM_PROXY);
+function rpDaily(a){const m=new Map();for(const x of a){const k=Math.floor(x.t/day)*day;const o=m.get(k)||{t:k+day/2,s:0,n:0,mx:-1e9,mn:1e9};o.s+=x.v;o.n++;o.mx=Math.max(o.mx,x.v);o.mn=Math.min(o.mn,x.v);m.set(k,o)}return [...m.values()].map(o=>({t:o.t,v:+(o.s/o.n).toFixed(2),mx:+o.mx.toFixed(2),mn:+o.mn.toFixed(2)}))}
+function rpPct(a,q){if(!a.length)return NaN;const s=a.slice().sort((x,y)=>x-y);return s[Math.min(s.length-1,Math.floor(q*(s.length-1)))]}
+function rpStats(a,limv){const v=a.map(x=>x.v);if(!v.length)return null;const mean=v.reduce((s,x)=>s+x,0)/v.length;return {n:v.length,mean,min:Math.min(...v),max:Math.max(...v),p90:rpPct(v,.9),exc:limv>0?100*v.filter(x=>x>limv).length/v.length:null,from:a[0].t,to:a[a.length-1].t}}
+function rpTrendCalc(D){const pts=[...(D.histD||[]),...(D.presD||[])];if(pts.length<10)return null;const n=pts.length,x0=pts[0].t;let sx=0,sy=0,sxx=0,sxy=0;for(const p of pts){const x=(p.t-x0)/day/365.25;sx+=x;sy+=p.v;sxx+=x*x;sxy+=x*p.v}
+  const b=(n*sxy-sx*sy)/(n*sxx-sx*sx),a=(sy-b*sx)/n;let anom=null;if(D.pres&&D.pres.length&&D.histD){const mo=new Date(D.pres[0].t).getUTCMonth(),same=D.histD.filter(p=>new Date(p.t).getUTCMonth()===mo);if(same.length>5){const hm=same.reduce((s,p)=>s+p.v,0)/same.length,pm=D.pres.reduce((s,p)=>s+p.v,0)/D.pres.length;anom={pm,hm,d:pm-hm,mo:new Date(D.pres[0].t).toLocaleString('en-GB',{month:'long',timeZone:'UTC'}),yrs:new Set(same.map(p=>new Date(p.t).getUTCFullYear())).size}}}
+  const span=(pts[n-1].t-x0)/day/365.25;return {a,b,x0,x1:pts[n-1].t,span,anom}}
+function rpDraw(cv,D,w,h,light){const g=cv.getContext('2d'),dpr=w?1:(window.devicePixelRatio||1);const W_=w||cv.clientWidth,H_=h||cv.clientHeight;cv.width=W_*dpr;cv.height=H_*dpr;g.setTransform(dpr,0,0,dpr,0,0);
+  const C=RPP[D.P],bg=light?'#ffffff':'#0b1a21',ink=light?'#1a1a1a':'#e8f1f4',mute=light?'#666':'#9db4bd',grid=light?'#e3e8ea':'#1f3946';g.fillStyle=bg;g.fillRect(0,0,W_,H_);
+  const all=[...(D.histD||[]).flatMap(p=>[p.v,p.mx]),...(D.pres||[]).map(p=>p.v),...(D.fc||[]).flatMap(p=>[p.v,p.hi??p.v])].filter(isFinite);if(!all.length){g.fillStyle=mute;g.fillText('No data',20,30);return}
+  const T=[...(D.histD||[]),...(D.pres||[]),...(D.fc||[])].map(p=>p.t),t0=Math.min(...T),t1=Math.max(...T);let y0=Math.min(0,...all),y1=Math.max(...all,D.showLim&&D.limv?D.limv*1.05:0)*1.08;if(C.u==='°C'){y0=Math.floor(Math.min(...all)-1);y1=Math.ceil(Math.max(...all)+1)}
+  const L=54,Rr=14,Tp=34,B=40,X=t=>L+(t-t0)/(t1-t0||1)*(W_-L-Rr),Y=v=>Tp+(1-(v-y0)/(y1-y0||1))*(H_-Tp-B);
+  g.font='12px Overpass,Arial,sans-serif';g.strokeStyle=grid;g.fillStyle=mute;g.lineWidth=1;const st=(y1-y0)/5;
+  for(let i=0;i<=5;i++){const v=y0+i*st,y=Y(v);g.beginPath();g.moveTo(L,y);g.lineTo(W_-Rr,y);g.stroke();g.fillText(v.toFixed(C.d||(st<1?1:0)),6,y+4)}
+  const span=(t1-t0)/day,tick=span>800?365:span>120?30:span>30?7:1,d0=new Date(t0);let tk=Date.UTC(d0.getUTCFullYear(),tick>=30?d0.getUTCMonth():d0.getUTCMonth(),tick>=30?1:d0.getUTCDate());
+  if(tick===365)tk=Date.UTC(d0.getUTCFullYear()+1,0,1);for(let n=0;tk<=t1&&n<60;n++){if(tk>=t0){const x=X(tk);g.beginPath();g.moveTo(x,Tp);g.lineTo(x,H_-B);g.stroke();const lb=new Date(tk).toLocaleDateString('en-GB',tick===365?{year:'numeric',timeZone:'UTC'}:tick===30?{month:'short',year:'2-digit',timeZone:'UTC'}:{day:'2-digit',month:'short',timeZone:'UTC'});if(n%Math.ceil(((t1-t0)/day/tick)/9)===0)g.fillText(lb,x-14,H_-B+16)}
+    if(tick===365)tk=Date.UTC(new Date(tk).getUTCFullYear()+1,0,1);else if(tick===30)tk=Date.UTC(new Date(tk).getUTCFullYear(),new Date(tk).getUTCMonth()+1,1);else tk+=tick*day}
+  g.fillStyle=ink;g.font='700 13px Overpass,Arial,sans-serif';g.fillText(`${C.n} (${C.u})`,L,18);g.font='12px Overpass,Arial,sans-serif';
+  const line=(a,col,dash,wd,key='v')=>{if(!a?.length)return;g.strokeStyle=col;g.lineWidth=wd;g.setLineDash(dash);g.beginPath();a.forEach((p,i)=>{const x=X(p.t),y=Y(p[key]);i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke();g.setLineDash([])};
+  if(D.histD){g.fillStyle=light?'rgba(80,120,160,.15)':'rgba(120,170,210,.13)';g.beginPath();D.histD.forEach((p,i)=>{const x=X(p.t);i?g.lineTo(x,Y(p.mx)):g.moveTo(x,Y(p.mx))});for(let i=D.histD.length-1;i>=0;i--)g.lineTo(X(D.histD[i].t),Y(D.histD[i].mn));g.closePath();g.fill();line(D.histD,light?'#3b6e9c':'#7fb3dd',[],1.3)}
+  if(D.pres)line(D.pres,light?'#0f8a6a':'#2dd4bf',[],1.8);
+  if(D.fc){g.fillStyle=light?'rgba(214,40,120,.15)':'rgba(255,47,146,.18)';g.beginPath();D.fc.forEach((p,i)=>{const x=X(p.t);i?g.lineTo(x,Y(p.hi)):g.moveTo(x,Y(p.hi))});for(let i=D.fc.length-1;i>=0;i--)g.lineTo(X(D.fc[i].t),Y(D.fc[i].lo));g.closePath();g.fill();line(D.fc,light?'#c2186b':'#ff2f92',[6,4],1.8)}
+  if(D.showLim&&D.limv>0){g.strokeStyle='#e0435c';g.setLineDash([3,3]);g.lineWidth=1.3;g.beginPath();g.moveTo(L,Y(D.limv));g.lineTo(W_-Rr,Y(D.limv));g.stroke();g.setLineDash([]);g.fillStyle='#e0435c';g.fillText(`Operating limit ${D.limv} ${C.u}`,W_-Rr-150,Y(D.limv)-4)}
+  if(D.showTrend&&D.tr){const t=D.tr,yA=t.a,yB=t.a+t.b*t.span;g.strokeStyle=light?'#a15c00':'#f0b429';g.lineWidth=2;g.beginPath();g.moveTo(X(t.x0),Y(yA));g.lineTo(X(t.x1),Y(yB));g.stroke()}
+  const now=Date.now();if(now>t0&&now<t1){g.strokeStyle=mute;g.setLineDash([2,3]);g.beginPath();g.moveTo(X(now),Tp);g.lineTo(X(now),H_-B);g.stroke();g.setLineDash([]);g.fillStyle=mute;g.fillText('Now',X(now)+3,Tp+12)}
+  let lx=L+260;const key=(c,t,d)=>{g.strokeStyle=c;g.lineWidth=2;g.setLineDash(d);g.beginPath();g.moveTo(lx,13);g.lineTo(lx+18,13);g.stroke();g.setLineDash([]);g.fillStyle=ink;g.fillText(t,lx+22,17);lx+=g.measureText(t).width+34};
+  if(W_>560){if(D.histD)key(light?'#3b6e9c':'#7fb3dd','Historic (daily mean, min–max band)',[]);if(D.pres)key(light?'#0f8a6a':'#2dd4bf','Present',[]);if(D.fc)key(light?'#c2186b':'#ff2f92','Forecast (model spread)',[6,4]);if(D.showTrend&&D.tr)key(light?'#a15c00':'#f0b429','Trend',[])}}
+async function rpBuild(){const P=$('rpp').value,lat=+$('rplat').value,lon=+$('rplon').value;if(!isFinite(lat)||!isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180){$('rpmsg').textContent='Enter a valid position.';return}
+  const opt={hist:$('rph').checked,pres:$('rpn').checked,fc:$('rpf').checked,hr:$('rphr').value};if(!opt.hist&&!opt.pres&&!opt.fc){$('rpmsg').textContent='Tick at least one period.';return}
+  $('rpmsg').textContent='Loading data…';$('rpgo').disabled=true;const res=await rpFetch(P,lat,lon,opt);$('rpgo').disabled=false;
+  const D={P,lat,lon,loc:$('rploc').selectedOptions[0]?.text||'Custom position',hist:res.hist,histD:res.hist?rpDaily(res.hist):null,pres:res.pres,fc:res.fc,src:res.src,sample:res.sample,limv:RPP[P].lim?RPP[P].lim():0,showLim:$('rplim').checked,showTrend:$('rptr').checked,hr:opt.hr,made:new Date().toISOString()};
+  D.st={hist:res.hist&&rpStats(res.hist,D.limv),pres:res.pres&&rpStats(res.pres,D.limv),fc:res.fc&&rpStats(res.fc,D.limv)};D.tr=rpTrendCalc(D);D.anySample=Object.values(res.sample).some(Boolean);D.id=`TERAOM-RPT-${D.made.slice(0,10).replace(/-/g,'')}-${String(hashi(D.made+P)).slice(-4)}`;
+  RPD=D;rpShow();audit('Built data report '+D.id)}
+const RPN={hist:'Historic',pres:'Present',fc:'Forecast'};
+function rpSumRows(D){const C=RPP[D.P],f=v=>isFinite(v)?v.toFixed(C.d===0?1:2):'–';return ['hist','pres','fc'].filter(k=>D.st[k]).map(k=>{const s=D.st[k];return [RPN[k],`${fmtD(s.from)} – ${fmtD(s.to)}`,f(s.mean),f(s.min),f(s.max),f(s.p90),s.exc==null?'–':s.exc.toFixed(1)+'%',D.sample[k]?'Sample':'Live']})}
+function rpTrendText(D){const C=RPP[D.P],t=D.tr;if(!t)return 'Not enough data for a trend: include Historic.';let s=`Linear trend over ${t.span.toFixed(1)} years of daily means: ${t.b>=0?'+':''}${t.b.toFixed(C.d===0?2:3)} ${C.u} per year.`;
+  if(t.span<5)s+=' Periods under 5 years mostly reflect natural year-to-year variability, not a long-term change.';if(t.anom)s+=` Present (${t.anom.mo}, month to date) averages ${t.anom.pm.toFixed(2)} ${C.u}, ${t.anom.d>=0?'+':''}${t.anom.d.toFixed(2)} ${C.u} against the ${t.anom.mo} average of ${t.anom.hm.toFixed(2)} ${C.u} over ${t.anom.yrs} historic year(s).`;return s}
+function rpRows(D){const R=[];for(const p of D.histD||[])R.push([new Date(p.t).toISOString().slice(0,10),'Historic (daily)',p.v,p.mx,p.mn,'','']);for(const p of D.pres||[])R.push([new Date(p.t).toISOString().slice(0,16).replace('T',' '),'Present (hourly)',p.v,'','','','']);for(const p of D.fc||[])R.push([new Date(p.t).toISOString().slice(0,16).replace('T',' '),'Forecast (hourly)',p.v,'','',p.lo,p.hi]);return R}
+const RPCOLS=u=>['Time (UTC)','Period',`Value (${u})`,`Daily max (${u})`,`Daily min (${u})`,`Model low (${u})`,`Model high (${u})`];
+function rpShow(){const D=RPD,C=RPP[D.P];$('rpout').hidden=false;rpDraw($('rpc'),D);$('rpstatus').innerHTML=D.anySample?'<span class="st warn">Includes sample data</span> <span class="note">Illustrative, not measured. Live data runs in the hosted app with the data service connected.</span>':'<span class="st ok">Live model data</span>';
+  $('rpsum').innerHTML=`<div style="overflow:auto"><table class="stack"><thead><tr><th>Period</th><th>Dates (UTC)</th><th>Mean</th><th>Min</th><th>Max</th><th>P90</th><th>Above limit</th><th>Data</th></tr></thead><tbody>${rpSumRows(D).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="note">Units: ${esc(C.u)}. "Above limit" is the share of hours over the operating limit from Operation &amp; limits${D.limv?` (${D.limv} ${esc(C.u)})`:' (none set for this parameter)'}.</p>`;
+  $('rptrend').hidden=!D.showTrend;$('rptrend').textContent=rpTrendText(D);
+  const rows=rpRows(D);$('rptab').innerHTML=`<summary>Data table (${rows.length} rows${rows.length>300?', first 300 shown; all rows in downloads':''})</summary><div style="overflow:auto;max-height:360px"><table><thead><tr>${RPCOLS(C.u).map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.slice(0,300).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  $('rpsrc').textContent=Object.entries(D.src).map(([k,v])=>`${RPN[k]}: ${v}`).join(' · ');$('rpmsg').textContent=`Report ${D.id} ready.`}
+function rpMeta(D){const C=RPP[D.P];return [['Report ID',D.id],['Prepared by','TERAOM Limited (Co. No. 13267209) · TERAOM Marine Ops '+APP.version],['Generated (UTC)',D.made.replace(/\.\d+Z/,'Z')],['Location',`${D.loc} · ${pos(D.lat,D.lon)} (WGS 84)`],['Parameter',`${C.n} (${C.u})`],
+  ['Periods',['hist','pres','fc'].filter(k=>D[k]).map(k=>RPN[k]+(k==='hist'?` (${({'30':'30 days','365':'12 months','730':'24 months','3650':'10 years'})[D.hr]})`:k==='pres'?' (month to date)':' (up to '+(RPP[D.P].api==='marine'?10:16)+' days)')).join(', ')],
+  ['Data status',D.anySample?'INCLUDES SAMPLE DATA: illustrative, not measured. Do not use for operational or contractual decisions.':'Live model and reanalysis data'],['Sources',Object.entries(D.src).map(([k,v])=>`${RPN[k]}: ${v}`).join('; ')]]}
+const RPNOTE='Times are UTC. Model and reanalysis data are estimates, not measurements; validate against site measurements (e.g. buoy, LiDAR, ADCP) before contractual use. Data: Open-Meteo (CC BY 4.0) from ECMWF, NOAA, DWD and Météo-France.';
+function rpChartPNG(D,w=1400,h=620){const c=document.createElement('canvas');rpDraw(c,D,w,h,true);return c}
+const b64toU8=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function rpPNGbytes(D){const c=rpChartPNG(D);return b64toU8(c.toDataURL('image/png').split(',')[1])}
+function xmlEsc(s){return String(s??'').replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&apos;'}[c]))}
+function rpXLSX(D){const C=RPP[D.P],enc=new TextEncoder(),col=i=>String.fromCharCode(65+i);
+  const sheet=rows=>`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>${rows.map((r,ri)=>`<row r="${ri+1}">${r.map((v,ci)=>{const ref=col(ci)+(ri+1);return typeof v==='number'&&isFinite(v)?`<c r="${ref}"><v>${v}</v></c>`:v===''||v==null?'':`<c r="${ref}" t="inlineStr"><is><t xml:space="preserve">${xmlEsc(v)}</t></is></c>`}).join('')}</row>`).join('')}</sheetData></worksheet>`;
+  const sum=[['TERAOM Marine Ops data report'],[],...rpMeta(D),[],['Period','Dates (UTC)','Mean','Min','Max','P90','Above limit','Data'],...rpSumRows(D).map(r=>r.map((c,i)=>i>=2&&i<=5&&isFinite(+c)?+c:c)),[],['Trend',D.showTrend?rpTrendText(D):'Not requested'],[],['Note',RPNOTE]];
+  const data=[RPCOLS(C.u),...rpRows(D)];
+  const files={'[Content_Types].xml':`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>`,
+   '_rels/.rels':`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`,
+   'xl/workbook.xml':`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Summary" sheetId="1" r:id="rId1"/><sheet name="Data" sheetId="2" r:id="rId2"/></sheets></workbook>`,
+   'xl/_rels/workbook.xml.rels':`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/></Relationships>`,
+   'xl/worksheets/sheet1.xml':sheet(sum),'xl/worksheets/sheet2.xml':sheet(data)};
+  const z={};for(const [k,v] of Object.entries(files))z[k]=enc.encode(v);return fflate.zipSync(z)}
+async function rpDOCX(D){const C=RPP[D.P],enc=new TextEncoder(),png=await rpPNGbytes(D);
+  const p=(t,b,sz)=>`<w:p><w:r><w:rPr>${b?'<w:b/>':''}${sz?`<w:sz w:val="${sz}"/>`:''}</w:rPr><w:t xml:space="preserve">${xmlEsc(t)}</w:t></w:r></w:p>`;
+  const tbl=rows=>`<w:tbl><w:tblPr><w:tblStyle w:val="TableGrid"/><w:tblW w:w="5000" w:type="pct"/><w:tblBorders><w:top w:val="single" w:sz="4"/><w:left w:val="single" w:sz="4"/><w:bottom w:val="single" w:sz="4"/><w:right w:val="single" w:sz="4"/><w:insideH w:val="single" w:sz="4"/><w:insideV w:val="single" w:sz="4"/></w:tblBorders></w:tblPr>${rows.map((r,i)=>`<w:tr>${r.map(c=>`<w:tc><w:p><w:r><w:rPr>${i===0?'<w:b/>':''}<w:sz w:val="18"/></w:rPr><w:t xml:space="preserve">${xmlEsc(c)}</w:t></w:r></w:p></w:tc>`).join('')}</w:tr>`).join('')}</w:tbl>`;
+  const cx=6000000,cy=Math.round(cx*620/1400);
+  const img=`<w:p><w:r><w:drawing><wp:inline><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="1" name="Chart"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="1" name="chart.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rIdImg"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`;
+  const rows=rpRows(D),first=rows.slice(0,150);
+  const body=[p('TERAOM Limited · TERAOM Marine Ops',false,18),p(`${C.n}: data report`,true,32),tbl([['Item','Detail'],...rpMeta(D)]),p(''),img,p('Summary',true,26),tbl([['Period','Dates (UTC)','Mean','Min','Max','P90','Above limit','Data'],...rpSumRows(D)]),
+    D.showTrend?p('Trend',true,26)+p(rpTrendText(D)):'',p('Data',true,26),p(`${rows.length} rows. ${rows.length>150?'First 150 shown; the full series is in the Excel and CSV downloads.':''}`),tbl([RPCOLS(C.u),...first.map(r=>r.map(v=>v===''?'':String(v)))]),p(''),p(RPNOTE,false,16)].join('');
+  const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const files={'[Content_Types].xml':enc.encode(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`),
+   '_rels/.rels':enc.encode(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`),
+   'word/_rels/document.xml.rels':enc.encode(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rIdImg" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/chart.png"/></Relationships>`),
+   'word/document.xml':enc.encode(doc),'word/media/chart.png':png};return fflate.zipSync(files)}
+function rpPDF(D){const C=RPP[D.P],{jsPDF}=window.jspdf,d=new jsPDF({unit:'mm',format:'a4',compress:true}),W=210,M=14;let y=16;
+  const txt=(s,sz=10,b=false)=>{d.setFont('helvetica',b?'bold':'normal');d.setFontSize(sz);for(const l of d.splitTextToSize(String(s).replace(/[–—]/g,'-').replace(/·/g,'-').replace(/°/g,' deg ').replace(/′/g,"'"),W-2*M)){if(y>282){d.addPage();y=16}d.text(l,M,y);y+=sz*.45}};
+  txt('TERAOM Limited - TERAOM Marine Ops',8);txt(`${C.n}: data report`,15,true);y+=2;for(const [k,v] of rpMeta(D)){txt(`${k}: ${v}`,9)}y+=2;
+  const c=rpChartPNG(D,1400,620),ih=(W-2*M)*620/1400;if(y+ih>282){d.addPage();y=16}d.addImage(c.toDataURL('image/jpeg',.85),'JPEG',M,y,W-2*M,ih);y+=ih+6;
+  txt('Summary',12,true);const cols=['Period','Dates (UTC)','Mean','Min','Max','P90','>Limit','Data'],cw=[22,52,16,16,16,16,18,16];
+  const row=(r,b)=>{if(y>282){d.addPage();y=16}d.setFont('helvetica',b?'bold':'normal');d.setFontSize(8);let x=M;r.forEach((v,i)=>{d.text(String(v).replace(/[–—]/g,'-'),x,y);x+=cw[i]});y+=4.6};
+  row(cols,true);rpSumRows(D).forEach(r=>row(r));y+=3;if(D.showTrend){txt('Trend',12,true);txt(rpTrendText(D).replace(/[–—]/g,'-').replace(/°/g,' deg '),9)}
+  y+=3;txt('Data',12,true);const R_=rpRows(D),lim2=Math.min(R_.length,400);txt(`${R_.length} rows${R_.length>400?'; first 400 shown, full series in the Excel and CSV downloads':''}.`,8);
+  const dc=[34,30,20,20,20,20,20];const drow=(r,b)=>{if(y>284){d.addPage();y=16}d.setFont('helvetica',b?'bold':'normal');d.setFontSize(7);let x=M;r.forEach((v,i)=>{d.text(String(v).replace(/°/g,' deg '),x,y);x+=dc[i]});y+=3.8};
+  drow(RPCOLS(C.u).map(h=>h.replace(/\s*\(.*\)/,'')),true);for(let i=0;i<lim2;i++)drow(R_[i]);y+=4;txt(RPNOTE,7);
+  const n=d.getNumberOfPages();for(let i=1;i<=n;i++){d.setPage(i);d.setFontSize(7);d.setFont('helvetica','normal');d.text(`${D.id} - page ${i} of ${n}`,M,292);if(D.anySample){d.setTextColor(180,0,40);d.text('SAMPLE DATA - illustrative, not measured',W-M-58,292);d.setTextColor(0,0,0)}}
+  return new Uint8Array(d.output('arraybuffer'))}
+function rpCSV(D){const C=RPP[D.P];return '\ufeff'+[...rpMeta(D).map(([k,v])=>`# ${k}: ${v}`),RPCOLS(C.u).join(','),...rpRows(D).map(r=>r.map(csvq).join(','))].join('\r\n')}
+function rpJSON(D){const C=RPP[D.P];return JSON.stringify({reportId:D.id,preparedBy:'TERAOM Limited',software:'TERAOM Marine Ops '+APP.version,generated:D.made,location:{name:D.loc,lat:D.lat,lon:D.lon,crs:'EPSG:4326'},parameter:{code:D.P,name:C.n,unit:C.u},
+  dataStatus:D.anySample?'includes sample data (illustrative, not measured)':'live model and reanalysis data',sources:D.src,operatingLimit:D.limv||null,summary:Object.fromEntries(Object.entries(D.st).filter(([k,v])=>v).map(([k,s])=>[k,{from:new Date(s.from).toISOString(),to:new Date(s.to).toISOString(),mean:+s.mean.toFixed(3),min:s.min,max:s.max,p90:s.p90,percentAboveLimit:s.exc==null?null:+s.exc.toFixed(2)}])),
+  trend:D.showTrend&&D.tr?{slopePerYear:+D.tr.b.toFixed(4),years:+D.tr.span.toFixed(2),presentAnomaly:D.tr.anom?+D.tr.anom.d.toFixed(3):null}:null,
+  series:{historicDaily:D.histD||null,presentHourly:D.pres||null,forecastHourly:D.fc||null},note:RPNOTE},null,1)}
+function rpHTML(D){const C=RPP[D.P],img=rpChartPNG(D).toDataURL('image/png'),R_=rpRows(D);return `<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>${esc(D.id)}</title><style>body{font:11pt/1.45 Arial,sans-serif;color:#111;margin:14mm;max-width:270mm}h1{font-size:17pt;margin:0 0 8px}h2{font-size:12.5pt;color:#0b3d5c;border-bottom:1.5px solid #0b3d5c;margin:14px 0 6px}table{border-collapse:collapse;width:100%;font-size:9pt}th,td{border:1px solid #9aa;padding:3px 5px;text-align:left}th{background:#e6eef2}img{width:100%}.s{font-size:8.5pt;color:#333}.w{color:#b00020;font-weight:700}@media print{tr{break-inside:avoid}}</style></head><body>
+<p class="s">TERAOM Limited · TERAOM Marine Ops ${esc(APP.version)}</p><h1>${esc(C.n)}: data report</h1>${D.anySample?'<p class="w">Includes sample data: illustrative, not measured.</p>':''}
+<table>${rpMeta(D).map(([k,v])=>`<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</table><h2>Chart</h2><img src="${img}" alt="${esc(C.n)} chart"><h2>Summary</h2><table><tr><th>Period</th><th>Dates (UTC)</th><th>Mean</th><th>Min</th><th>Max</th><th>P90</th><th>Above limit</th><th>Data</th></tr>${rpSumRows(D).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>
+${D.showTrend?`<h2>Trend</h2><p>${esc(rpTrendText(D))}</p>`:''}<h2>Data (${R_.length} rows${R_.length>500?', first 500 shown':''})</h2><table><tr>${RPCOLS(C.u).map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${R_.slice(0,500).map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table><p class="s">${esc(RPNOTE)}</p></body></html>`}
+async function rpSave(kind){const D=RPD;if(!D){$('rpmsg').textContent='Build a report first.';return}const base=`${D.id} ${RPP[D.P].s}`.replace(/[^\w .-]/g,'');$('rpmsg').textContent='Preparing '+kind.toUpperCase()+'…';
+  try{let data,ext,type;if(kind==='pdf'){if(!window.jspdf)await loadScript('vendor/jspdf-4.2.1/jspdf.umd.min.js');data=rpPDF(D);ext='pdf';type='application/pdf'}
+    else if(kind==='docx'||kind==='xlsx'){if(!window.fflate)await loadScript('vendor/fflate-0.8.4/fflate.js');data=kind==='docx'?await rpDOCX(D):rpXLSX(D);ext=kind;type=kind==='docx'?'application/vnd.openxmlformats-officedocument.wordprocessingml.document':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}
+    else if(kind==='csv'){data=rpCSV(D);ext='csv';type='text/csv'}else if(kind==='json'){data=rpJSON(D);ext='json';type='application/json'}else if(kind==='png'){data=await rpPNGbytes(D);ext='png';type='image/png'}
+    const blob=new Blob([data],{type});$('rpmsg').textContent=await saveFile(`${base}.${ext}`,blob,type);audit(`Downloaded report ${D.id} as ${ext}`)}catch(e){$('rpmsg').textContent='That file could not be created: '+(e.message||e)}}
+
+$('rpp').innerHTML=Object.entries(RPP).map(([k,v])=>`<option value="${k}">${esc(v.n)} (${esc(v.u)})</option>`).join('');
+function rpLocUI(){const L=rpLocs(),cur=$('rploc').value;$('rploc').innerHTML=L.map((l,i)=>`<option value="${i}">${esc(l[0])}</option>`).join('')+'<option value="custom">Custom position</option>';
+  if(cur&&[...$('rploc').options].some(o=>o.value===cur))$('rploc').value=cur;if($('rplat').value===''&&L[0]){$('rplat').value=L[0][1].toFixed(3);$('rplon').value=L[0][2].toFixed(3)}}
+$('rploc').onchange=()=>{const L=rpLocs(),v=$('rploc').value;if(v!=='custom'&&L[+v]){$('rplat').value=L[+v][1].toFixed(3);$('rplon').value=L[+v][2].toFixed(3)}};
+for(const id of ['rplat','rplon'])$(id).addEventListener('input',()=>{$('rploc').value='custom'});
+$('rpgo').onclick=rpBuild;document.querySelectorAll('[data-rps]').forEach(b=>b.onclick=()=>rpSave(b.dataset.rps));
+for(const id of ['rptr','rplim'])$(id).onchange=()=>{if(RPD){RPD.showTrend=$('rptr').checked;RPD.showLim=$('rplim').checked;rpShow()}};
+$('rpprint').onclick=()=>{if(!RPD)return;showDoc('Data report',rpHTML(RPD),`${RPD.id}`,rpCSV(RPD));setTimeout(()=>{try{$('repframe').contentWindow.focus();$('repframe').contentWindow.print()}catch(e){}},400);$('rpmsg').textContent='Print opened. If nothing appears, use PDF and print that file.'};
+addEventListener('resize',()=>{if(RPD&&!$('pRep').hidden)rpDraw($('rpc'),RPD)});
+
 /* ================= Contractor contacts and final confirmation ================= */
 const AROLES=['Project manager','Vessel master','Marine coordinator','Client representative','Offshore installation manager (OIM)','HSE advisor','Crew manager / agency','Marine warranty surveyor','Other'];
 var APPR=store.get('tmo_appr',{people:[],log:[]});
@@ -1470,17 +1698,18 @@ if(HOSTED&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js'
 
 /* ================= Emergency: numbers (official sources), hospitals, insurance, review and select ================= */
 const EMN={GB:{n:'United Kingdom',all:'999',alt:'112',amb:'999',med:'111',medN:'NHS 111 (urgent, not life-threatening)',coast:'999 or 112, ask for the Coastguard',src:'https://www.nhs.uk/nhs-services/urgent-and-emergency-care-services/find-urgent-and-emergency-care-services',srcN:'NHS: find urgent and emergency care'},
- IE:{n:'Ireland',all:'112',alt:'999',amb:'112',coast:'112 or 999, ask for the Coast Guard',fc:'ireland'},NO:{n:'Norway',all:'112',amb:'113',note:'Police 112 · Fire 110 · Ambulance 113',fc:'norway'},
+ IE:{n:'Ireland',all:'112',alt:'999',amb:'112',fc:'ireland'},NO:{n:'Norway',all:'112',allN:'police',amb:'113',note:'Ambulance 113 · Police 112 · Fire 110',fc:'norway'},
  DK:{n:'Denmark',all:'112',amb:'112',fc:'denmark'},SE:{n:'Sweden',all:'112',amb:'112',fc:'sweden'},FI:{n:'Finland',all:'112',amb:'112',fc:'finland'},
- DE:{n:'Germany',all:'112',amb:'112',note:'Fire and ambulance 112 · Police 110',fc:'germany'},NL:{n:'Netherlands',all:'112',amb:'112',fc:'netherlands'},BE:{n:'Belgium',all:'112',amb:'112',fc:'belgium'},
- FR:{n:'France',all:'112',amb:'15',note:'Ambulance (SAMU) 15 · Police 17 · Fire 18 · Sea rescue 196',fc:'france'},ES:{n:'Spain',all:'112',amb:'112',fc:'spain'},PT:{n:'Portugal',all:'112',amb:'112',fc:'portugal'},
- IT:{n:'Italy',all:'112',amb:'118',fc:'italy'},PL:{n:'Poland',all:'112',amb:'999',fc:'poland'},US:{n:'United States',all:'911',amb:'911',fc:'usa'},CA:{n:'Canada',all:'911',amb:'911',fc:'canada'},
- IN:{n:'India',all:'112',amb:'108',note:'Ambulance 108 in most states',fc:'india'},AE:{n:'United Arab Emirates',all:'999',amb:'998',note:'Police 999 · Ambulance 998 · Fire 997',fc:'united-arab-emirates'},
- SA:{n:'Saudi Arabia',all:'911',amb:'997',fc:'saudi-arabia'},QA:{n:'Qatar',all:'999',amb:'999',fc:'qatar'},OM:{n:'Oman',all:'9999',amb:'9999',fc:'oman'},
- SG:{n:'Singapore',all:'995',amb:'995',note:'Ambulance and fire 995 · Police 999',fc:'singapore'},AU:{n:'Australia',all:'000',alt:'112',amb:'000',fc:'australia'},
- JP:{n:'Japan',all:'119',amb:'119',note:'Ambulance and fire 119 · Police 110 · Coast Guard 118',fc:'japan'},KR:{n:'South Korea',all:'119',amb:'119',note:'Police 112',fc:'south-korea'},
- TW:{n:'Taiwan',all:'119',amb:'119',note:'Police 110',fc:'taiwan'},CN:{n:'China',all:'120',amb:'120',note:'Ambulance 120 · Police 110 · Fire 119',fc:'china'},
- BR:{n:'Brazil',all:'192',amb:'192',note:'Ambulance 192 · Police 190 · Fire 193',fc:'brazil'},VN:{n:'Vietnam',all:'115',amb:'115',note:'Ambulance 115 · Fire 114 · Police 113 · Search and rescue 112',fc:'vietnam'}};
+ DE:{n:'Germany',all:'112',amb:'112',note:'Ambulance and fire 112 · Police 110',fc:'germany'},NL:{n:'Netherlands',all:'112',amb:'112',fc:'netherlands'},BE:{n:'Belgium',all:'112',amb:'112',note:'Ambulance 112 · Police 101',fc:'belgium'},
+ FR:{n:'France',all:'112',amb:'15',note:'Ambulance (SAMU) 15 · Police 17 · Fire 18 · Deaf and hard of hearing (SMS, chat, video) 114',fc:'france'},ES:{n:'Spain',all:'112',amb:'112',fc:'spain'},PT:{n:'Portugal',all:'112',amb:'112',fc:'portugal'},
+ IT:{n:'Italy',all:'112',allN:'police',amb:'118',note:'Ambulance 118 · Fire 115 · Police 112',fc:'italy'},PL:{n:'Poland',all:'112',amb:'999',note:'Ambulance 999 · Fire 998 · Police 997 · 112 for all',fc:'poland'},US:{n:'United States',all:'911',amb:'911',fc:'usa'},CA:{n:'Canada',all:'911',amb:'911',coast:'Coastguard maritime emergencies 1 800 463 4393',fc:'canada'},
+ IN:{n:'India',all:'112',amb:'112',note:'112 for ambulance, fire and police (English and Hindi)',fc:'india'},AE:{n:'United Arab Emirates',all:'999',allN:'police',amb:'998',note:'Ambulance 998 · Fire 997 · Police 999',fc:'united-arab-emirates'},
+ SA:{n:'Saudi Arabia',all:'911',amb:'911',alt:'112',note:'911 for ambulance, fire and police · 112 if you do not have a Saudi SIM card',fc:'saudi-arabia'},QA:{n:'Qatar',all:'999',amb:'999',fc:'qatar'},OM:{n:'Oman',all:'9999',amb:'9999',fc:'oman'},
+ SG:{n:'Singapore',all:'995',amb:'995',note:'Ambulance and fire 995 · Police 999',fc:'singapore'},AU:{n:'Australia',all:'000',amb:'000',fc:'australia'},
+ JP:{n:'Japan',all:'119',amb:'119',note:'Ambulance and fire 119 · Police 110',fc:'japan'},KR:{n:'South Korea',all:'119',amb:'119',note:'Ambulance and fire 119 · Police 112 · Travel hotline with interpreting 1330',fc:'south-korea'},
+ TW:{n:'Taiwan',all:'119',amb:'119',note:'Ambulance and fire 119 · Police 110',coast:'Coastguard 118',fc:'taiwan'},CN:{n:'China',all:'120',amb:'120',note:'Ambulance 120 · Fire 119 · Police 110 · Traffic police 122',coast:'Maritime Search and Rescue Centre 12395',fc:'china'},
+ BR:{n:'Brazil',all:'192',amb:'192',note:'Ambulance 192 · Fire 193 · Police 190 or 911',fc:'brazil'},VN:{n:'Vietnam',all:'115',amb:'115',note:'Ambulance 115 · Fire 114 · Police 113 · National search and rescue 112 · Lines operate in Vietnamese only',fc:'vietnam'}};
+const EM_CHECKED='17 December 2026';
 /* starter list: UK coastal hospitals with A&E (positions approximate; confirm on the NHS finder) */
 const HOSP0=[['Aberdeen Royal Infirmary',57.1547,-2.1360],['Raigmore Hospital, Inverness',57.4757,-4.1897],['Ninewells Hospital, Dundee',56.4645,-3.0362],['Royal Infirmary of Edinburgh',55.9216,-3.1347],['Gilbert Bain Hospital, Lerwick',60.1527,-1.1531],['Balfour Hospital, Kirkwall',58.9780,-2.9500],
  ['Royal Victoria Infirmary, Newcastle',54.9801,-1.6205],['James Cook University Hospital, Middlesbrough',54.5513,-1.2142],['Hull Royal Infirmary',53.7445,-0.3580],['Diana, Princess of Wales Hospital, Grimsby',53.5536,-0.0874],
@@ -1495,10 +1724,10 @@ async function emGov(c){if(!HOSTED||!EMN[c]?.fc||EM.live[c])return;try{const r=a
   const d=document.createElement('div');d.innerHTML=part.body;const h=[...d.querySelectorAll('h2,h3')].find(x=>/emergency services/i.test(x.textContent));if(!h)return;let t=[],n=h.nextElementSibling;while(n&&!/^H[23]$/.test(n.tagName)){t.push(n.textContent.trim());n=n.nextElementSibling}
   EM.live[c]={txt:t.join('\n').slice(0,600),at:new Date().toISOString()};saveEM();emNumbers()}catch(e){}}
 function emNumbers(){const c=EM.cc,E=EMN[c]||EMN.GB,p=emPoint(),L=EM.live[c];
-  $('emnum').innerHTML=`<a class="btn p" style="font-size:20px;padding:14px 18px;background:#c62828;border-color:#c62828" href="tel:${E.all}">Call ${E.all} · emergency</a>${E.amb&&E.amb!==E.all?`<a class="btn" style="font-size:18px;padding:12px 16px" href="tel:${E.amb}">Ambulance ${E.amb}</a>`:''}${E.alt?`<a class="btn" href="tel:${E.alt}">${E.alt}</a>`:''}${E.med?`<a class="btn" href="tel:${E.med}">${esc(E.medN)}</a>`:''}
-  <p class="note" style="margin:6px 0 0">${esc(E.n)}${E.note?' · '+esc(E.note):''}${p?.sea?' · At sea: VHF channel 16 or DSC distress, then follow the installation emergency response plan.':E.coast?' · Coastguard: '+esc(E.coast):''}</p>
+  $('emnum').innerHTML=`<a class="btn p" style="font-size:20px;padding:14px 18px;background:#c62828;border-color:#c62828" href="tel:${E.amb}">Call ${E.amb} · ${E.amb===E.all?'emergency':'ambulance'}</a>${E.amb!==E.all?`<a class="btn" style="font-size:18px;padding:12px 16px" href="tel:${E.all}">${E.all} · ${E.allN||'all services'}</a>`:''}${E.alt?`<a class="btn" href="tel:${E.alt}">${E.alt}</a>`:''}${E.med?`<a class="btn" href="tel:${E.med}">${esc(E.medN)}</a>`:''}
+  <p class="note" style="margin:6px 0 0">${esc(E.n)}${E.note?' · '+esc(E.note):''}${p?.sea?' · At sea: VHF channel 16 or DSC distress, then follow the installation emergency response plan.':E.coast?' · '+esc(E.coast):''}</p>
   ${L?`<details><summary>Official text (GOV.UK, fetched ${esc(lfmt(L.at))})</summary><p class="note" style="white-space:pre-line">${esc(L.txt)}</p></details>`:''}
-  <p class="note">Source: <a href="${fcUrl(c)}" target="_blank" rel="noopener">${c==='GB'?esc(E.srcN):'GOV.UK travel advice: getting help in '+esc(E.n)}</a>. Check the official page before you travel. UK FCDO 24/7 for British nationals abroad: <a href="tel:+442070085000">+44 20 7008 5000</a>.</p>`}
+  <p class="note">Source: <a href="${fcUrl(c)}" target="_blank" rel="noopener">${c==='GB'?esc(E.srcN):'GOV.UK travel advice: getting help in '+esc(E.n)}</a>. Numbers checked against this page on ${EM_CHECKED}; check it again before you travel. UK FCDO 24/7 for British nationals abroad: <a href="tel:+442070085000">+44 20 7008 5000</a>.</p>`}
 const INS={work:'Employer or offshore medical cover',travel:'Personal travel insurance',public:'Public healthcare only (NHS, GHIC/EHIC or local)',none:'No cover / not sure'};
 function insFit(h){const I=EM.ins;if(!I)return ['a','Cover not confirmed yet'];if(I.type==='public'||I.type==='none')return [h.ae==='yes'?'g':'a',I.type==='public'?'Public cover: check what it includes on the official page':'No cover: ask about charges before non-emergency care'];
   const net=(I.net||'').toLowerCase().split(/\n|;/).map(s=>s.trim()).filter(s=>s.length>3);if(net.some(s=>h.n.toLowerCase().includes(s)||s.includes(h.n.toLowerCase().split(',')[0])))return ['g',`On your ${I.name||'insurer'} list`];
@@ -1613,7 +1842,7 @@ const TPL={
  eu:{n:'EU · VAT invoice fields (Directive 2006/112/EC, Art. 226)',tax:'VAT',dist:'km',mr:0,decl:'I confirm these expenses were incurred for business purposes.',cols:[['Invoice date','date'],['Supplier','merchant'],['Supplier VAT ID','taxid'],['Country','country'],['Category','cat'],['Business purpose','purpose'],['Currency','cur'],['Taxable amount','net'],['VAT rate %','rate'],['VAT amount','tax'],['Total','gross'],['Payment method','pay'],['Receipt ref','rref']]},
  in:{n:'India · GST (GSTIN on tax invoice)',tax:'GST',dist:'km',mr:0,decl:'I confirm these expenses were incurred for business purposes.',cols:[['Invoice date','date'],['Supplier','merchant'],['Supplier GSTIN','taxid'],['Category','cat'],['Business purpose','purpose'],['Currency','cur'],['Taxable value','net'],['GST rate %','rate'],['GST amount','tax'],['Invoice total','gross'],['Payment method','pay'],['Receipt ref','rref']]},
  us:{n:'US · IRS (business purpose, sales tax)',tax:'Sales tax',dist:'miles',mr:0,decl:'I certify these expenses were ordinary and necessary business expenses.',cols:[['Date','date'],['Vendor','merchant'],['Category','cat'],['Business purpose','purpose'],['Place','country'],['Currency','cur'],['Amount before tax','net'],['Sales tax','tax'],['Total','gross'],['Payment method','pay'],['Business miles','miles'],['Receipt ref','rref']]}};
-const CATS=['Fuel','EV charging','Car hire','Hotel','Meals and subsistence','Parking and tolls','Rail, air or ferry','Taxi','Mileage (own vehicle)','Other'];
+const CATS=['Fuel','EV charging','Carbon credits (retired)','Car hire','Hotel','Meals and subsistence','Parking and tolls','Rail, air or ferry','Taxi','Mileage (own vehicle)','Other'];
 const curTpl=()=>TRIP.tpl==='custom'&&TRIP.custom?{n:'Your template',tax:'Tax',dist:'miles',mr:0,decl:'',cols:TRIP.custom}:TPL[TRIP.tpl]||TPL.uk;
 function mapHeader(h){const s=h.toLowerCase();const m=[['date','date'],['vat no','taxid'],['vat number','taxid'],['gstin','taxid'],['tax number','taxid'],['tax id','taxid'],['vendor','merchant'],['supplier','merchant'],['merchant','merchant'],['payee','merchant'],['categ','cat'],['type','cat'],['purpose','purpose'],['desc','notes'],['note','notes'],['country','country'],['place','country'],['curr','cur'],['net','net'],['before tax','net'],['taxable','net'],['rate','rate'],['vat','tax'],['gst','tax'],['tax','tax'],['gross','gross'],['total','gross'],['amount','gross'],['pay','pay'],['method','pay'],['mile','miles'],['km','miles'],['distance','miles'],['receipt','rref'],['ref','rref']];
   for(const [k,f] of m)if(s.includes(k))return f;return ''}
@@ -1623,7 +1852,7 @@ const expCSV=()=>'\ufeff'+[curTpl().cols.map(c=>c[0]),...expRows()].map(r=>r.map
 function totals(){const by={},cur={};let tax=0;for(const e of TRIP.exp){const g=+e.gross||0;by[e.cat]=(by[e.cat]||0)+g;cur[e.cur]=(cur[e.cur]||0)+g;tax+=+e.tax||0}return {by,cur,tax}}
 function tripText(){const T_=totals(),cur=Object.entries(T_.cur).map(([c,v])=>`${c} ${v.toFixed(2)}`).join(' + ')||'none';
   const _s=apStatus('trip');return `TERAOM trip: ${TRIP.name||'Crew trip'} (rev ${TRIP.rev})\nContractor confirmation: ${_s?_s.txt:'not yet confirmed'}${TRIP.who?'\nTraveller: '+TRIP.who:''}\n\nItinerary (local time):\n`+TRIP.items.map(x=>`• ${lfmt(x.t)}  ${x.title}${x.status&&x.status!=='planned'?' ['+x.status+']':''}${x.ref?' ref '+x.ref:''}`).join('\n')+
-  emText()+`\n\nExpenses: ${TRIP.exp.length} item(s), total ${cur}, ${curTpl().tax} ${T_.tax.toFixed(2)}${J?`\nWeather status for the transfer: ${({g:'Go',a:'Caution',r:'No-go'})[J.rag]}`:''}`}
+  emText()+(typeof tcCalc==='function'&&tcCalc()?`\n\nTravel carbon (road leg): ${tcCalc().mine.kg.toFixed(1)} kg CO2e by ${TCF[tcCalc().cur].n.toLowerCase()}`:'')+`\n\nExpenses: ${TRIP.exp.length} item(s), total ${cur}, ${curTpl().tax} ${T_.tax.toFixed(2)}${J?`\nWeather status for the transfer: ${({g:'Go',a:'Caution',r:'No-go'})[J.rag]}`:''}`}
 function tripHTML(snap){const S=snap||TRIP,T_=curTpl(),tt=totals(),e=esc,rows=expRows();
   return `<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>${e(S.name||'Trip report')}</title><style>body{font:11pt/1.45 Arial,Helvetica,sans-serif;color:#111;margin:16mm;max-width:270mm}h1{font-size:17pt;margin:0}h2{font-size:12.5pt;color:#0b3d5c;border-bottom:1.5px solid #0b3d5c;margin:16px 0 6px}table{border-collapse:collapse;width:100%;font-size:9.5pt}th,td{border:1px solid #9aa;padding:3px 5px;text-align:left;vertical-align:top}th{background:#e6eef2}.small{font-size:8.5pt;color:#333}img{max-width:180px;max-height:180px;margin:4px;border:1px solid #ccc}@media print{tr{break-inside:avoid}}</style></head><body>
 <p class="small">TERAOM Limited · Crew travel itinerary and expenses</p><h1>${e(S.name||'Crew trip')}</h1>
@@ -2133,7 +2362,7 @@ $('t').oninput=e=>setT(+e.target.value);
 let timer=null;$('play').onclick=()=>{if(timer){clearInterval(timer);timer=null;$('play').textContent='▶';$('play').setAttribute('aria-label','Play forecast');return}
   $('play').textContent='❚❚';$('play').setAttribute('aria-label','Pause forecast');timer=setInterval(()=>setT((T+1)%NT),RM?1200:450)};
 function showTab(id){for(const b of $('tabs').children){const on=b.dataset.p===id;b.setAttribute('aria-selected',on)}for(const p of document.querySelectorAll('.pane'))p.hidden=p.id!==id;
-  if(id==='pSeason')enso();if(id==='pAssets')assetsPane();if(id==='pMission')mission();if(id==='pVes')vesselsPane();if(id==='pJourney')journey();if(id==='pEm')emergency();if(id==='pTrip'){apUI();$('tcust').hidden=TRIP.tpl!=='custom';if(!editX)expForm(null);tripUI()}if(id==='pPriv')plog();if(id==='pAlerts'){alerts();hzUI()}if(id==='pRoute')planRoute();if(id==='pSite')site()}
+  if(id==='pSeason')enso();if(id==='pAssets')assetsPane();if(id==='pMission')mission();if(id==='pVes')vesselsPane();if(id==='pJourney')journey();if(id==='pEm')emergency();if(id==='pTrip'){apUI();$('tcust').hidden=TRIP.tpl!=='custom';if(!editX)expForm(null);tripUI()}if(id==='pPriv')plog();if(id==='pAlerts'){alerts();hzUI()}if(id==='pRep'){rpLocUI();if(RPD)setTimeout(()=>rpDraw($('rpc'),RPD),30)}if(id==='pRoute')planRoute();if(id==='pSite')site()}
 $('tabs').onclick=e=>{const b=e.target.closest('[data-p]');if(b)showTab(b.dataset.p)};
 
 async function load(){
