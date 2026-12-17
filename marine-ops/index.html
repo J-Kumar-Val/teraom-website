@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TERAOM Marine Ops Weather</title>
+<meta name="claude:search" content="A Windy-style interactive marine weather map for offshore survey and operations, with animated wind, wave and current flow, a grouped layer menu, forecast model switcher, pressure isobars and port overlays. Users set operation limits, scrub a 72-hour timeline, tap sites for workability and weather windows, plan vessel routes with best departure time, import KML or GPX survey lines, save sites with alerts and view a seasonal Niño3.4 outlook. Dark nautical chart styling with a magenta accent.">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d1c24;--panel:#13262f;--deep:#0b1a21;--line:#244250;--ink:#e8f1f4;--mute:#9db4bd;--acc:#ff2f92;--ok:#20b37a;--warn:#f0b429;--bad:#e0435c;--sea:#0a2a38}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Overpass,system-ui,sans-serif;overflow-x:clip}
+button,select,input{font:inherit;color:inherit}
+h1,h2,h3{margin:0;line-height:1.1}
+h2{font-size:22px;font-weight:800;margin-bottom:10px}
+h3{font-size:15px;font-weight:800;margin:14px 0 6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 14px}
+pre,.scroll{overflow-x:auto}
+.kpi .st{display:inline-block;font-size:13px}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute)}.stack td:empty{display:none}}
+.note{font-size:12px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<style>
+header{display:flex;align-items:center;gap:8px 10px;padding:8px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+header h1{font-size:19px;font-weight:800}
+header h1 b{color:var(--acc)}
+#mode{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:#2a3b42;color:var(--mute)}
+#mode.live{background:var(--ok);color:#04140d}
+.hsel{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+.hsel select{font-size:13px;padding:7px 6px;border-radius:8px;border:1px solid var(--line);background:var(--deep);min-height:38px;flex:1 1 0;max-width:240px}
+@media(max-width:700px){.hsel{width:100%;margin-left:0}.hsel select{max-width:none}}
+</style>
+<header>
+  <h1>TERAOM <b>Marine Ops</b><small id="ptag" style="display:block;font-size:12px;font-weight:600;color:var(--mute);margin-top:3px"></small></h1>
+  <div id="purpose" role="group" aria-label="Platform purpose" style="display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden"><button data-pu="energy" style="border:0;padding:7px 12px;min-height:38px;font-size:13px;font-weight:700;cursor:pointer;background:transparent">Energy</button><button data-pu="rest" style="border:0;padding:7px 12px;min-height:38px;font-size:13px;font-weight:700;cursor:pointer;background:transparent">Restoration</button></div>
+  <span id="mode">Loading…</span>
+  <div class="hsel">
+    <select id="region" aria-label="Region"></select>
+    <select id="model" aria-label="Atmosphere model"></select>
+    <select id="hwave" aria-label="Wave model"></select>
+  </div>
+</header>
+
+<style>
+#stage{position:relative;height:min(70vh,760px);min-height:440px;background:var(--sea);touch-action:none;overflow:hidden}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.fab{position:absolute;border:0;background:rgba(9,22,28,.86);color:var(--ink);border-radius:10px;min-width:44px;min-height:44px;font-weight:700;cursor:pointer}
+#lyrbtn{top:8px;left:8px;padding:0 14px;display:flex;align-items:center;gap:8px}
+#lyrbtn i{width:12px;height:12px;border-radius:3px;background:var(--acc);display:inline-block}
+#tools{position:absolute;top:8px;right:8px;display:flex;flex-direction:column;gap:6px}
+#tools .fab{position:static;font-size:13px;padding:0 8px}
+#tools .fab[aria-pressed=true]{background:var(--acc);color:#fff}
+#legend{position:absolute;left:8px;right:64px;bottom:8px;display:flex;align-items:center;gap:8px;background:rgba(9,22,28,.86);border-radius:99px;padding:5px 12px;font-size:12px;max-width:520px}
+#legend .bar{flex:1;height:10px;border-radius:5px}
+#legend .u{font-weight:800}
+#legend2{position:absolute;left:8px;top:108px;width:min(300px,calc(100% - 76px));max-height:calc(100% - 170px);overflow-y:auto;background:rgba(9,22,28,.95);border:1px solid var(--line);border-radius:12px;padding:10px 12px;z-index:5}
+#legend2 label{display:grid;grid-template-columns:22px 26px minmax(0,1fr) auto;align-items:center;gap:6px;min-height:40px;cursor:pointer;font-size:14px;font-weight:600}
+#legend2 label.sub{padding-left:22px;font-size:13px;font-weight:500;min-height:34px}
+#legend2 input{width:18px;height:18px;accent-color:var(--acc)}
+#legend2 svg{width:22px;height:22px}
+#legend2 .c{color:var(--mute);font-size:12px}
+#probe{position:absolute;left:8px;top:108px;background:rgba(9,22,28,.86);border-radius:8px;padding:5px 9px;font-size:12px;color:var(--mute);pointer-events:none}
+#probe b{color:var(--ink);font-size:15px}
+#load{position:absolute;inset:0;display:grid;place-items:center;background:rgba(8,20,26,.78);font-weight:600;text-align:center;padding:20px}
+#load[hidden]{display:none}
+#routehint{position:absolute;left:50%;top:8px;transform:translateX(-50%);background:var(--acc);color:#fff;border-radius:99px;padding:8px 14px;font-size:13px;font-weight:700;display:none}
+</style>
+<section id="stage" aria-label="Forecast map">
+  <canvas id="field"></canvas>
+  <canvas id="flow"></canvas>
+  <canvas id="over"></canvas>
+  <button class="fab" id="lyrbtn" aria-haspopup="dialog"><i></i><span id="lyrname">Waves Hs</span></button>
+  <button class="fab" id="legbtn" aria-expanded="false" aria-controls="legend2" style="top:58px;left:8px;padding:0 14px;display:flex;align-items:center;gap:8px"><i style="width:12px;height:12px;border-radius:50%;background:#2fb88e;display:inline-block"></i>Assets <span id="legn" class="note" style="color:var(--mute)"></span></button>
+  <div id="legend2" hidden role="group" aria-label="Asset legend">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><b style="flex:1">Show on map</b><button class="btn" id="legnone" style="min-height:36px;padding:4px 10px">None</button><button class="x" id="legx" aria-label="Close asset legend" style="width:36px;height:36px">✕</button></div>
+    <div id="legrows"></div>
+    <p class="note" style="margin:6px 0 0">Positions are indicative. Load authoritative registers in Assets.</p>
+  </div>
+  <div id="tools">
+    <button class="fab" id="zin" aria-label="Zoom in">+</button>
+    <button class="fab" id="zout" aria-label="Zoom out">−</button>
+    <button class="fab" id="zfit" aria-label="Fit region">Fit</button>
+    <button class="fab" id="tPart" aria-pressed="true" aria-label="Particles animation">Flow</button>
+    <button class="fab" id="tIso" aria-pressed="false" aria-label="Pressure isobars">Isob</button>
+    <button class="fab" id="tNum" aria-pressed="false" aria-label="Show values">123</button>
+    <button class="fab" id="tRoute" aria-pressed="false" aria-label="Route planning mode">Route</button>
+    <button class="fab" id="tHome" aria-pressed="false" aria-label="Set home by tapping the map">Home</button>
+    <button class="fab" id="tMap" aria-label="Street and Windy map view">Map+</button>
+  </div>
+  <div id="routehint">Tap the sea to add waypoints</div>
+  <div id="probe" hidden></div>
+  <div id="legend"></div>
+  <div id="load">Fetching open marine forecasts…</div>
+</section>
+
+<style>
+#time{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--panel);border-bottom:1px solid var(--line)}
+#play{width:44px;height:44px;border-radius:50%;border:0;background:var(--acc);color:#fff;font-size:16px;cursor:pointer;flex:none}
+#t{flex:1;accent-color:var(--acc);height:44px}
+#tlab{font-size:14px;font-weight:700;min-width:8.6em;text-align:right}
+</style>
+<div id="time">
+  <button id="play" aria-label="Play forecast">▶</button>
+  <input id="t" type="range" min="0" max="71" value="0" aria-label="Forecast hour">
+  <span id="tlab"></span>
+</div>
+
+<style>
+#sheet{position:fixed;inset:0;z-index:20;display:none;background:rgba(3,10,14,.55)}
+#sheet.open{display:block}
+#sheet .in{position:absolute;left:0;top:0;bottom:0;width:min(560px,100%);background:#1a2d36;overflow-y:auto;padding:14px 14px 40px;box-shadow:8px 0 30px rgba(0,0,0,.4)}
+#sheet .top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+#sheet .top h2{margin:0;flex:1}
+#lsearch{width:100%;font-size:16px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--deep);margin:6px 0 4px}
+.grp{font-size:13px;color:var(--mute);font-weight:700;margin:14px 0 6px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.tile{border:1px solid var(--line);background:var(--deep);border-radius:10px;padding:0;cursor:pointer;text-align:left;overflow:hidden;min-height:64px}
+.tile i{display:block;height:26px}
+.tile span{display:block;padding:6px 8px;font-size:13px;font-weight:700;line-height:1.2}
+.tile[aria-pressed=true]{outline:2px solid var(--acc);outline-offset:-2px}
+.ovl{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:4px 10px}
+.ovl label{display:flex;align-items:center;gap:10px;min-height:40px;font-weight:600;cursor:pointer}
+.ovl input{width:20px;height:20px;accent-color:var(--acc)}
+.x{border:0;background:var(--deep);border-radius:50%;width:44px;height:44px;font-size:18px;cursor:pointer}
+</style>
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheeth">
+  <div class="in">
+    <div class="top"><h2 id="sheeth">Layers</h2><button class="x" id="sclose" aria-label="Close layers">✕</button></div>
+    <input id="lsearch" type="search" placeholder="Search layers" aria-label="Search layers">
+    <div id="lgroups"></div>
+    <div class="grp">Display on map</div>
+    <div class="ovl">
+      
+      
+      
+      
+      <label><input type="checkbox" id="oJour" checked> Crew journey</label>
+      
+      <label><input type="checkbox" id="oArea" checked> Areas from KML</label>
+      <label><input type="checkbox" id="oSites" checked> My sites</label>
+      <label><input type="checkbox" id="oTracks" checked> Survey lines (KML/GPX)</label>
+      <label><input type="checkbox" id="oGrid"> Lat/lon grid</label>
+    </div>
+  </div>
+</div>
+
+<style>
+#tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 0 2px}
+#tabs button{flex:none;border:1px solid var(--line);background:var(--deep);border-radius:99px;padding:9px 14px;min-height:42px;font-weight:700;font-size:14px;cursor:pointer}
+#tabs button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:12px 0 18px}
+@media(min-width:900px){.grid2{grid-template-columns:minmax(0,330px) minmax(0,1fr)}}
+@media(max-width:899px){.grid2>div{order:-1}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+label.f{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
+select.f,input.f{width:100%;font-size:16px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--deep)}
+.lims{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:6px 0 12px}
+.kpi{background:var(--deep);border-radius:10px;padding:10px}
+.kpi span{display:block;font-size:12px;color:var(--mute)}
+.kpi b{font-size:20px;font-weight:800;line-height:1.2}
+.st{display:inline-block;padding:2px 9px;border-radius:99px;font-weight:800;font-size:13px;white-space:nowrap}
+.st.ok{background:var(--ok);color:#03130c}.st.bad{background:var(--bad);color:#fff}.st.warn{background:var(--warn);color:#1c1300}
+canvas.ch{width:100%;height:190px;display:block}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+th,td{padding:6px 7px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--mute);font-weight:600}
+td.x{color:var(--bad);font-weight:800}
+.btn{border:1px solid var(--line);background:var(--deep);border-radius:8px;padding:9px 14px;min-height:44px;cursor:pointer;font-weight:700}
+a.btn{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.pane[hidden]{display:none}
+.pill{white-space:nowrap;font-size:11px;font-weight:800;padding:2px 7px;border-radius:99px}
+.pill.on{background:var(--ok);color:#03130c}.pill.nx{background:#2a3b42;color:var(--mute)}.pill.cf{background:var(--warn);color:#1c1300}
+.legs{list-style:none;margin:10px 0;padding:0;display:grid;gap:8px}
+.legs li{display:grid;grid-template-columns:12px minmax(0,1fr);gap:10px;background:var(--deep);border-radius:10px;padding:10px}
+.legs li i{border-radius:6px}
+.legs .g{background:var(--ok)}.legs .a{background:var(--warn)}.legs .r{background:var(--bad)}
+.legs b{display:block}.legs small{color:var(--mute);display:block}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:8px 0;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--acc);flex:none;margin-top:2px}
+#mapv{position:fixed;inset:0;z-index:30;background:var(--bg);display:none}
+#mapv.open{display:block}
+#mapv #mv{position:absolute;inset:56px 0 0 0}
+#mapv .top{display:flex;align-items:center;gap:10px;padding:6px 12px;height:56px}
+#confirm{position:fixed;inset:0;z-index:40;display:none;place-items:center;background:rgba(3,10,14,.6)}
+#confirm.open{display:grid}
+#confirm .card{max-width:420px;margin:16px}
+a{color:#8fd3ff}
+#src td,#src th{white-space:normal;text-align:left}
+</style>
+<main class="wrap">
+  <div id="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-p="pSite">Site forecast</button>
+    <button role="tab" aria-selected="false" data-p="pAssets">Assets</button>
+    <button role="tab" aria-selected="false" data-p="pJourney">Crew journey</button>
+    <button role="tab" aria-selected="false" data-p="pVes">Vessels</button>
+    <button role="tab" aria-selected="false" data-p="pRoute">Route planner</button>
+    <button role="tab" aria-selected="false" data-p="pAlerts">My sites &amp; alerts</button>
+    <button role="tab" aria-selected="false" data-p="pSeason">Seasonal outlook</button>
+    <button role="tab" aria-selected="false" data-p="pData">Data &amp; models</button>
+    <button role="tab" aria-selected="false" data-p="pPriv">Privacy &amp; GDPR</button>
+    <button role="tab" aria-selected="false" data-p="pPlans">Plans &amp; pricing</button>
+  </div>
+  <div class="grid2">
+    <section class="card" aria-labelledby="oph">
+      <h2 id="oph">Operation &amp; limits</h2>
+      <label class="f" for="op">Operation type</label>
+      <select class="f" id="op"></select>
+      <div class="lims">
+        <div><label class="f" for="lhs">Max Hs (m)</label><input class="f" id="lhs" type="number" step="0.1" min="0"></div>
+        <div><label class="f" for="ltp">Max Tp (s)</label><input class="f" id="ltp" type="number" step="1" min="0"></div>
+        <div><label class="f" for="lws">Max wind (kn)</label><input class="f" id="lws" type="number" step="1" min="0"></div>
+        <div><label class="f" for="lcu">Max current (kn)</label><input class="f" id="lcu" type="number" step="0.1" min="0"></div>
+        <div><label class="f" for="lvi">Min visibility (km)</label><input class="f" id="lvi" type="number" step="0.5" min="0"></div>
+        <div><label class="f" for="ldur">Window needed (h)</label><input class="f" id="ldur" type="number" step="1" min="1"></div>
+      </div>
+      <p class="note">Indicative limits. Replace with vessel RAOs, MWS criteria or the client's PMSC limits before use.</p>
+    </section>
+
+    <div>
+      <section class="card pane" id="pSite" aria-labelledby="sh">
+        <h2 id="sh">Site forecast</h2>
+        <div id="site"><p style="margin:0">Tap any sea point on the map for a 72-hour workability read-out, tide curve, first weather window and limiting parameter.</p></div>
+      </section>
+
+      <section class="card pane" id="pAssets" hidden aria-labelledby="ash">
+        <h2 id="ash">Assets</h2>
+        <div id="acard"></div>
+        <label class="f" for="afilt">Show</label>
+        <select class="f" id="afilt"><option value="all">All asset types</option><option value="port">Ports &amp; harbours</option><option value="wind">Offshore wind farms</option><option value="og">Oil &amp; gas installations</option><option value="air">Airports &amp; heliports</option><option value="coast">Coastal infrastructure</option><option value="mine">My asset register (incl. restoration sites)</option></select>
+        <div id="alist"></div>
+        <div class="row"><label class="btn" for="areg" style="display:inline-flex;align-items:center">Import asset register (CSV / GeoJSON / KML)</label><input id="areg" type="file" accept=".csv,.geojson,.json,.kml" hidden><button class="btn" id="aclr">Clear my register</button></div>
+        <p class="note">For a full global wind farm layer, load the Global Energy Monitor wind tracker CSV here (offshore rows are kept automatically). Also works with KML you draw yourself in Google Earth (points and polygons, e.g. lease areas or exclusion zones). Google Earth’s terms allow creating KML but not bulk-copying its content into another mapping dataset, so use your own or client-supplied positions. CSV columns: name, type (port / wind / og / rest), lat, lon, access (ctv / sov / heli / pilot), status, capacity (MW). Built-in positions are indicative centroids for situational awareness only; load EMODnet, NSTA or your client register for authoritative locations.</p>
+      </section>
+
+      <section class="card pane" id="pJourney" hidden aria-labelledby="jh">
+        <h2 id="jh">Crew journey: home to asset</h2>
+        <p style="margin:0">Plans the door-to-asset trip, checks each leg against metocean limits at its ETA, and recommends when to leave home. Leave time follows the map timeline.</p>
+        <label class="f" for="jfrom">Start from</label>
+        <select class="f" id="jfrom"></select>
+        <div class="row"><button class="btn" id="jgeo">Use my location</button><input class="f" id="jaddr" placeholder="Search address or postcode" aria-label="Search address or postcode" style="flex:1;min-width:180px"><button class="btn" id="jfind">Find</button></div>
+        <p class="note" id="jmsg">You can also turn on <b>Home</b> on the map and tap your start point.</p>
+        <label class="f" for="jasset">Destination asset</label>
+        <select class="f" id="jasset"></select>
+        <div class="lims">
+          <div><label class="f" for="jmode">Access mode</label><select class="f" id="jmode"></select></div>
+          <div><label class="f" for="jshift">Time on asset (h)</label><input class="f" id="jshift" type="number" min="1" step="1" value="12"></div>
+        </div>
+        <div id="jout"></div>
+        <h3>Share this journey</h3>
+        <p class="note" style="margin:0">Off by default. Your home address is never shared, only the start town or area.</p>
+        <div id="jcont"></div>
+        <div class="row"><input class="f" id="cname" placeholder="Name" aria-label="Contact name" style="flex:1;min-width:120px"><select class="f" id="crole" aria-label="Contact role" style="width:auto"><option>Family</option><option>Shift supervisor</option><option>Marine coordinator</option><option>Emergency contact</option></select><button class="btn" id="cadd">Add</button></div>
+        <label class="chk"><input type="radio" name="jwhat" value="status" checked> <span><b>Status and ETA only</b><br><small class="note">Leg times, RAG status, arrival and return. No position.</small></span></label>
+        <label class="chk"><input type="radio" name="jwhat" value="live"> <span><b>Plus live position during the journey</b><br><small class="note">Hosted app only. Stops automatically 1 hour after planned arrival, or when you press Stop.</small></span></label>
+        <label class="chk"><input type="checkbox" id="jconsent"> <span>I agree to share this journey with the people listed for this trip only. I can withdraw at any time.</span></label>
+        <div class="row"><button class="btn p" id="jcopy">Copy journey update</button><button class="btn" id="jlive">Start live sharing</button><button class="btn" id="jstop">Stop sharing</button></div>
+        <p class="note" id="jsmsg"></p>
+      </section>
+
+      <section class="card pane" id="pVes" hidden aria-labelledby="vh">
+        <h2 id="vh">Vessels</h2>
+        <p class="note" id="vsrc" style="margin:0 0 10px"></p>
+        <div id="vcard"></div>
+        <label class="f" for="vfilt">Show</label>
+        <div class="row" style="margin-top:0"><input class="f" id="vq" type="search" placeholder="Search vessels" aria-label="Search vessels" style="flex:1;min-width:160px"></div>
+        <select class="f" id="vfilt" style="margin-top:8px"><option value="all">All vessels</option><option value="watch">My watchlist</option><option value="alert">Above weather limits</option><optgroup label="Offshore wind services"><option value="ctv">Wind farm service vessels (CTV)</option><option value="sov">SOV &amp; walk-to-work</option><option value="hmc">Heavy maintenance &amp; construction</option><option value="csv">Construction support</option><option value="cab">Cable installation</option><option value="sur">Survey vessels</option><option value="grd">Guard &amp; scout vessels</option><option value="aht">Tugs &amp; anchor handling</option></optgroup><optgroup label="Other traffic"><option value="sup">Supply / PSV</option><option value="tank">Tankers</option><option value="cargo">Cargo</option><option value="fish">Fishing</option><option value="other">Other</option></optgroup></select>
+        <div id="vlist"></div>
+        <p class="note">Each vessel is checked against indicative limits for its type at its current position. Course projections are straight-line, 6 hours ahead.</p>
+      </section>
+
+      <section class="card pane" id="pRoute" hidden aria-labelledby="rh">
+        <h2 id="rh">Route planner</h2>
+        <p style="margin:0">Turn on <b>Route</b> on the map and tap waypoints, or import a survey line. The route is checked against your operation limits at each point's ETA.</p>
+        <div class="lims">
+          <div><label class="f" for="rspd">Transit speed (kn)</label><input class="f" id="rspd" type="number" step="0.5" min="1" value="10"></div>
+          <div><label class="f" for="rhs">Transit max Hs (m)</label><input class="f" id="rhs" type="number" step="0.1" min="0" value="3"></div>
+        </div>
+        <div class="row">
+          <button class="btn" id="rundo">Undo point</button>
+          <button class="btn" id="rclear">Clear route</button>
+          <label class="btn" for="gpx" style="display:inline-flex;align-items:center">Import KML / GPX</label>
+          <input id="gpx" type="file" accept=".gpx,.kml,application/gpx+xml,application/vnd.google-earth.kml+xml" hidden>
+        </div>
+        <div id="route"></div>
+      </section>
+
+      <section class="card pane" id="pAlerts" hidden aria-labelledby="ah">
+        <h2 id="ah">My sites &amp; alerts</h2>
+        <p style="margin:0">Save sites from the site forecast. Each one is checked against the current operation limits for the next 72 hours.</p>
+        <div id="alerts"></div>
+        <p class="note">Saved in this browser only. Push and email alerts need the TERAOM backend.</p>
+      </section>
+
+      <section class="card pane" id="pSeason" hidden aria-labelledby="seh">
+        <h2 id="seh">Seasonal outlook: Niño3.4</h2>
+        <div class="kpis">
+          <div class="kpi"><span>Multi-model mean, Dec 2026</span><b>+3.8 K</b></div>
+          <div class="kpi"><span>Mean by May 2027</span><b>+1.9 K</b></div>
+          <div class="kpi"><span>Model range, Feb 2027</span><b>2.2 to 4.5 K</b></div>
+        </div>
+        <canvas class="ch" id="enso" style="height:240px" aria-label="Niño3.4 sea surface temperature anomaly plume, June 2026 to May 2027"></canvas>
+        <p class="note">Values read by eye from the multi-model Niño3.4 plume issued Nov 2026 that you shared. Wire to the live WMO LC-LRFMME or Copernicus C3S seasonal feed before quoting figures.</p>
+        <h3>Why it matters for planning</h3>
+        <p style="margin:0">A strong El Niño through early 2027 shifts monsoon and cyclone behaviour across the Arabian Sea and Bay of Bengal, so campaign seasons there need wider weather-downtime allowances. North Sea effects are weak; use NAO outlooks for UK winter campaigns.</p>
+      </section>
+
+      <section class="card pane" id="pData" hidden aria-labelledby="dh">
+        <h2 id="dh">Data &amp; models</h2>
+        <div class="lims">
+          <div><label class="f" for="model2">Atmosphere model</label><select class="f" id="model2"></select></div>
+          <div><label class="f" for="wmodel">Wave model</label><select class="f" id="wmodel"></select></div>
+          <div><label class="f" for="omodel">Ocean model (currents, tides, SST)</label><select class="f" id="omodel"></select></div>
+          <div><label class="f" for="aqmodel">Air quality model</label><select class="f" id="aqmodel"></select></div>
+        </div>
+        <p class="note" id="mnote"></p>
+        <details><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:800">Model catalogue (<span id="mcount"></span> models)</summary>
+        <div class="scroll"><table class="stack"><thead><tr><th>Provider</th><th>Model</th><th>Resolution</th><th>Coverage</th><th>Access</th></tr></thead><tbody id="mcat"></tbody></table></div></details>
+        <p class="note">Live: streamed in the browser through Open-Meteo, which repackages national services' open data. Gateway: open data that the TERAOM backend downloads and serves in the same format (Copernicus Marine needs a free account). Models with no coverage for the selected region are greyed out in the menus.</p>
+        <h3>Data sources</h3>
+        <div class="scroll" id="src"><table>
+          <thead><tr><th>Dataset</th><th>Provides</th><th>Status</th></tr></thead>
+          <tbody id="srcb"></tbody>
+        </table></div>
+        <h3>Windy integration</h3>
+        <p style="margin:0">A Windy Premium account covers windy.com only. Embedding Windy here needs Windy API keys: <b>Map Forecast Professional</b> (Windy map under TERAOM layers) and <b>Point Forecast Professional</b> (asset forecasts, called through the TERAOM backend so the key stays private). Testing keys are for development only.</p>
+        <p class="note" id="wstat"></p>
+        <p class="note">Open-Meteo's free endpoint is non-commercial. A client service needs its paid API, a self-hosted instance, or direct ECMWF and Copernicus feeds. Model IDs follow Open-Meteo naming; confirm against their docs when deploying.</p>
+      </section>
+
+
+      <section class="card pane" id="pPlans" hidden aria-labelledby="plh">
+        <h2 id="plh">Plans &amp; pricing</h2>
+        <p style="margin:0">Metocean intelligence for offshore wind, oil &amp; gas, ports and marine restoration. Prices exclude VAT.</p>
+        <div id="plans" class="kpis" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:12px"></div>
+        <p class="note" id="paynote"></p>
+        <h3>Terms in brief</h3>
+        <ul class="note" style="margin:0;padding-left:18px">
+          <li>Forecasts and workability are decision support, not a substitute for the master's judgement, marine warranty surveyor advice or contracted forecast services.</li>
+          <li>Subscriptions renew monthly or yearly and can be cancelled at any time from the billing portal; access continues to the end of the paid period.</li>
+          <li>Data sources are credited in Data &amp; models and used under their licences.</li>
+          <li>TERAOM Limited, registered in England and Wales, company no. 13267209. Governed by the law of England and Wales.</li>
+        </ul>
+      </section>
+      <section class="card pane" id="pPriv" hidden aria-labelledby="ph">
+        <h2 id="ph">Privacy &amp; GDPR</h2>
+        <p style="margin:0">TERAOM Limited is the controller for this service. Location data is used only to keep people safe on journeys to and from assets, and to share journey status with people you choose.</p>
+        <h3>Your choices</h3>
+        <label class="chk"><input type="checkbox" id="cLoc"> <span><b>Use my location during active journeys</b><br><small class="note">Off by default. Never collected outside a journey you start.</small></span></label>
+        <label class="chk"><input type="checkbox" id="cShare"> <span><b>Allow journey sharing</b><br><small class="note">Needed before any update can be copied or sent.</small></span></label>
+        <label class="chk"><input type="checkbox" id="cHome"> <span><b>Remember my start point on this device</b><br><small class="note">Off by default. Stored only in this browser.</small></span></label>
+        <h3>How we handle it</h3>
+        <div class="scroll"><table id="ptab" class="stack"><thead><tr><th>Data</th><th>Purpose</th><th>Lawful basis</th><th>Kept for</th></tr></thead><tbody>
+          <tr><td>Live position (journey only)</td><td>Lone-worker safety, ETA to coordinators</td><td>Legitimate interests (worker safety); vital interests in an emergency</td><td>30 days, then deleted</td></tr>
+          <tr><td>Journey summary</td><td>Logistics, incident review</td><td>Legitimate interests</td><td>12 months</td></tr>
+          <tr><td>Family sharing</td><td>Reassurance for people you choose</td><td>Consent, withdrawable any time</td><td>Ends with the journey</td></tr>
+          <tr><td>AIS vessel tracks</td><td>Traffic awareness near assets</td><td>Legitimate interests; small craft hidden by default</td><td>30 days</td></tr>
+          <tr><td>Saved sites, assets, contacts</td><td>Your own planning</td><td>Stored on your device only</td><td>Until you delete them</td></tr>
+        </tbody></table></div>
+        <p class="note">Proposed retention periods: confirm in the DPIA. Live tracking of workers is systematic monitoring, so a DPIA, a worker-facing notice and consultation are needed before rollout. Hosting and processors stay in the UK or EU, with data processing agreements. See the <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/employment/monitoring-workers/data-protection-and-monitoring-workers/" rel="noopener">ICO guidance on monitoring workers</a>.</p>
+        <h3>Your rights</h3>
+        <p style="margin:0">Access, correct, delete, object and withdraw consent. Requests: privacy contact at TERAOM Limited. You can also complain to the ICO.</p>
+        <div class="row"><button class="btn" id="pexp">Copy my data (JSON)</button><button class="btn" id="pdel">Delete all my data</button><span class="note" id="pmsg"></span></div>
+        <h3>Activity log</h3>
+        <div id="plog"></div>
+      </section>
+    </div>
+  </div>
+</main>
+<footer class="wrap note" style="padding:6px 14px 30px;text-align:center">TERAOM Limited · Marine Ops Weather prototype · Forecast guidance only; not a substitute for the master's judgement or contracted forecast services. Coastline: Natural Earth.</footer>
+
+<div id="mapv" role="dialog" aria-modal="true" aria-labelledby="mvh"><div class="top"><h2 id="mvh" style="margin:0;flex:1;font-size:18px">Street &amp; Windy map</h2><button class="x" id="mvclose" aria-label="Close map">✕</button></div><div id="mv"></div></div>
+<div id="confirm" role="alertdialog" aria-modal="true" aria-labelledby="cfh"><div class="card"><h2 id="cfh">Delete all data on this device?</h2><p>Saved sites, routes, assets, contacts, consents and the activity log will be removed from this browser. This cannot be undone.</p><div class="row"><button class="btn" id="cfno">Cancel</button><button class="btn p" id="cfyes">Delete</button></div></div></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NT=72;
+const t0=new Date();t0.setMinutes(0,0,0);
+const fmtT=h=>new Date(t0.getTime()+Math.round(h*12)/12*3600e3).toLocaleString('en-GB',{weekday:'short',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'UTC'})+' UTC';
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let COAST50=null,COAST110=null;
+const OMB=k=>CONFIG.OM_PROXY?`${CONFIG.OM_PROXY}/${k}`:{marine:'https://marine-api.open-meteo.com',forecast:'https://api.open-meteo.com',aq:'https://air-quality-api.open-meteo.com'}[k];
+const RG=(n,bbox,step,o={})=>{const [W,E,S,N]=bbox,m=o.m??step;const lon0=o.lon0??W+m,lat1=o.lat1??N-m,lon1=o.lon1??E-m,lat0=o.lat0??S+m;
+  return {n,bbox,lon0,lat1,dlon:step,dlat:step,nx:Math.floor((lon1-lon0)/step+1e-6)+1,ny:Math.floor((lat1-lat0)/step+1e-6)+1,ports:o.ports||[]}};
+const REG={
+ GLB:RG('Global overview',[-180,180,-70,76],7.5,{lon0:-176.25,lat1:71.25,lon1:176.25,lat0:-63.75}),
+ NWE:RG('North Sea & NW Europe',[-16,14,45,64],1,{lon0:-12,lat1:62,lon1:10,lat0:48,ports:[['Lerwick',60.15,-1.14],['Aberdeen',57.14,-2.08],['Peterhead',57.5,-1.78],['Hull',53.74,-.28],['Grimsby',53.58,-.07],['Great Yarmouth',52.6,1.73],['Lowestoft',52.47,1.75],['Harwich',51.95,1.29],['Dover',51.12,1.33],['Southampton',50.9,-1.4],['Plymouth',50.37,-4.14],['Falmouth',50.15,-5.06],['Milford Haven',51.71,-5.03],['Liverpool',53.45,-3.02],['Belfast',54.62,-5.9],['Cork',51.85,-8.29],['Brest',48.38,-4.49],['Rotterdam',51.95,4.13],['Esbjerg',55.47,8.43]]}),
+ NOR:RG('Norway & Barents Sea',[-2,42,56,76],1.5,{ports:[['Bergen',60.4,5.3],['Stavanger',58.97,5.73],['Ålesund',62.47,6.15],['Kristiansund',63.11,7.73],['Tromsø',69.65,18.96],['Hammerfest',70.66,23.68],['Murmansk',68.97,33.07]]}),
+ BAL:RG('Baltic Sea',[9,31,53,66],1,{ports:[['Rostock',54.15,12.1],['Rønne',55.1,14.69],['Gdańsk',54.4,18.67],['Klaipėda',55.7,21.13],['Riga',57.0,24.1],['Tallinn',59.45,24.77],['Helsinki',60.15,24.95],['Stockholm',59.33,18.1]]}),
+ MED:RG('Mediterranean',[-7,37,30,46],1.5,{ports:[['Algeciras',36.13,-5.43],['Valencia',39.44,-.32],['Barcelona',41.35,2.17],['Marseille',43.33,5.33],['Genoa',44.4,8.92],['Malta Freeport',35.82,14.54],['Tunis Radès',36.8,10.27],['Piraeus',37.94,23.62],['Haifa',32.82,35],['Port Said',31.26,32.3]]}),
+ WAF:RG('West Africa & Gulf of Guinea',[-20,15,-12,16],1.5,{ports:[['Dakar',14.68,-17.42],['Abidjan',5.25,-4.02],['Tema',5.63,.01],['Lagos',6.43,3.4],['Bonny',4.43,7.15],['Port-Gentil',-.72,8.78],['Pointe-Noire',-4.78,11.83],['Luanda',-8.8,13.23]]}),
+ SAF:RG('Southern Africa',[8,40,-40,-20],1.5,{ports:[['Saldanha',-33.03,17.95],['Cape Town',-33.9,18.43],['Gqeberha',-33.96,25.63],['Durban',-29.87,31.03],['Maputo',-25.97,32.58]]}),
+ GUL:RG('Arabian Gulf & Red Sea',[32,60,12,31],1,{ports:[['Suez',29.95,32.55],['Jeddah',21.47,39.17],['Djibouti',11.6,43.14],['Kuwait',29.35,47.93],['Ras Tanura',26.64,50.16],['Dammam',26.5,50.2],['Hamad Port',25,51.6],['Jebel Ali',25.01,55.06],['Bandar Abbas',27.15,56.2]]}),
+ ARB:RG('Arabian Sea & west India',[46,82,1,32],1.5,{lon0:50,lat1:27.5,lon1:77,lat0:5,ports:[['Kandla',23,70.22],['Mundra',22.74,69.7],['Karachi',24.84,66.98],['Muscat',23.63,58.57],['Salalah',16.94,54],['Mumbai',18.95,72.84],['Mormugao',15.41,73.79],['Mangaluru',12.92,74.8],['Kochi',9.97,76.26],['Colombo',6.95,79.85]]}),
+ BOB:RG('Bay of Bengal',[74,102,1,27],1,{lon0:78,lat1:23,lon1:98,lat0:5,ports:[['Chennai',13.1,80.3],['Visakhapatnam',17.69,83.29],['Paradip',20.26,86.67],['Haldia',22.03,88.06],['Chattogram',22.31,91.8],['Thilawa',16.66,96.27],['Colombo',6.95,79.85]]}),
+ SCS:RG('Malacca Strait & South China Sea',[96,124,-4,25],1.5,{ports:[['Port Klang',3,101.36],['Singapore',1.26,103.84],['Bintulu',3.26,113.07],['Vung Tau',10.35,107.08],['Haiphong',20.86,106.68],['Hong Kong',22.3,114.17],['Manila',14.58,120.96]]}),
+ EAS:RG('Taiwan, Japan & Korea',[116,148,20,46],1.5,{ports:[['Kaohsiung',22.61,120.28],['Taichung',24.29,120.51],['Shanghai Yangshan',30.62,122.07],['Busan',35.1,129.04],['Ulsan',35.5,129.39],['Kitakyushu',33.95,130.95],['Kobe',34.67,135.2],['Yokohama',35.45,139.65],['Akita',39.75,140.07]]}),
+ AUW:RG('Australia North West Shelf',[106,132,-28,-8],1,{ports:[['Exmouth',-21.93,114.13],['Dampier',-20.66,116.71],['Port Hedland',-20.31,118.58],['Broome',-17.96,122.24],['Darwin',-12.47,130.84]]}),
+ AUS:RG('SE Australia & Bass Strait',[138,158,-46,-28],1,{ports:[['Melbourne',-37.84,144.92],['Geelong',-38.1,144.38],['Hobart',-42.88,147.34],['Eden',-37.07,149.9],['Port Kembla',-34.46,150.9],['Sydney Botany',-33.97,151.21]]}),
+ GOM:RG('Gulf of Mexico',[-99,-79,17,32],1,{ports:[['Corpus Christi',27.81,-97.4],['Galveston',29.31,-94.8],['Port Fourchon',29.1,-90.2],['Mobile',30.69,-88.04],['Tampa',27.92,-82.45],['Veracruz',19.2,-96.13],['Ciudad del Carmen',18.65,-91.83]]}),
+ USE:RG('US East Coast',[-82,-62,28,47],1,{ports:[['Boston',42.35,-71.05],['New Bedford',41.63,-70.92],['New York / NJ',40.67,-74.05],['Baltimore',39.27,-76.58],['Norfolk',36.95,-76.33],['Charleston',32.78,-79.93]]}),
+ USW:RG('US West Coast',[-132,-115,30,50],1,{ports:[['Seattle',47.6,-122.35],['Humboldt Bay',40.8,-124.17],['Oakland',37.8,-122.3],['Morro Bay',35.37,-120.86],['Los Angeles / Long Beach',33.74,-118.26]]}),
+ BRA:RG('Brazil: Santos & Campos basins',[-52,-32,-32,-16],1,{ports:[['Vitória',-20.32,-40.33],['Macaé',-22.38,-41.78],['Rio de Janeiro',-22.89,-43.18],['Itaguaí',-22.93,-43.83],['Santos',-23.98,-46.3]]})};
+REG.GLB.ports=Object.entries(REG).filter(([k])=>k!=='GLB').flatMap(([,r])=>r.ports);
+const PERT=[[0,0,1],[.8,-.4,1.08],[.5,.3,1.02],[-.9,.5,.92],[.3,.7,1.15],[-.4,-.6,.95],[.6,.6,1.05],[-.7,-.2,.97],[.2,-.8,1.1]];
+const hashi=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)};
+
+/* ---------------- model catalogue ----------------
+   acc: om = live via Open-Meteo in the browser; gw = open data via the TERAOM data gateway (GRIB/NetCDF ingest)
+   cov: [W,E,S,N] approximate; null = global */
+const MODELS={
+ atm:[
+  ['Automatic',[['best_match','Best match','',null,'om']]],
+  ['ECMWF',[['ecmwf_ifs','IFS HRES','9 km',null,'om'],['ecmwf_ifs025','IFS open data','0.25°',null,'om'],['ecmwf_aifs025_single','AIFS (AI model)','0.25°',null,'om']]],
+  ['NOAA (USA)',[['gfs_seamless','GFS seamless','3–25 km',null,'om'],['gfs_global','GFS global','0.25°',null,'om'],['ncep_hrrr_conus','HRRR','3 km',[-134,-60,21,53],'om'],['ncep_nbm_conus','National Blend of Models','3 km',[-134,-60,21,53],'om']]],
+  ['DWD (Germany)',[['icon_seamless','ICON seamless','2–13 km',null,'om'],['icon_global','ICON global','13 km',null,'om'],['icon_eu','ICON-EU','7 km',[-23.5,62.5,29.5,70.5],'om'],['icon_d2','ICON-D2','2 km',[-3.9,20.3,43.2,58.1],'om']]],
+  ['Météo-France',[['meteofrance_seamless','Seamless','1–25 km',null,'om'],['meteofrance_arpege_world','ARPEGE world','25 km',null,'om'],['meteofrance_arpege_europe','ARPEGE Europe','10 km',[-32,42,20,72],'om'],['meteofrance_arome_france','AROME France','2.5 km',[-12,16,37.5,55.4],'om'],['meteofrance_arome_france_hd','AROME France HD','1.5 km',[-8,10,41,51.5],'om']]],
+  ['UK Met Office',[['ukmo_seamless','Seamless','2–10 km',null,'om'],['ukmo_global_deterministic_10km','Global','10 km',null,'om'],['ukmo_uk_deterministic_2km','UKV','2 km',[-14,6,47,62],'om']]],
+  ['Environment Canada',[['gem_seamless','GEM seamless','2.5–15 km',null,'om'],['gem_global','GEM global','15 km',null,'om'],['gem_regional','GEM regional','10 km',[-170,-40,10,80],'om'],['gem_hrdps_continental','HRDPS','2.5 km',[-152,-42,27,70],'om']]],
+  ['JMA (Japan)',[['jma_seamless','Seamless','5–55 km',null,'om'],['jma_gsm','GSM global','55 km',null,'om'],['jma_msm','MSM','5 km',[120,150,22,48],'om']]],
+  ['CMA (China)',[['cma_grapes_global','GRAPES global','15 km',null,'om']]],
+  ['Nordic & European services',[['metno_seamless','MET Norway Nordic + ECMWF','1 km',[-5,40,52,73],'om'],['knmi_seamless','KNMI HARMONIE + ECMWF','2–5.5 km',[-25,40,39,66],'om'],['dmi_seamless','DMI HARMONIE + ECMWF','2 km',[-30,40,44,73],'om'],['meteoswiss_icon_seamless','MeteoSwiss ICON','1–2 km',[0,17,42,50],'om'],['italia_meteo_arpae_icon_2i','ItaliaMeteo ICON-2I','2 km',[3,22,33,50],'om']]],
+  ['Ensembles (TERAOM gateway)',[['gw_ecmwf_ens','ECMWF ENS 51 members','0.25°',null,'gw'],['gw_gefs','NOAA GEFS 31 members','0.25°',null,'gw']]]],
+ wav:[
+  ['Automatic',[['best_match','Best match','',null,'om']]],
+  ['Global wave models',[['ecmwf_wam','ECMWF WAM','9 km',null,'om'],['ecmwf_wam025','ECMWF WAM open data','0.25°',null,'om'],['meteofrance_wave','Météo-France MFWAM (Copernicus)','0.08°',null,'om'],['ncep_gfswave025','NOAA GFS-Wave (WAVEWATCH III)','0.25°',null,'om'],['gwam','DWD GWAM','0.25°',null,'om']]],
+  ['Regional wave models',[['ncep_gfswave016','NOAA GFS-Wave 0.16°','0.16°',[-180,180,-15,52.5],'om'],['ewam','DWD EWAM Europe','0.05°',[-11,42,30,66],'om']]],
+  ['TERAOM gateway (open data)',[['gw_cmems_nws_wav','Copernicus NW Shelf waves','1.5 km',[-20,13,40,65],'gw'],['gw_cmems_ibi_wav','Copernicus Iberia-Biscay-Ireland waves','2.5 km',[-19,5,26,56],'gw'],['gw_cmems_med_wav','Copernicus Mediterranean waves','4 km',[-6,36.3,30.2,46],'gw'],['gw_cmems_bal_wav','Copernicus Baltic waves','2 km',[9,30.2,53,66],'gw'],['gw_metno_mywavewam','MET Norway MyWaveWAM','4 km',[-20,40,50,82],'gw'],['gw_eccc_gdwps','Environment Canada GDWPS','0.25°',null,'gw'],['gw_gefs_wave','NOAA GEFS-Wave ensemble','0.25°',null,'gw'],['gw_ecmwf_enswam','ECMWF ENS-WAM ensemble','0.25°',null,'gw']]]],
+ ocn:[
+  ['Automatic',[['best_match','Best match: Météo-France SMOC currents, tides & SST (Copernicus)','0.08°',null,'om']]],
+  ['TERAOM gateway (open data)',[['gw_cmems_glo12','Copernicus GLO12 global physics','1/12°',null,'gw'],['gw_cmems_nws_phy','Copernicus NW Shelf physics (tides)','1.5 km',[-20,13,40,65],'gw'],['gw_cmems_ibi_phy','Copernicus IBI physics','2.5 km',[-19,5,26,56],'gw'],['gw_cmems_med_phy','Copernicus Mediterranean physics','4 km',[-6,36.3,30.2,46],'gw'],['gw_cmems_bal_phy','Copernicus Baltic physics','2 km',[9,30.2,53,66],'gw'],['gw_rtofs','NOAA Global RTOFS','1/12°',null,'gw'],['gw_norkyst','MET Norway NorKyst coastal','800 m',[0,32,56,72],'gw']]]],
+ aq:[
+  ['Copernicus CAMS',[['auto','Automatic (CAMS Europe where available)','',null,'om'],['cams_global','CAMS global','0.4°',null,'om'],['cams_europe','CAMS Europe','0.1°',[-25,45,30,72],'om']]]]};
+const MFLAT={};for(const d in MODELS)for(const [g,ms] of MODELS[d])for(const [id,n,res,cov,acc] of ms)MFLAT[d+':'+id]={d,id,n,res,cov,acc,g};
+const covers=(cov,b)=>!cov||!(cov[1]<b[0]||cov[0]>b[1]||cov[3]<b[2]||cov[2]>b[3]);
+function fillModelSelect(sel,d){const b=R?R.bbox:[-180,180,-90,90],cur=sel.value;
+  sel.innerHTML=MODELS[d].map(([g,ms])=>`<optgroup label="${esc(g)}">${ms.map(([id,n,res,cov,acc])=>{const ok=covers(cov,b);return `<option value="${id}"${ok?'':' disabled'}>${esc(n)}${res?' · '+esc(res):''}${ok?'':' (no coverage here)'}${acc==='gw'&&!CONFIG.MODEL_GATEWAY?' · gateway':''}</option>`}).join('')}</optgroup>`).join('');
+  const valid=[...sel.options].some(o=>o.value===cur&&!o.disabled);sel.value=valid?cur:sel.options[0].value}
+const MSEL={atm:['model','model2'],wav:['wmodel','hwave'],ocn:['omodel'],aq:['aqmodel']};
+function fillAllModels(){for(const d in MSEL)for(const id of MSEL[d])fillModelSelect($(id),d)}
+
+let R,G,PTS,SEA,mask,MD,MW,MH,MR=8,CO=[];
+function clipCoast(k){const [W,E,S,N]=R.bbox,src=k==='GLB'?COAST110:COAST50,out=[];if(!src)return out;
+  for(const r of src){let hit=false;for(let q=0;q<r.length;q+=2)if(r[q]>W&&r[q]<E&&r[q+1]>S&&r[q+1]<N){hit=true;break}if(!hit)continue;
+    const o=[];for(let q=0;q<r.length;q+=2){o.push(Math.max(W-1,Math.min(E+1,r[q])),Math.max(S-1,Math.min(N+1,r[q+1])))}out.push(o)}
+  return out}
+function setRegion(k){R=REG[k];G=R;MR=k==='GLB'?3:8;CO=clipCoast(k);
+  PTS=[];for(let j=0;j<G.ny;j++)for(let i=0;i<G.nx;i++)PTS.push({i,j,k:j*G.nx+i,lon:G.lon0+i*G.dlon,lat:G.lat1-j*G.dlat});
+  const [W,E,S,N]=R.bbox;mask=document.createElement('canvas');MW=mask.width=Math.ceil((E-W)*MR);MH=mask.height=Math.ceil((N-S)*MR);
+  const m=mask.getContext('2d');m.fillStyle='#000';for(const r of CO){m.beginPath();for(let q=0;q<r.length;q+=2){const x=(r[q]-W)*MR,y=(N-r[q+1])*MR;q?m.lineTo(x,y):m.moveTo(x,y)}m.closePath();m.fill()}
+  MD=m.getImageData(0,0,MW,MH).data;
+  for(const p of PTS){p.sea=!isLand(p.lon,p.lat);let s=0;const rr=Math.max(2,G.dlon*1.5);for(let a=0;a<12;a++){const an=a*Math.PI/6;if(!isLand(p.lon+rr*Math.sin(an)/Math.max(.3,Math.cos(p.lat*Math.PI/180)),p.lat+rr*Math.cos(an)))s++}p.ex=s/12}
+  SEA=PTS.filter(p=>p.sea)}
+function isLand(lon,lat){const [W,E,S,N]=R.bbox,x=Math.round((lon-W)*MR),y=Math.round((N-lat)*MR);if(x<0||y<0||x>=MW||y>=MH)return false;return MD[(y*MW+x)*4+3]>0}
+
+/* ---------------- data ---------------- */
+const VARS=['hs','wdir','tp','tm','sw1','sw1d','sw2','ww','wwd','sst','cu','cd','ssh','ws','wd','gu','vis','msl','t2','pr','cl','cape','dust','pm25'];
+let D={},LIVE=false,SPREAD=null,NOTE='';
+const blank=()=>{const o={};for(const v of VARS)o[v]=Array.from({length:NT},()=>new Float32Array(G.nx*G.ny).fill(NaN));return o};
+
+/* Global sample field: one physically plausible world, sampled by every region, so views agree */
+const STORMS=[[-32,54,.45,.05,6,32],[-55,42,.5,.08,4,24],[-172,47,.42,.05,7,34],[25,-50,.6,0,7,36],[120,-52,.6,0,7,34],[-100,-55,.6,0,7,34],[-30,-46,.5,0,6,30],[155,-38,.3,0,4.5,28],[5,40,.25,0,3,22],[68,10,-.12,.05,3,22],[88,10,-.08,.1,3.5,34],[136,15,-.15,.12,3.5,40],[-92,27,.3,-.05,4,20],[2,61,.4,.02,4,26]];
+const JETS=[[-70,37,8,2.5,3.2,55],[-60,40,10,3,2,70],[138,33,7,2.5,2.8,60],[29,-35,4,3,2.5,225],[-40,-26,5,4,1.2,200],[-88,25,3,3,1.8,90],[105,3,4,3,1.2,135]];
+const DUST=[[-12,18,10,180],[52,22,8,160],[69,26,5,90],[105,42,8,120],[125,-25,8,40],[-112,32,5,30]];
+const wrap=d=>((d+540)%360)-180;
+function gen(am,wm,only){
+  const O={},want=only||VARS;for(const v of want)O[v]=Array.from({length:NT},()=>new Float32Array(G.nx*G.ny).fill(NaN));
+  const [px_,py_,pa]=PERT[hashi(am)%PERT.length],wb=1+((hashi(wm)%9)-4)*.02,set=(v,t,k,x)=>{if(O[v])O[v][t][k]=x};
+  for(let t=0;t<NT;t++){
+    const ss=STORMS.map(([x,y,vx,vy,Rr,a])=>[wrap(x+vx*t+px_*t/36),y+vy*t+py_*t/36,Rr,a*pa]),ph=2*Math.PI*t/12.42;
+    for(const p of SEA){
+      const k=p.k,la=p.lat,cl=Math.cos(la*Math.PI/180),al=Math.abs(la),hem=la>=0?1:-1;
+      let u=-7.5*Math.exp(-((la/16)**2))+11*Math.exp(-(((al-48)/11)**2))-3*Math.exp(-(((al-72)/6)**2)),v=-2.5*hem*Math.exp(-((la/18)**2));
+      let msl=1012+8*Math.exp(-(((al-32)/8)**2))-6*Math.exp(-(((al-60)/8)**2)),pr=0,visr=0,capeS=0,swS=0;
+      for(const [cx,cy,Rr,a] of ss){const dx=wrap(p.lon-cx)*cl,dy=la-cy,r=Math.hypot(dx,dy)+1e-3;if(r>4*Rr)continue;
+        const sp=a*(r/Rr)*Math.exp(1-r/Rr),h=cy>=0?1:-1;u+=sp*(-dy/r*h-.3*dx/r);v+=sp*(dx/r*h-.3*dy/r);msl-=a*1.05*Math.exp(-((r/Rr)**2)*.8);
+        pr+=4.5*Math.exp(-((dx-1.5)**2+(dy+1)**2)/(Rr*.5))+1.2*Math.exp(-((r/Rr)**2));visr=Math.max(visr,.9*Math.exp(-((dx-2.5)**2+(dy+2.5)**2)/(Rr*.8)));capeS+=Math.exp(-((dx-2)**2+(dy+1)**2)/(Rr*2));swS+=a*Math.exp(-r/(3*Rr))}
+      v+=1.5*Math.sin(t/9+p.lon/20);
+      const ws=Math.hypot(u,v),wd=(Math.atan2(-u,-v)*180/Math.PI+360)%360,ex=p.ex;
+      const band=.6+2.2*Math.exp(-(((al-52)/13)**2))*(la<-35?1.35:1);
+      const sw1=wb*(band*ex+.02*swS*ex)*(1+.3*Math.sin(t/14+la/3)),sw2=wb*(.2+.6*ex)*(1+.4*Math.cos(t/11+p.lon/4));
+      const ww=wb*.016*Math.pow(ws,1.5)*(.6+.4*ex),hs=Math.hypot(ww,sw1,sw2),tp=sw1>ww?8+2.1*sw1:3.2+2.7*Math.sqrt(hs);
+      const swd=la<-10?215:la>25?(p.lon<-30||p.lon>120?285:300):200;
+      const shelf=1-ex,tph=ph-p.lon*.3;let cu=.15+1.6*shelf*Math.abs(Math.sin(tph)),cd=Math.sin(tph)>0?70:250,cuU=cu*Math.sin(cd*Math.PI/180),cuV=cu*Math.cos(cd*Math.PI/180);
+      for(const [jx,jy,rx,ry,js,jd] of JETS){const w=Math.exp(-((wrap(p.lon-jx)/rx)**2+((la-jy)/ry)**2));if(w<.02)continue;cuU+=js*w*Math.sin(jd*Math.PI/180);cuV+=js*w*Math.cos(jd*Math.PI/180)}
+      cu=Math.hypot(cuU,cuV);cd=(Math.atan2(cuU,cuV)*180/Math.PI+360)%360;
+      const ssh=(.4+2.6*shelf*shelf)*Math.cos(tph)+.2*Math.cos(ph/2.1);
+      const sst=.5+28*cl*cl-.004*t+.8*Math.sin(p.lon/40),prr=Math.max(0,pr-.2);
+      let du=4;for(const [dx0,dy0,dr,dm] of DUST)du+=dm*Math.exp(-((wrap(p.lon-dx0))**2+(la-dy0)**2)/(dr*dr));du*=(.8+.3*Math.sin(t/10+p.lon/30));
+      set('ws',t,k,ws);set('wd',t,k,wd);set('gu',t,k,ws*1.3+2);set('hs',t,k,hs);set('sw1',t,k,sw1);set('sw2',t,k,sw2);set('ww',t,k,ww);
+      set('wdir',t,k,sw1>ww?swd:wd);set('sw1d',t,k,swd+8*Math.sin(la));set('wwd',t,k,wd);set('tp',t,k,tp);set('tm',t,k,tp*.78);
+      set('cu',t,k,cu);set('cd',t,k,cd);set('ssh',t,k,ssh);set('sst',t,k,sst);set('msl',t,k,msl);set('t2',t,k,sst-1.2-.4*Math.sin(t/3.82));
+      set('pr',t,k,prr);set('vis',t,k,Math.max(300,25000*(1-visr)-2600*prr));set('cl',t,k,Math.min(100,15+60*visr+prr*8));
+      set('cape',t,k,(1300*Math.exp(-((la/15)**2))+200)*(.4+capeS)*(1+.5*Math.sin(t/3.8+p.lon/50)));
+      set('dust',t,k,du);set('pm25',t,k,6+du*.18);
+    }
+  }
+  return O}
+
+async function live(onProg){
+  const O=blank(),ch=[];for(let a=0;a<SEA.length;a+=50)ch.push(SEA.slice(a,a+50));
+  const off=new Date().getUTCHours();let done=0;NOTE='';
+  const pick=(d,id)=>{const m=MFLAT[d+':'+id];if(m&&m.acc==='gw'){if(CONFIG.MODEL_GATEWAY)return {base:CONFIG.MODEL_GATEWAY,id};NOTE='Gateway models need the TERAOM data gateway; using Best match meanwhile.';return {id:'best_match'}}return {id}};
+  const am=pick('atm',$('model').value),wm=pick('wav',$('wmodel').value),om=pick('ocn',$('omodel').value),aq=$('aqmodel').value;
+  const get=async(base,q,pts)=>{const u=`${base}?latitude=${pts.map(p=>p.lat).join(',')}&longitude=${pts.map(p=>p.lon).join(',')}&${q}&forecast_days=4&timezone=UTC`;
+    const r=await fetch(u);if(!r.ok)throw new Error(r.status);const j=await r.json();return Array.isArray(j)?j:[j]};
+  const W={hs:'wave_height',wdir:'wave_direction',tp:'wave_peak_period',tm:'wave_period',sw1:'swell_wave_height',sw1d:'swell_wave_direction',sw2:'secondary_swell_wave_height',ww:'wind_wave_height',wwd:'wind_wave_direction'};
+  const Oc={sst:'sea_surface_temperature',cu:'ocean_current_velocity',cd:'ocean_current_direction',ssh:'sea_level_height_msl'};
+  const F={ws:'wind_speed_10m',wd:'wind_direction_10m',gu:'wind_gusts_10m',vis:'visibility',msl:'pressure_msl',t2:'temperature_2m',pr:'precipitation',cl:'cloud_cover_low',cape:'cape'};
+  const A={dust:'dust',pm25:'pm2_5'};
+  const MB=b=>(b||OMB('marine'))+'/v1/marine',FB=b=>(b||OMB('forecast'))+'/v1/forecast';
+  let wFail=false,aFail=false;
+  for(const pts of ch){
+    const [w,o,f,a]=await Promise.all([
+      get(MB(wm.base),`hourly=${Object.values(W)}&cell_selection=sea&models=${wm.id}`,pts).catch(e=>{wFail=true;return get(MB(),`hourly=${Object.values(W)}&cell_selection=sea&models=best_match`,pts)}),
+      get(MB(om.base),`hourly=${Object.values(Oc)}&cell_selection=sea&models=${om.id}`,pts).catch(()=>null),
+      get(FB(am.base),`hourly=${Object.values(F)}&wind_speed_unit=kn&models=${am.id}`,pts).catch(e=>{aFail=true;return get(FB(),`hourly=${Object.values(F)}&wind_speed_unit=kn&models=best_match`,pts)}),
+      get(OMB('aq')+'/v1/air-quality',`hourly=${Object.values(A)}${aq==='auto'?'':'&domains='+aq}`,pts).catch(()=>null)]);
+    pts.forEach((p,n)=>{const put=(map,src)=>{if(!src)return;const h=src[n].hourly;for(const [v,key] of Object.entries(map)){const arr=h[key];if(!arr)continue;for(let t=0;t<NT;t++){const x=arr[t+off];O[v][t][p.k]=x==null?NaN:+x}}};
+      put(W,w);put(Oc,o);put(F,f);put(A,a)});
+    for(let t=0;t<NT;t++)for(const p of pts)O.cu[t][p.k]/=1.852;
+    onProg(++done/ch.length)}
+  if(wFail||aFail)NOTE=(NOTE?NOTE+' ':'')+`${[aFail&&'Atmosphere',wFail&&'Wave'].filter(Boolean).join(' and ')} model unavailable for this request; Best match used.`;
+  return O}
+
+async function liveSpread(){
+  const S={ws:Array.from({length:NT},()=>new Float32Array(G.nx*G.ny).fill(NaN))};S.hs=S.ws.map(a=>a.slice());
+  const off=new Date().getUTCHours(),am=['ecmwf_ifs025','gfs_global','icon_global','gem_global','ukmo_global_deterministic_10km'],wm=['ecmwf_wam025','ncep_gfswave025','meteofrance_wave','gwam'];
+  for(let a=0;a<SEA.length;a+=50){const pts=SEA.slice(a,a+50),ll=`latitude=${pts.map(p=>p.lat)}&longitude=${pts.map(p=>p.lon)}&forecast_days=4&timezone=UTC`;
+    const [f,m]=await Promise.all([fetch(`${OMB('forecast')}/v1/forecast?${ll}&hourly=wind_speed_10m&wind_speed_unit=kn&models=${am}`).then(r=>r.json()),fetch(`${OMB('marine')}/v1/marine?${ll}&hourly=wave_height&cell_selection=sea&models=${wm}`).then(r=>r.json())]);
+    const fa=[].concat(f),ma=[].concat(m);
+    pts.forEach((p,n)=>{for(let t=0;t<NT;t++){const rng=(h,key,ms)=>{const v=ms.map(x=>h[key+'_'+x]?.[t+off]).filter(x=>x!=null);return v.length>1?Math.max(...v)-Math.min(...v):NaN};
+      S.ws[t][p.k]=rng(fa[n].hourly,'wind_speed_10m',am);S.hs[t][p.k]=rng(ma[n].hourly,'wave_height',wm)}})}
+  return S}
+function demoSpread(){const runs=[['ecmwf_ifs025','ecmwf_wam025'],['gfs_global','ncep_gfswave025'],['icon_global','gwam'],['gem_global','meteofrance_wave'],['ukmo_global_deterministic_10km','ecmwf_wam']].map(([a,w])=>gen(a,w,['ws','hs'])),S={ws:[],hs:[]};
+  for(const v of ['ws','hs'])for(let t=0;t<NT;t++){const a=new Float32Array(G.nx*G.ny).fill(NaN);for(const p of SEA){const xs=runs.map(r=>r[v][t][p.k]);a[p.k]=Math.max(...xs)-Math.min(...xs)}S[v].push(a)}
+  return S}
+
+/* ---------------- layers ---------------- */
+const RAMP={
+ sea:[[0,'#2a3d8f'],[.18,'#2177b8'],[.36,'#25aaa6'],[.52,'#82cc68'],[.68,'#f2d541'],[.84,'#f08a24'],[1,'#c81d5c']],
+ wind:[[0,'#3a4fa6'],[.12,'#2f8fd0'],[.28,'#2fb88e'],[.45,'#c9d44a'],[.6,'#e89a3a'],[.75,'#d5426a'],[.9,'#9b3fbf'],[1,'#e6d7ff']],
+ heat:[[0,'#2c3d9e'],[.35,'#3b9ed6'],[.6,'#9fd8c7'],[.8,'#f3c35a'],[1,'#e2503a']],
+ div:[[0,'#1e5fae'],[.5,'#e8eef0'],[1,'#c43a3a']],
+ vis:[[0,'#d8d8d8'],[.08,'#9aa3a8'],[.3,'#4f6672'],[1,'#123a52']],
+ rain:[[0,'#16323f'],[.1,'#2a7fbf'],[.35,'#3fc27a'],[.6,'#f2d541'],[1,'#d83a8f']],
+ cloud:[[0,'#16323f'],[1,'#d9e2e6']],
+ storm:[[0,'#16323f'],[.3,'#6a8f3a'],[.6,'#f2b134'],[1,'#d8343f']],
+ dust:[[0,'#1d3440'],[.25,'#8a7a45'],[.6,'#d39a3a'],[1,'#8a3b14']],
+ ops:[[0,'#e0435c'],[.5,'#f0b429'],[1,'#20b37a']],
+ spread:[[0,'#163a4a'],[.4,'#3fa6c2'],[.7,'#f0b429'],[1,'#e0435c']]};
+const L_=(id,n,g,o)=>({id,n,g,...o});
+const LAYERS=[
+ L_('ops','Workability','Operations',{ramp:'ops',flow:'wind',ops:1}),
+ L_('win','Weather window','Operations',{ramp:'ops',flow:'wind',win:1}),
+ L_('sprw','Model spread: wind','Operations',{ramp:'spread',flow:'wind',spr:'ws',u:'kn',min:0,max:15}),
+ L_('sprh','Model spread: Hs','Operations',{ramp:'spread',flow:'wave',spr:'hs',u:'m',min:0,max:1.5}),
+ L_('hs','Waves Hs','Waves & sea',{v:'hs',u:'m',min:0,max:8,ramp:'sea',flow:'wave'}),
+ L_('sw1','Swell 1','Waves & sea',{v:'sw1',u:'m',min:0,max:5,ramp:'sea',flow:'sw1'}),
+ L_('sw2','Swell 2','Waves & sea',{v:'sw2',u:'m',min:0,max:3,ramp:'sea',flow:'sw1'}),
+ L_('ww','Wind waves','Waves & sea',{v:'ww',u:'m',min:0,max:6,ramp:'sea',flow:'ww'}),
+ L_('tp','Peak period','Waves & sea',{v:'tp',u:'s',min:2,max:18,ramp:'sea',flow:'wave'}),
+ L_('wp','Wave power','Waves & sea',{v:'wp',u:'kW/m',min:0,max:150,ramp:'sea',flow:'wave'}),
+ L_('cu','Currents','Waves & sea',{v:'cu',u:'kn',min:0,max:3.5,ramp:'sea',flow:'cur'}),
+ L_('ssh','Tide / sea level','Waves & sea',{v:'ssh',u:'m',min:-4,max:4,ramp:'div',flow:'cur'}),
+ L_('sst','Sea temperature','Waves & sea',{v:'sst',u:'°C',min:2,max:30,ramp:'heat',flow:'cur'}),
+ L_('ws','Wind','Wind & pressure',{v:'ws',u:'kn',min:0,max:60,ramp:'wind',flow:'wind'}),
+ L_('gu','Wind gusts','Wind & pressure',{v:'gu',u:'kn',min:0,max:75,ramp:'wind',flow:'wind'}),
+ L_('msl','Pressure','Wind & pressure',{v:'msl',u:'hPa',min:960,max:1040,ramp:'div',flow:'wind'}),
+ L_('t2','Air temperature','Atmosphere',{v:'t2',u:'°C',min:-5,max:35,ramp:'heat',flow:'wind'}),
+ L_('pr','Rain','Atmosphere',{v:'pr',u:'mm/h',min:0,max:8,ramp:'rain',flow:'wind'}),
+ L_('vis','Visibility / fog','Atmosphere',{v:'vis',u:'km',min:0,max:20,ramp:'vis',scale:1e-3,flow:'wind'}),
+ L_('cl','Low cloud','Atmosphere',{v:'cl',u:'%',min:0,max:100,ramp:'cloud',flow:'wind'}),
+ L_('cape','Thunderstorms (CAPE)','Atmosphere',{v:'cape',u:'J/kg',min:0,max:2000,ramp:'storm',flow:'wind'}),
+ L_('dust','Dust mass','Air quality',{v:'dust',u:'µg/m³',min:0,max:250,ramp:'dust',flow:'wind'}),
+ L_('pm25','PM2.5','Air quality',{v:'pm25',u:'µg/m³',min:0,max:60,ramp:'dust',flow:'wind'})];
+let PURPOSE=store.get('tmo_purpose','energy');
+const OPS_E=[
+ {n:'Geophysical survey (MBES / SSS / SBP)',hs:2.0,tp:14,ws:25,cu:2.5,vi:1,d:12},
+ {n:'Geotechnical (CPT / boreholes)',hs:2.5,tp:12,ws:30,cu:1.5,vi:1,d:24},
+ {n:'CTV crew transfer',hs:1.5,tp:10,ws:25,cu:2.5,vi:1,d:4},
+ {n:'SOV walk-to-work gangway',hs:2.5,tp:12,ws:35,cu:2.5,vi:1,d:6},
+ {n:'ROV inspection',hs:2.0,tp:12,ws:30,cu:1.5,vi:.5,d:8},
+ {n:'Air diving',hs:1.0,tp:10,ws:20,cu:.8,vi:1,d:6},
+ {n:'Floating LiDAR deploy / service',hs:1.5,tp:10,ws:20,cu:1.5,vi:2,d:10},
+ {n:'Mooring / anchor handling',hs:2.0,tp:11,ws:25,cu:1.5,vi:1,d:18},
+ {n:'Offshore crane lift',hs:1.2,tp:9,ws:20,cu:2,vi:1,d:6},
+ {n:'Jack-up move',hs:1.5,tp:9,ws:20,cu:1.5,vi:2,d:36}];
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const LUT={};for(const k in RAMP){const st=RAMP[k],a=new Uint8ClampedArray(768);for(let n=0;n<256;n++){const x=n/255;let s=0;while(s<st.length-2&&x>st[s+1][0])s++;const [xa,ca]=st[s],[xb,cb]=st[s+1],f=Math.max(0,Math.min(1,(x-xa)/(xb-xa))),A=hex(ca),B=hex(cb);for(let c=0;c<3;c++)a[n*3+c]=A[c]+(B[c]-A[c])*f}LUT[k]=a}
+const grad=k=>`linear-gradient(90deg,${RAMP[k].map(([x,c])=>c+' '+x*100+'%').join(',')})`;
+
+/* ---------------- state ---------------- */
+let layer=LAYERS.find(l=>l.id===(store.get('tmo_purpose','energy')==='rest'?'sst':'hs')),T=0,sel=null,LM={},routeMode=false;
+let route=store.get('tmo_route',[]),tracks=[],sites=store.get('tmo_sites',[]);
+const opt={part:!RM,iso:false,num:false};
+const lim=()=>({hs:+$('lhs').value,tp:+$('ltp').value,ws:+$('lws').value,cu:+$('lcu').value,vi:+$('lvi').value*1000,d:Math.max(1,+$('ldur').value|0)});
+const getv=(v,t,k)=>v==='wp'?.49*D.hs[t][k]**2*D.tm[t][k]:D[v][t][k];
+const okAt=(t,k)=>{const hs=D.hs[t][k];if(isNaN(hs))return NaN;return hs<=LM.hs&&!(D.tp[t][k]>LM.tp)&&!(D.ws[t][k]>LM.ws)&&!(D.cu[t][k]>LM.cu)&&!(D.vis[t][k]<LM.vi)};
+const margin=(t,k)=>Math.max(D.hs[t][k]/LM.hs,(D.ws[t][k]||0)/LM.ws,(D.cu[t][k]||0)/LM.cu,(D.tp[t][k]||0)/LM.tp);
+const runFrom=(t,k)=>{let n=0;while(t+n<NT&&okAt(t+n,k)===true)n++;return n};
+function val(k){
+  if(layer.ops){const m=margin(T,k);if(isNaN(m))return NaN;return okAt(T,k)?(m>.85?.55:1):Math.max(0,.4-(m-1))*.6}
+  if(layer.win){if(isNaN(D.hs[T][k]))return NaN;return Math.min(1,runFrom(T,k)/LM.d)}
+  if(layer.spr){if(!SPREAD)return NaN;return SPREAD[layer.spr][T][k]/layer.max}
+  const x=getv(layer.v,T,k)*(layer.scale||1);return (x-layer.min)/(layer.max-layer.min)}
+const rawv=(k,t=T)=>layer.spr?(SPREAD?SPREAD[layer.spr][t][k]:NaN):layer.v?getv(layer.v,t,k)*(layer.scale||1):NaN;
+
+/* ---------------- view ---------------- */
+const st=$('stage'),cF=$('field'),cP=$('flow'),cO=$('over');let W=1,H=1,dpr=1,KX=1,sc0=1;
+const V={clon:0,clat:0,z:1};
+const S_=()=>sc0*V.z;
+const px=lon=>W/2+(lon-V.clon)*KX*S_(),py=lat=>H/2-(lat-V.clat)*S_();
+const lonOf=x=>V.clon+(x-W/2)/(KX*S_()),latOf=y=>V.clat-(y-H/2)/S_();
+const gLon=[()=>G.lon0,()=>G.lon0+(G.nx-1)*G.dlon],gLat=[()=>G.lat1-(G.ny-1)*G.dlat,()=>G.lat1];
+function fitView(){const mid=(gLat[0]()+gLat[1]())/2;KX=Math.cos(mid*Math.PI/180);V.clon=(gLon[0]()+gLon[1]())/2;V.clat=mid;V.z=1;
+  sc0=Math.min(W/((gLon[1]()-gLon[0]()+G.dlon)*KX),H/(gLat[1]()-gLat[0]()+G.dlat))}
+function clampV(){V.z=Math.max(1,Math.min(10,V.z));V.clon=Math.max(gLon[0](),Math.min(gLon[1](),V.clon));V.clat=Math.max(gLat[0](),Math.min(gLat[1](),V.clat))}
+function resize(){if(!G)return;dpr=Math.min(2,devicePixelRatio||1);const w=st.clientWidth,h=st.clientHeight;const first=W===1;W=w;H=h;for(const c of [cF,cP,cO]){c.width=W*dpr;c.height=H*dpr}
+  const z=V.z,cl=V.clon,ca=V.clat;fitView();if(!first){V.z=z;V.clon=cl;V.clat=ca}draw()}
+
+/* ---------------- drawing ---------------- */
+const img=document.createElement('canvas'),ix=img.getContext('2d');
+function bil(arr,lon,lat){const fi=(lon-G.lon0)/G.dlon,fj=(G.lat1-lat)/G.dlat,i=Math.floor(fi),j=Math.floor(fj);if(i<0||j<0||i>=G.nx-1||j>=G.ny-1)return NaN;
+  const a=fi-i,b=fj-j,n=G.nx,q=[arr[j*n+i],arr[j*n+i+1],arr[(j+1)*n+i],arr[(j+1)*n+i+1]],w=[(1-a)*(1-b),a*(1-b),(1-a)*b,a*b];let s=0,ws=0;
+  for(let m=0;m<4;m++)if(!isNaN(q[m])){s+=q[m]*w[m];ws+=w[m]}return ws>.05?s/ws:NaN}
+function draw(){
+  if(!D.hs)return;LM=lim();img.width=G.nx;img.height=G.ny;
+  const N=G.nx*G.ny,id=ix.createImageData(G.nx,G.ny),lut=LUT[layer.ramp],vals=new Float32Array(N);
+  for(let k=0;k<N;k++)vals[k]=val(k);
+  for(let j=0;j<G.ny;j++)for(let i=0;i<G.nx;i++){const k=j*G.nx+i;let v=vals[k];
+    if(isNaN(v)){let s=0,n=0;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const ii=i+a,jj=j+b;if(ii>=0&&jj>=0&&ii<G.nx&&jj<G.ny){const w=vals[jj*G.nx+ii];if(!isNaN(w)){s+=w;n++}}}v=n?s/n:NaN}
+    if(isNaN(v)){id.data.set([10,42,56,255],k*4);continue}
+    const c=Math.round(Math.max(0,Math.min(1,v))*255)*3;id.data.set([lut[c],lut[c+1],lut[c+2],255],k*4)}
+  ix.putImageData(id,0,0);
+  const g=cF.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#0a2a38';g.fillRect(0,0,W,H);
+  g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
+  const x0=px(G.lon0-G.dlon/2),y0=py(G.lat1+G.dlat/2);g.drawImage(img,x0,y0,px(G.lon0+(G.nx-.5)*G.dlon)-x0,py(G.lat1-(G.ny-.5)*G.dlat)-y0);
+  g.fillStyle='#1f2b2a';g.strokeStyle='rgba(180,205,198,.7)';g.lineWidth=.8;
+  for(const r of CO){g.beginPath();for(let q=0;q<r.length;q+=2){const x=px(r[q]),y=py(r[q+1]);q?g.lineTo(x,y):g.moveTo(x,y)}g.closePath();g.fill();g.stroke()}
+  if($('oGrid').checked){g.strokeStyle='rgba(255,255,255,.12)';g.fillStyle='rgba(232,241,244,.6)';g.font='11px Overpass,sans-serif';const stp=V.z>3?1:5;
+    for(let lo=Math.ceil(R.bbox[0]/stp)*stp;lo<=R.bbox[1];lo+=stp){g.beginPath();g.moveTo(px(lo),0);g.lineTo(px(lo),H);g.stroke();g.fillText(Math.abs(lo)+'°'+(lo<0?'W':'E'),px(lo)+3,H-48)}
+    for(let la=Math.ceil(R.bbox[2]/stp)*stp;la<=R.bbox[3];la+=stp){g.beginPath();g.moveTo(0,py(la));g.lineTo(W,py(la));g.stroke();g.fillText(Math.abs(la)+(la<0?'°S':'°N'),W-60,py(la)-3)}}
+  if(opt.iso)isobars(g);
+  if(opt.num)numbers(g);
+  over();legend();
+}
+function isobars(g){
+  const f=4,nx=(G.nx-1)*f+1,ny=(G.ny-1)*f+1,A=new Float32Array(nx*ny),dl=G.dlon/f,da=G.dlat/f;
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)A[j*nx+i]=bil(D.msl[T],G.lon0+i*dl+1e-6,G.lat1-j*da-1e-6);
+  g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=1.1;g.fillStyle='#fff';g.font='600 11px Overpass,sans-serif';
+  let mn=1e9,mx=-1e9;for(const v of A)if(!isNaN(v)){mn=Math.min(mn,v);mx=Math.max(mx,v)}
+  for(let lv=Math.ceil(mn/4)*4;lv<=mx;lv+=4){g.beginPath();let lab=null;
+    for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){
+      const a=A[j*nx+i],b=A[j*nx+i+1],c=A[(j+1)*nx+i+1],d=A[(j+1)*nx+i];if(isNaN(a+b+c+d))continue;
+      const e=[];const ed=(p,q,x1,y1,x2,y2)=>{if((p<lv)!==(q<lv)){const s=(lv-p)/(q-p);e.push([x1+(x2-x1)*s,y1+(y2-y1)*s])}};
+      const X=i,Y=j;ed(a,b,X,Y,X+1,Y);ed(b,c,X+1,Y,X+1,Y+1);ed(c,d,X+1,Y+1,X,Y+1);ed(d,a,X,Y+1,X,Y);
+      for(let m=0;m+1<e.length;m+=2){const P=e[m],Q=e[m+1],ax=px(G.lon0+P[0]*dl),ay=py(G.lat1-P[1]*da),bx=px(G.lon0+Q[0]*dl),by=py(G.lat1-Q[1]*da);g.moveTo(ax,ay);g.lineTo(bx,by);
+        if(!lab&&ax>40&&ax<W-80&&ay>70&&ay<H-60&&(i+j)%9===0)lab=[ax,ay]}}
+    g.stroke();if(lab)g.fillText(lv,lab[0]+3,lab[1]-3)}}
+function numbers(g){const sp=G.dlon*KX*S_();if(sp<30)return;const step=sp<46?2:1;g.font='700 11px Overpass,sans-serif';g.textAlign='center';
+  for(const p of SEA){if(p.i%step||p.j%step)continue;const x=px(p.lon),y=py(p.lat);if(x<0||y<0||x>W||y>H)continue;
+    let v=layer.ops||layer.win?(layer.win?runFrom(T,p.k):NaN):rawv(p.k);if(isNaN(v))continue;
+    const s=Math.abs(v)>=100?Math.round(v):v.toFixed(1);g.fillStyle='rgba(0,0,0,.55)';g.fillText(s,x+1,y+5);g.fillStyle='#fff';g.fillText(s,x,y+4)}g.textAlign='start'}
+function over(){LB.length=0;const g=cO.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);g.font='600 11px Overpass,sans-serif';
+  if($('oTracks').checked)for(const tr of tracks){g.strokeStyle='#ffe066';g.lineWidth=2;g.setLineDash([6,4]);g.beginPath();tr.pts.forEach(([la,lo],n)=>n?g.lineTo(px(lo),py(la)):g.moveTo(px(lo),py(la)));g.stroke();g.setLineDash([])}
+  if(legOn('oPorts'))for(const [n,la,lo] of R.ports){const x=px(lo),y=py(la);g.fillStyle='#fff';g.fillRect(x-3,y-3,6,6);if(V.z>($('region').value==='GLB'?4:1.4)||(W>700&&$('region').value!=='GLB')){const w=g.measureText(n).width;if(lblFree(x+5,y,w)){g.fillStyle='rgba(0,0,0,.6)';g.fillText(n,x+6,y+5);g.fillStyle='#e8f1f4';g.fillText(n,x+5,y+4)}}}
+  if($('oArea').checked)for(const ar of areas){if(ar.r!==$('region').value)continue;g.fillStyle='rgba(255,224,102,.14)';g.strokeStyle='#ffe066';g.lineWidth=1.5;g.beginPath();ar.pts.forEach(([la,lo],n)=>n?g.lineTo(px(lo),py(la)):g.moveTo(px(lo),py(la)));g.closePath();g.fill();g.stroke()}
+  drawAssets(g);drawVessels(g);
+  if($('oJour').checked&&typeof J!=='undefined'&&J){g.setLineDash([6,5]);g.strokeStyle='#cfd8dc';g.lineWidth=2;g.beginPath();g.moveTo(px(J.o.lon),py(J.o.lat));g.lineTo(px(J.hub.lon),py(J.hub.lat));g.stroke();g.setLineDash([]);g.strokeStyle=J.mk==='heli'?'#8fd3ff':'#ff2f92';g.lineWidth=3;g.beginPath();g.moveTo(px(J.hub.lon),py(J.hub.lat));g.lineTo(px(J.a.lon),py(J.a.lat));g.stroke();g.fillStyle='#cfd8dc';g.beginPath();g.arc(px(J.o.lon),py(J.o.lat),6,0,7);g.fill();g.fillText(J.o.label,px(J.o.lon)+9,py(J.o.lat)+4)}
+  if($('oSites').checked)for(const s of sites){if(s.r!==$('region').value)continue;const x=px(s.lon),y=py(s.lat);g.fillStyle='#ffe066';g.beginPath();g.moveTo(x,y-8);g.lineTo(x+6,y);g.lineTo(x,y+8);g.lineTo(x-6,y);g.closePath();g.fill();g.fillStyle='#ffe066';g.fillText(s.n,x+8,y+4)}
+  const rt=route.filter(p=>p.r===$('region').value);
+  if(rt.length){g.strokeStyle='#ff2f92';g.lineWidth=3;g.beginPath();rt.forEach((p,n)=>n?g.lineTo(px(p.lon),py(p.lat)):g.moveTo(px(p.lon),py(p.lat)));g.stroke();
+    rt.forEach((p,n)=>{const x=px(p.lon),y=py(p.lat);g.fillStyle='#ff2f92';g.beginPath();g.arc(x,y,9,0,7);g.fill();g.fillStyle='#fff';g.textAlign='center';g.fillText(n+1,x,y+4);g.textAlign='start'})}
+  if(sel){const x=px(sel.lon),y=py(sel.lat);g.strokeStyle='#ff2f92';g.lineWidth=3;g.beginPath();g.arc(x,y,12,0,7);g.stroke();g.fillStyle='#ff2f92';g.beginPath();g.arc(x,y,3,0,7);g.fill()}}
+function legend(){const lg=$('legend');$('lyrname').textContent=layer.n;
+  if(layer.ops)lg.innerHTML=`<span class="u">Ops</span><span>No-go</span><div class="bar" style="background:${grad('ops')}"></div><span>Go</span>`;
+  else if(layer.win)lg.innerHTML=`<span class="u">h</span><span>0</span><div class="bar" style="background:${grad('ops')}"></div><span>≥${LM.d}</span>`;
+  else lg.innerHTML=`<span class="u">${esc(layer.u)}</span><span>${layer.min}</span><div class="bar" style="background:${grad(layer.ramp)}"></div><span>${layer.max}</span>`}
+
+/* ---------------- flow particles ---------------- */
+function vec(lon,lat){const f=layer.flow;let s,d,to=false,k=1;
+  if(f==='cur'){s=bil(D.cu[T],lon,lat);d=bil(D.cd[T],lon,lat);to=true;k=9}
+  else if(f==='wave'){s=bil(D.hs[T],lon,lat);d=bil(D.wdir[T],lon,lat);k=6}
+  else if(f==='sw1'){s=bil(D.sw1[T],lon,lat);d=bil(D.sw1d[T],lon,lat);k=8}
+  else if(f==='ww'){s=bil(D.ww[T],lon,lat);d=bil(D.wwd[T],lon,lat);k=7}
+  else{s=bil(D.ws[T],lon,lat);d=bil(D.wd[T],lon,lat)}
+  if(isNaN(s)||isNaN(d))return null;const r=d*Math.PI/180,sg=to?1:-1;return [sg*Math.sin(r)*s*k,sg*Math.cos(r)*s*k]}
+const P=[];
+const seed=p=>{const l0=Math.max(gLon[0](),lonOf(0)),l1=Math.min(gLon[1](),lonOf(W)),a0=Math.max(gLat[0](),latOf(H)),a1=Math.min(gLat[1](),latOf(0));p.lon=l0+Math.random()*(l1-l0);p.lat=a0+Math.random()*(a1-a0);p.age=Math.random()*70|0;return p};
+for(let n=0;n<1500;n++)P.push({});
+let flowOn=false;
+function step(){const g=cP.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);
+  if(!opt.part||!D.hs){g.clearRect(0,0,W,H);flowOn=false;return}
+  g.globalCompositeOperation='destination-in';g.fillStyle='rgba(0,0,0,.9)';g.fillRect(0,0,W,H);g.globalCompositeOperation='source-over';
+  g.strokeStyle='rgba(255,255,255,.78)';g.lineWidth=1.1;g.beginPath();const f=.0009/Math.sqrt(V.z);
+  for(const p of P){if(p.lon===undefined){seed(p);continue}const v=vec(p.lon,p.lat);if(!v||p.age++>85||isLand(p.lon,p.lat)){seed(p);p.age=0;continue}
+    const x=px(p.lon),y=py(p.lat);p.lon+=v[0]*f/KX;p.lat+=v[1]*f;g.moveTo(x,y);g.lineTo(px(p.lon),py(p.lat))}
+  g.stroke();requestAnimationFrame(step)}
+function startFlow(){if(opt.part&&!flowOn){flowOn=true;for(const p of P)p.lon=undefined;requestAnimationFrame(step)}else if(!opt.part)cP.getContext('2d').clearRect(0,0,cP.width,cP.height)}
+const clearFlow=()=>{cP.getContext('2d').clearRect(0,0,cP.width,cP.height);for(const p of P)p.lon=undefined};
+
+/* ---------------- interaction ---------------- */
+const ptr=new Map();let drag=null,pinch=null;
+cO.addEventListener('pointerdown',e=>{cO.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);
+  if(ptr.size===1)drag={x:e.clientX,y:e.clientY,lon:V.clon,lat:V.clat,moved:false};
+  if(ptr.size===2){const [a,b]=[...ptr.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),z:V.z};drag&&(drag.moved=true)}});
+cO.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId)){if(e.pointerType==='mouse')probe(e);return}ptr.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pinch&&ptr.size===2){const [a,b]=[...ptr.values()];V.z=pinch.z*Math.hypot(a[0]-b[0],a[1]-b[1])/pinch.d;clampV();clearFlow();draw();return}
+  if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>6)drag.moved=true;if(drag.moved){V.clon=drag.lon-dx/(KX*S_());V.clat=drag.lat+dy/S_();clampV();clearFlow();draw()}}});
+const end=e=>{const wasTap=drag&&!drag.moved&&ptr.size===1;ptr.delete(e.pointerId);if(ptr.size<2)pinch=null;if(!ptr.size){if(wasTap)tap(e);drag=null}};
+cO.addEventListener('pointerup',end);cO.addEventListener('pointercancel',e=>{ptr.delete(e.pointerId);drag=null;pinch=null});
+cO.addEventListener('wheel',e=>{e.preventDefault();const r=cO.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,lo=lonOf(x),la=latOf(y);
+  V.z*=e.deltaY<0?1.15:1/1.15;clampV();V.clon+=lo-lonOf(x);V.clat+=la-latOf(y);clampV();clearFlow();draw()},{passive:false});
+const zoom=f=>{V.z*=f;clampV();clearFlow();draw()};
+$('zin').onclick=()=>zoom(1.5);$('zout').onclick=()=>zoom(1/1.5);$('zfit').onclick=()=>{fitView();clearFlow();draw()};
+function probe(e){const r=cO.getBoundingClientRect(),lon=lonOf(e.clientX-r.left),lat=latOf(e.clientY-r.top),pr=$('probe');pr.hidden=false;
+  if(isLand(lon,lat)){pr.textContent='Land';return}let v;
+  if(layer.spr)v=SPREAD?bil(SPREAD[layer.spr][T],lon,lat):NaN;else if(layer.v==='wp'){const h=bil(D.hs[T],lon,lat),tm=bil(D.tm[T],lon,lat);v=.49*h*h*tm}else if(layer.v)v=bil(D[layer.v][T],lon,lat)*(layer.scale||1);
+  pr.innerHTML=`${lat.toFixed(2)}°, ${lon.toFixed(2)}°${v!==undefined&&!isNaN(v)?`<br><b>${v.toFixed(1)} ${esc(layer.u)}</b>`:''}`}
+function nearest(lon,lat){let best=null,bd=1e9;for(const p of SEA){if(isNaN(D.hs[0][p.k]))continue;const d=((p.lon-lon)*KX)**2+(p.lat-lat)**2;if(d<bd){bd=d;best=p}}return bd<(G.dlon*1.6)**2?best:null}
+function tap(e){const r=cO.getBoundingClientRect(),lon=lonOf(e.clientX-r.left),lat=latOf(e.clientY-r.top);probe(e);
+  if(homeMode){setHome(lat,lon,'Map point');homeMode=false;$('tHome').setAttribute('aria-pressed',false);$('routehint').style.display='none';showTab('pJourney');return}
+  {const v=hitVessel(e.clientX-r.left,e.clientY-r.top);if(v&&!routeMode){selVessel=v.id;over();showTab('pVes');if(innerWidth<900)$('tabs').scrollIntoView({behavior:RM?'auto':'smooth'});return}}
+  {const a=hitAsset(e.clientX-r.left,e.clientY-r.top);if(a&&!routeMode){selAsset=a;over();showTab('pAssets');if(innerWidth<900)$('tabs').scrollIntoView({behavior:RM?'auto':'smooth'});return}}
+  if(routeMode){if(isLand(lon,lat))return;route.push({lat:+lat.toFixed(3),lon:+lon.toFixed(3),r:$('region').value});store.set('tmo_route',route);over();planRoute();showTab('pRoute');return}
+  const b=nearest(lon,lat);if(!b)return;sel={lon:b.lon,lat:b.lat,k:b.k};over();site();showTab('pSite');if(innerWidth<900)$('tabs').scrollIntoView({behavior:RM?'auto':'smooth'})}
+
+/* ---------------- site panel ---------------- */
+const f1=x=>x==null||isNaN(x)?'–':x.toFixed(1),f0=x=>x==null||isNaN(x)?'–':Math.round(x);
+function site(){
+  if(!sel||!D.hs)return;LM=lim();const k=sel.k,ok=[...Array(NT)].map((_,t)=>okAt(t,k)===true);
+  const pct=Math.round(ok.filter(Boolean).length/NT*100);let first=-1;for(let t=0;t<NT;t++)if(runFrom(t,k)>=LM.d){first=t;break}
+  const ex={Hs:0,Tp:0,Wind:0,Current:0,Visibility:0};
+  for(let t=0;t<NT;t++){if(D.hs[t][k]>LM.hs)ex.Hs++;if(D.tp[t][k]>LM.tp)ex.Tp++;if(D.ws[t][k]>LM.ws)ex.Wind++;if(D.cu[t][k]>LM.cu)ex.Current++;if(D.vis[t][k]<LM.vi)ex.Visibility++}
+  const lf=Object.entries(ex).sort((a,b)=>b[1]-a[1])[0],now=okAt(T,k),m=margin(T,k),cls=now?(m>.85?'warn':'ok'):'bad',txt=now?(m>.85?'Marginal':'Go'):'No-go';
+  const c=a=>a?' class="x"':'',rows=[];
+  for(let t=0;t<NT;t+=3)rows.push(`<tr><td>${esc(fmtT(t).replace(' UTC',''))}</td><td${c(D.hs[t][k]>LM.hs)}>${f1(D.hs[t][k])}</td><td>${f1(D.sw1[t][k])}</td><td${c(D.tp[t][k]>LM.tp)}>${f0(D.tp[t][k])}</td><td${c(D.ws[t][k]>LM.ws)}>${f0(D.ws[t][k])}/${f0(D.gu[t][k])}</td><td${c(D.cu[t][k]>LM.cu)}>${f1(D.cu[t][k])}</td><td>${f1(D.ssh[t][k])}</td><td${c(D.vis[t][k]<LM.vi)}>${f1(D.vis[t][k]/1000)}</td><td><span class="st ${ok[t]?'ok':'bad'}">${ok[t]?'Go':'No'}</span></td></tr>`);
+  $('site').innerHTML=`<p style="margin:0 0 6px"><b>${sel.lat.toFixed(2)}°, ${sel.lon.toFixed(2)}°</b> · ${esc(fmtT(T))} <span class="st ${cls}">${txt}</span></p>
+  <div class="kpis"><div class="kpi"><span>Workable, next 72 h</span><b>${pct}%</b></div>
+  <div class="kpi"><span>First ${LM.d} h window</span><b style="font-size:15px">${first<0?'None in 72 h':esc(fmtT(first).replace(' UTC',''))}</b></div>
+  <div class="kpi"><span>Limiting factor</span><b>${lf[1]?esc(lf[0]):'None'}</b></div>
+  <div class="kpi"><span>Hs · wind now</span><b>${f1(D.hs[T][k])} m · ${f0(D.ws[T][k])} kn</b></div></div>
+  <canvas class="ch" id="chart" aria-label="72-hour chart of wave height, wind and tide against limits"></canvas>
+  <div class="scroll"><table><thead><tr><th>UTC</th><th>Hs</th><th>Swell</th><th>Tp</th><th>Wind/gust kn</th><th>Curr kn</th><th>Tide m</th><th>Vis km</th><th>Ops</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>
+  <div class="row"><input class="f" id="sname" placeholder="Site name" aria-label="Site name" style="max-width:220px"><button class="btn p" id="ssave">Save site</button><button class="btn" id="copy">Copy hourly CSV</button><span id="cmsg" class="note"></span></div>`;
+  chart(k,ok);
+  $('ssave').onclick=()=>{const n=$('sname').value.trim()||`Site ${sites.length+1}`;sites.push({n,lat:sel.lat,lon:sel.lon,r:$('region').value});store.set('tmo_sites',sites);over();alerts();$('cmsg').textContent='Saved to My sites.'};
+  $('copy').onclick=async()=>{const lines=['time_utc,hs_m,swell_m,tp_s,wind_kn,gust_kn,current_kn,tide_m,vis_m,sst_c,workable'];
+    for(let t=0;t<NT;t++)lines.push([new Date(t0.getTime()+t*3600e3).toISOString().slice(0,16),f1(D.hs[t][k]),f1(D.sw1[t][k]),f1(D.tp[t][k]),f0(D.ws[t][k]),f0(D.gu[t][k]),f1(D.cu[t][k]),f1(D.ssh[t][k]),f0(D.vis[t][k]),f1(D.sst[t][k]),ok[t]?1:0].join(','));
+    try{await navigator.clipboard.writeText(lines.join('\n'));$('cmsg').textContent='Copied 72 rows.'}catch(e){$('cmsg').textContent='Clipboard blocked here.'}}}
+function chart(k,ok){const c=$('chart');if(!c)return;const w=c.clientWidth,h=190,r=Math.min(2,devicePixelRatio||1);c.width=w*r;c.height=h*r;const g=c.getContext('2d');g.scale(r,r);
+  const pl=34,pr=34,pt=10,pb=26,cw=w-pl-pr,chh=h-pt-pb,X=t=>pl+t/(NT-1)*cw,col=a=>a.map(x=>x[k]).filter(x=>!isNaN(x));
+  const hsM=Math.max(LM.hs*1.6,...col(D.hs))*1.05,wsM=Math.max(LM.ws*1.6,...col(D.ws))*1.05,ssA=Math.max(.5,...col(D.ssh).map(Math.abs));
+  for(let t=0;t<NT;t++){g.fillStyle=ok[t]?'rgba(32,179,122,.85)':'rgba(224,67,92,.85)';g.fillRect(X(t)-cw/NT/2,h-pb+6,cw/NT+.5,7)}
+  const line=(arr,f,col,wd=2)=>{g.strokeStyle=col;g.lineWidth=wd;g.beginPath();let s=false;arr.forEach((a,t)=>{const v=a[k];if(isNaN(v))return;const y=pt+chh*f(v);s?g.lineTo(X(t),y):(g.moveTo(X(t),y),s=true)});g.stroke()};
+  const hl=(v,mx,col)=>{g.setLineDash([5,4]);g.strokeStyle=col;g.lineWidth=1;const y=pt+chh*(1-v/mx);g.beginPath();g.moveTo(pl,y);g.lineTo(w-pr,y);g.stroke();g.setLineDash([])};
+  g.strokeStyle='#244250';g.strokeRect(pl,pt,cw,chh);
+  line(D.ssh,v=>.5-v/ssA*.45,'rgba(255,224,102,.55)',1.5);
+  hl(LM.hs,hsM,'#8fd3ff');hl(LM.ws,wsM,'#ff9fc8');line(D.hs,v=>1-v/hsM,'#8fd3ff');line(D.ws,v=>1-v/wsM,'#ff2f92');
+  g.font='11px Overpass,sans-serif';g.fillStyle='#8fd3ff';g.fillText('Hs m',2,pt+9);g.fillText(hsM.toFixed(1),2,pt+22);
+  g.fillStyle='#ffe066';g.fillText('tide',2,pt+chh/2+4);
+  g.fillStyle='#ff2f92';g.textAlign='right';g.fillText('kn',w-2,pt+9);g.fillText(Math.round(wsM),w-2,pt+22);g.textAlign='left';
+  g.fillStyle='#9db4bd';for(let t=0;t<NT;t+=24)g.fillText(fmtT(t).slice(0,10),X(t)+2,h-pb-3);
+  g.strokeStyle='#fff';g.lineWidth=1;g.beginPath();g.moveTo(X(T),pt);g.lineTo(X(T),h-pb);g.stroke()}
+
+/* ---------------- route planner ---------------- */
+const nm=(a,b)=>{const la=(a.lat+b.lat)/2*Math.PI/180;return 60*Math.hypot((b.lon-a.lon)*Math.cos(la),b.lat-a.lat)};
+function sampleRoute(rt,dep,spd){const out=[];let dist=0;
+  for(let i=0;i<rt.length-1;i++){const a=rt[i],b=rt[i+1],L=nm(a,b),n=Math.max(1,Math.ceil(L/5));
+    for(let s=0;s<n;s++){const f=s/n,lon=a.lon+(b.lon-a.lon)*f,lat=a.lat+(b.lat-a.lat)*f,d=dist+L*f,h=dep+d/spd;out.push({lon,lat,d,h})}dist+=L}
+  const e=rt[rt.length-1];out.push({lon:e.lon,lat:e.lat,d:dist,h:dep+dist/spd});return {pts:out,dist}}
+function evalRoute(rt,dep,spd,mx){const {pts,dist}=sampleRoute(rt,dep,spd);let worst=0,wws=0,bad=0,beyond=false;
+  for(const p of pts){const t=Math.round(p.h);if(t>NT-1){beyond=true;continue}const hs=bil(D.hs[t],p.lon,p.lat),ws=bil(D.ws[t],p.lon,p.lat);p.hs=hs;p.ws=ws;
+    if(hs>worst)worst=hs;if(ws>wws)wws=ws;if(hs>mx)bad++}
+  return {pts,dist,worst,wws,bad,beyond}}
+function planRoute(){const box=$('route'),rt=route.filter(p=>p.r===$('region').value);if(!D.hs)return;
+  if(rt.length<2){box.innerHTML=`<p class="note" style="margin-top:12px">${rt.length?'Add at least one more waypoint.':'No route yet.'}</p>`;return}
+  const spd=Math.max(1,+$('rspd').value||10),mx=+$('rhs').value||3,E=evalRoute(rt,T,spd,mx),dur=E.dist/spd;
+  let best=-1;for(let d=0;d+dur<NT;d++){const e=evalRoute(rt,d,spd,mx);if(!e.bad&&!e.beyond){best=d;break}}
+  box.innerHTML=`<div class="kpis" style="margin-top:12px"><div class="kpi"><span>Distance</span><b>${E.dist.toFixed(0)} NM</b></div><div class="kpi"><span>Duration at ${spd} kn</span><b>${dur.toFixed(1)} h</b></div>
+   <div class="kpi"><span>ETA if leaving ${esc(fmtT(T).replace(' UTC',''))}</span><b style="font-size:15px">${esc(fmtT(T+dur).replace(' UTC',''))}</b></div>
+   <div class="kpi"><span>Worst en route</span><b>${f1(E.worst)} m · ${f0(E.wws)} kn</b></div></div>
+   <p style="margin:0">${E.beyond?'<span class="st warn">Passage runs past the 72 h forecast</span> ':''}${E.bad?`<span class="st bad">${E.bad} route points above ${mx} m Hs</span>`:'<span class="st ok">Within transit limit</span>'} · Best departure: <b>${best<0?'none in forecast':esc(fmtT(best))}</b></p>
+   <canvas class="ch" id="rchart" aria-label="Wave height and wind along the route"></canvas>
+   <div class="scroll"><table><thead><tr><th>WP</th><th>Lat</th><th>Lon</th><th>Leg NM</th><th>ETA UTC</th></tr></thead><tbody>${rt.map((p,n)=>{const d=n?nm(rt[n-1],p):0;let cum=0;for(let q=1;q<=n;q++)cum+=nm(rt[q-1],rt[q]);return `<tr><td>${n+1}</td><td>${p.lat.toFixed(3)}</td><td>${p.lon.toFixed(3)}</td><td>${d.toFixed(1)}</td><td>${esc(fmtT(T+cum/spd).replace(' UTC',''))}</td></tr>`}).join('')}</tbody></table></div>`;
+  const c=$('rchart'),w=c.clientWidth,h=190,r=Math.min(2,devicePixelRatio||1);c.width=w*r;c.height=h*r;const g=c.getContext('2d');g.scale(r,r);
+  const pl=34,pr=34,pt=10,pb=22,cw=w-pl-pr,chh=h-pt-pb,X=d=>pl+d/E.dist*cw,pts=E.pts.filter(p=>!isNaN(p.hs));
+  const hM=Math.max(mx*1.5,...pts.map(p=>p.hs))*1.05,wM=Math.max(30,...pts.map(p=>p.ws))*1.05;
+  g.strokeStyle='#244250';g.strokeRect(pl,pt,cw,chh);g.setLineDash([5,4]);g.strokeStyle='#8fd3ff';g.beginPath();g.moveTo(pl,pt+chh*(1-mx/hM));g.lineTo(w-pr,pt+chh*(1-mx/hM));g.stroke();g.setLineDash([]);
+  for(const [key,M,col] of [['hs',hM,'#8fd3ff'],['ws',wM,'#ff2f92']]){g.strokeStyle=col;g.lineWidth=2;g.beginPath();pts.forEach((p,n)=>{const y=pt+chh*(1-p[key]/M);n?g.lineTo(X(p.d),y):g.moveTo(X(p.d),y)});g.stroke()}
+  g.font='11px Overpass,sans-serif';g.fillStyle='#8fd3ff';g.fillText('Hs',4,pt+10);g.fillText(hM.toFixed(1),4,pt+23);g.fillStyle='#ff2f92';g.textAlign='right';g.fillText('kn',w-3,pt+10);g.fillText(Math.round(wM),w-3,pt+23);g.textAlign='left';
+  g.fillStyle='#9db4bd';g.fillText('0 NM',pl,h-6);g.textAlign='right';g.fillText(E.dist.toFixed(0)+' NM',w-pr,h-6);g.textAlign='left'}
+$('rundo').onclick=()=>{const k=$('region').value;for(let i=route.length-1;i>=0;i--)if(route[i].r===k){route.splice(i,1);break}store.set('tmo_route',route);over();planRoute()};
+$('rclear').onclick=()=>{const k=$('region').value;route=route.filter(p=>p.r!==k);store.set('tmo_route',route);over();planRoute()};
+for(const id of ['rspd','rhs'])$(id).addEventListener('input',planRoute);
+$('gpx').onchange=async e=>{const f=e.target.files[0];if(!f)return;const txt=await f.text(),doc=new DOMParser().parseFromString(txt,'application/xml');let pts=[];
+  doc.querySelectorAll('trkpt,rtept,wpt').forEach(n=>pts.push([+n.getAttribute('lat'),+n.getAttribute('lon')]));
+  if(!pts.length)doc.querySelectorAll('coordinates').forEach(n=>n.textContent.trim().split(/\s+/).forEach(c=>{const [lo,la]=c.split(',').map(Number);if(!isNaN(la))pts.push([la,lo])}));
+  pts=pts.filter(([a,b])=>isFinite(a)&&isFinite(b));
+  if(!pts.length){$('route').innerHTML='<p class="note">No coordinates found in that file.</p>';return}
+  tracks.push({name:f.name,pts});const step=Math.max(1,Math.floor(pts.length/40));
+  const k=$('region').value;route=route.filter(p=>p.r!==k).concat(pts.filter((_,n)=>n%step===0||n===pts.length-1).map(([la,lo])=>({lat:la,lon:lo,r:k})));store.set('tmo_route',route);
+  const mid=pts[Math.floor(pts.length/2)];V.clat=mid[0];V.clon=mid[1];V.z=Math.max(V.z,2);clampV();clearFlow();draw();planRoute();e.target.value=''};
+
+/* ---------------- alerts ---------------- */
+function alerts(){const box=$('alerts');if(!D.hs)return;LM=lim();const k0=$('region').value,mine=sites.filter(s=>s.r===k0);
+  if(!mine.length){box.innerHTML='<p class="note" style="margin-top:12px">No saved sites in this region yet.</p>';return}
+  box.innerHTML=`<div class="scroll"><table class="stack"><thead><tr><th>Site</th><th>Now</th><th>Next no-go</th><th>First ${LM.d} h window</th><th>72 h workable</th><th></th></tr></thead><tbody>${mine.map(s=>{const p=nearest(s.lon,s.lat);if(!p)return '';const k=p.k;
+    let nb=-1,fw=-1,n=0;for(let t=0;t<NT;t++){const o=okAt(t,k);if(o)n++;if(nb<0&&o===false)nb=t;if(fw<0&&runFrom(t,k)>=LM.d)fw=t}
+    const o=okAt(T,k);return `<tr><td>${esc(s.n)}</td><td><span class="st ${o?'ok':'bad'}">${o?'Go':'No-go'}</span></td><td>${nb<0?'None':esc(fmtT(nb).replace(' UTC',''))}</td><td>${fw<0?'None':esc(fmtT(fw).replace(' UTC',''))}</td><td>${Math.round(n/NT*100)}%</td><td><button class="btn" data-del="${sites.indexOf(s)}" aria-label="Delete ${esc(s.n)}">✕</button></td></tr>`}).join('')}</tbody></table></div>`;
+  box.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{sites.splice(+b.dataset.del,1);store.set('tmo_sites',sites);over();alerts()})}
+
+/* ---------------- seasonal ---------------- */
+function enso(){const c=$('enso');if(!c||!c.clientWidth)return;const w=c.clientWidth,h=240,r=Math.min(2,devicePixelRatio||1);c.width=w*r;c.height=h*r;const g=c.getContext('2d');g.scale(r,r);
+  const M=['Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar','Apr','May'],obs=[1.5,1.95,2.4,2.65,3.1],mme=[null,null,null,null,3.1,null,3.8,3.8,3.4,2.85,2.4,1.95],
+   lo=[null,null,null,null,3.1,null,2.75,2.55,2.2,1.65,1.15,.7],hi=[null,null,null,null,3.1,null,4.25,4.6,4.5,4.0,3.45,2.9];
+  const pl=34,pr=10,pt=10,pb=26,cw=w-pl-pr,ch=h-pt-pb,X=i=>pl+i/(M.length-1)*cw,Y=v=>pt+ch*(1-(v+1)/6);
+  g.strokeStyle='#244250';g.strokeRect(pl,pt,cw,ch);g.font='11px Overpass,sans-serif';g.fillStyle='#9db4bd';
+  for(let v=-1;v<=5;v++){g.fillText((v>0?'+':'')+v,4,Y(v)+4);g.strokeStyle=v===0?'#9db4bd':'rgba(255,255,255,.06)';g.beginPath();g.moveTo(pl,Y(v));g.lineTo(w-pr,Y(v));g.stroke()}
+  g.setLineDash([4,4]);g.strokeStyle='rgba(240,180,41,.6)';g.beginPath();g.moveTo(pl,Y(.5));g.lineTo(w-pr,Y(.5));g.stroke();g.setLineDash([]);
+  const idx=[4,6,7,8,9,10,11];g.fillStyle='rgba(255,47,146,.22)';g.beginPath();idx.forEach((i,n)=>n?g.lineTo(X(i),Y(hi[i])):g.moveTo(X(i),Y(hi[i])));[...idx].reverse().forEach(i=>g.lineTo(X(i),Y(lo[i])));g.closePath();g.fill();
+  g.strokeStyle='#e8f1f4';g.lineWidth=2.5;g.beginPath();obs.forEach((v,i)=>i?g.lineTo(X(i),Y(v)):g.moveTo(X(i),Y(v)));g.stroke();
+  g.strokeStyle='#ff2f92';g.beginPath();idx.forEach((i,n)=>n?g.lineTo(X(i),Y(mme[i])):g.moveTo(X(i),Y(mme[i])));g.stroke();
+  g.fillStyle='#9db4bd';M.forEach((m,i)=>{if(i%2===0||w>500)g.fillText(m,X(i)-8,h-8)});
+  g.fillStyle='#e8f1f4';g.fillText('Observed',X(1),Y(2.3));g.fillStyle='#ff2f92';g.fillText('Multi-model mean and range',X(5.4),Y(4.75));g.fillStyle='#f0b429';g.fillText('El Niño threshold +0.5',X(8),Y(.5)-4)}
+
+/* ---------------- sources ---------------- */
+const SRC=[
+ ['Open-Meteo Marine (ECMWF WAM, Météo-France MFWAM, DWD EWAM/GWAM; Copernicus Marine currents, SST, sea level)','Hs, swell 1 and 2, wind waves, periods, directions, currents, tide / sea level, SST',1],
+ ['Open-Meteo Forecast (ECMWF IFS and AIFS, NOAA GFS, DWD ICON, Met Office UKMO, Météo-France)','Wind, gusts, pressure, temperature, rain, low cloud, visibility, CAPE',1],
+ ['Open-Meteo Air Quality (Copernicus CAMS)','Dust mass, PM2.5',1],
+ ['WMO LC-LRFMME / Copernicus C3S seasonal','Niño3.4 and seasonal anomaly outlooks',0],
+ ['Copernicus Marine NW Shelf and Indian Ocean products (direct)','Higher-resolution currents, tides and waves; hindcasts for P50/P90 workability',0],
+ ['ECMWF Open Data ensembles','Probabilistic weather windows',0],
+ ['EMODnet / GEBCO bathymetry','Depth for UKC checks and shoaling',0],
+ ['Cefas WaveNet, NOAA NDBC, INCOIS buoys','Observations for verification and bias correction',0],
+ ['UKHO Admiralty tidal API (licensed)','Port tidal heights and streams',0],
+ ['AIS feed (licensed)','Vessel positions for ship overlay',0],
+ ['Windy Map Forecast API (Professional)','Windy map with TERAOM assets and journeys on top',2],
+ ['Windy Point Forecast API (Professional, via backend)','Second-opinion point forecasts at assets (GFS, GFS Wave, ICON-EU, AROME)',2],
+ ['OpenStreetMap tiles, geocoding and OSRM road routing','Street map, address search, door-to-port driving times',2],
+ ['EMODnet Human Activities, NSTA open data, OSPAR installations','Authoritative wind farm, platform and pipeline positions',0],
+ ['aisstream.io (free AIS, via TERAOM backend relay)','Live vessel positions, speed, course, destination',2],
+ ['MarineTraffic / Kpler AIS API (licensed)','Satellite AIS, vessel particulars, port calls; links out from vessel and asset cards',2],
+ ['Built-in offshore wind farm starter set (110+ sites, indicative centroids)','Wind farm names, status, capacity, foundation type for the services matrix',1],
+ ['EMODnet Human Activities wind farms (CC BY 4.0)','European wind farm points and polygons, merged automatically when hosted',1],
+ ['Global Energy Monitor Global Wind Power Tracker','Global wind farm phases with status and capacity; download and load with Import asset register (offshore rows only)',2],
+ ['DeepOWT / Global Offshore Wind Turbine datasets (Sentinel-1)','Turbine-level positions worldwide for layouts and exclusion zones',0],
+ ['4C Offshore / TGS (licensed)','Commercial wind farm, vessel and cable database; needs a TGS data licence, not scraped',0],
+ ['Google Earth (links and your own KML)','View assets and vessels in Google Earth; import placemarks and polygons you create',1],
+ ['EMODnet vessel density, Copernicus Sentinel-1 SAR','Traffic density maps and detection of vessels not broadcasting AIS',0]];
+$('srcb').innerHTML=SRC.map(([a,b,c])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td><td><span class="pill ${['nx','on','cf'][c]}">${['Next','Wired in','Needs key'][c]}</span></td></tr>`).join('');
+
+/* ---------------- TERAOM operational layer: assets, crew journeys, sharing, privacy ---------------- */
+const CONFIG={ /* fill these when deploying; leave blank in prototypes */
+  LIVE_DATA:false,            /* false = sample fields only (no Open-Meteo calls), e.g. a public demo before the commercial plan is active */
+  OM_PROXY:'',                /* e.g. https://ops.teraom.co.uk/om — Cloudflare Worker that adds the Open-Meteo commercial key */
+  MODEL_GATEWAY:'',           /* TERAOM data gateway serving gateway models in Open-Meteo-compatible JSON */
+  WINDY_MAP_KEY:'',            /* Windy Map Forecast API (Professional), domain-locked */
+  POINT_PROXY:'',              /* TERAOM backend route that calls Windy Point Forecast with the private key */
+  TILE_URL:'',                 /* e.g. EU-hosted vector/raster tiles, {z}/{x}/{y} */
+  TILE_ATTR:'© OpenStreetMap contributors',
+  GEOCODER:'https://nominatim.openstreetmap.org/search', /* swap for a paid or self-hosted geocoder in production */
+  ROUTER:'',                   /* OSRM-compatible base URL for road routing */
+  SHARE_ENDPOINT:'',
+  /* Stripe Payment Links (create in the Stripe Dashboard, paste the https://buy.stripe.com/... URLs here) */
+  PAY:{pilot:'',pro_month:'',pro_year:'',team:''},
+  BILLING_PORTAL:'',          /* Stripe customer portal login link */
+  SALES_EMAIL:'jagadish@teraom.co.uk'            /* TERAOM backend: POST journey status / positions, UK or EU hosted */
+};
+const HOSTED=!/claude\.ai|claudeusercontent|^$|^localhost$/.test(location.hostname)&&location.protocol.startsWith('http');
+/* ---------------- global offshore wind farms (indicative centroids, built-in starter set) ----------------
+   [name, lat, lon, country, status, MW, foundation]. Replace or extend with EMODnet (CC BY 4.0), GEM Global Wind Power Tracker,
+   DeepOWT/GOWT turbine datasets or a licensed 4C Offshore feed via the importer or the gateway. */
+const WF=[
+ ['Hornsea 1',53.88,1.79,'UK','Operating',1218,'Fixed'],['Hornsea 2',53.94,1.68,'UK','Operating',1386,'Fixed'],['Hornsea 3',53.87,2.6,'UK','Under construction',2852,'Fixed'],
+ ['Dogger Bank A',54.8,1.9,'UK','Under construction',1235,'Fixed'],['Dogger Bank B',55.0,2.3,'UK','Under construction',1235,'Fixed'],['Dogger Bank C',55.15,2.0,'UK','Under construction',1218,'Fixed'],['Sofia',55.0,2.65,'UK','Under construction',1400,'Fixed'],
+ ['East Anglia One',52.25,2.5,'UK','Operating',714,'Fixed'],['East Anglia Three',52.65,2.85,'UK','Under construction',1372,'Fixed'],['Greater Gabbard',51.88,1.93,'UK','Operating',504,'Fixed'],['Galloper',51.9,2.05,'UK','Operating',353,'Fixed'],
+ ['London Array',51.64,1.55,'UK','Operating',630,'Fixed'],['Thanet',51.43,1.63,'UK','Operating',300,'Fixed'],['Gunfleet Sands',51.72,1.21,'UK','Operating',172,'Fixed'],['Rampion',50.67,-.27,'UK','Operating',400,'Fixed'],
+ ['Race Bank',53.27,.84,'UK','Operating',573,'Fixed'],['Dudgeon',53.27,1.38,'UK','Operating',402,'Fixed'],['Sheringham Shoal',53.13,1.15,'UK','Operating',317,'Fixed'],['Triton Knoll',53.5,.8,'UK','Operating',857,'Fixed'],
+ ['Lincs',53.18,.48,'UK','Operating',270,'Fixed'],['Humber Gateway',53.64,.29,'UK','Operating',219,'Fixed'],['Westermost Rough',53.81,.15,'UK','Operating',210,'Fixed'],
+ ['Walney Extension',54.08,-3.65,'UK','Operating',659,'Fixed'],['Walney 1 & 2',54.04,-3.52,'UK','Operating',367,'Fixed'],['West of Duddon Sands',53.98,-3.46,'UK','Operating',389,'Fixed'],['Ormonde',54.1,-3.43,'UK','Operating',150,'Fixed'],
+ ['Burbo Bank Extension',53.48,-3.27,'UK','Operating',258,'Fixed'],['Gwynt y Môr',53.45,-3.6,'UK','Operating',576,'Fixed'],['Robin Rigg',54.75,-3.71,'UK','Operating',174,'Fixed'],
+ ['Beatrice',58.26,-3.0,'UK','Operating',588,'Fixed'],['Moray East',58.19,-2.72,'UK','Operating',950,'Fixed'],['Moray West',58.08,-3.05,'UK','Operating',882,'Fixed'],['Seagreen',56.58,-1.75,'UK','Operating',1075,'Fixed'],
+ ['Neart na Gaoithe',56.27,-2.32,'UK','Operating',450,'Fixed'],['Inch Cape',56.48,-2.25,'UK','Under construction',1080,'Fixed'],['Aberdeen Bay (EOWDC)',57.22,-2.0,'UK','Operating',93,'Fixed'],
+ ['Kincardine',57.0,-1.86,'UK','Operating',50,'Floating'],['Hywind Scotland',57.48,-1.35,'UK','Operating',30,'Floating'],
+ ['Borkum Riffgrund 1',53.97,6.55,'Germany','Operating',312,'Fixed'],['Gode Wind 1 & 2',54.05,7.0,'Germany','Operating',582,'Fixed'],['BARD Offshore 1',54.36,5.98,'Germany','Operating',400,'Fixed'],['Global Tech I',54.5,6.36,'Germany','Operating',400,'Fixed'],
+ ['Hohe See',54.43,6.32,'Germany','Operating',497,'Fixed'],['Veja Mate',54.32,5.87,'Germany','Operating',402,'Fixed'],['He Dreiht',54.3,6.17,'Germany','Under construction',960,'Fixed'],['Amrumbank West',54.52,7.7,'Germany','Operating',302,'Fixed'],
+ ['Meerwind',54.39,7.68,'Germany','Operating',288,'Fixed'],['Butendiek',55.02,7.77,'Germany','Operating',288,'Fixed'],['DanTysk',55.14,7.2,'Germany','Operating',288,'Fixed'],['Sandbank',55.19,6.86,'Germany','Operating',288,'Fixed'],
+ ['Baltic 2',54.97,13.17,'Germany','Operating',288,'Fixed'],['Wikinger',54.83,14.07,'Germany','Operating',350,'Fixed'],['Arkona',54.78,14.12,'Germany','Operating',385,'Fixed'],
+ ['Borssele 1–5',51.7,3.0,'Netherlands','Operating',1502,'Fixed'],['Hollandse Kust Zuid',52.33,4.18,'Netherlands','Operating',1520,'Fixed'],['Hollandse Kust Noord',52.71,4.25,'Netherlands','Operating',759,'Fixed'],
+ ['Gemini',54.04,5.96,'Netherlands','Operating',600,'Fixed'],['Egmond aan Zee',52.6,4.42,'Netherlands','Operating',108,'Fixed'],['Luchterduinen',52.4,4.16,'Netherlands','Operating',129,'Fixed'],['IJmuiden Ver (planned)',52.85,3.6,'Netherlands','Planned',4000,'Fixed'],
+ ['Thornton Bank',51.55,2.94,'Belgium','Operating',325,'Fixed'],['Belwind',51.67,2.8,'Belgium','Operating',171,'Fixed'],['Northwester 2',51.69,2.75,'Belgium','Operating',219,'Fixed'],['Norther',51.53,3.02,'Belgium','Operating',370,'Fixed'],
+ ['Rentel',51.59,2.94,'Belgium','Operating',309,'Fixed'],['SeaMade',51.63,2.85,'Belgium','Operating',487,'Fixed'],
+ ['Horns Rev 1',55.48,7.84,'Denmark','Operating',160,'Fixed'],['Horns Rev 2',55.6,7.58,'Denmark','Operating',209,'Fixed'],['Horns Rev 3',55.68,7.67,'Denmark','Operating',407,'Fixed'],['Thor',56.4,7.9,'Denmark','Under construction',1000,'Fixed'],
+ ['Anholt',56.6,11.2,'Denmark','Operating',400,'Fixed'],['Kriegers Flak',55.0,12.9,'Denmark','Operating',605,'Fixed'],['Rødsand 2',54.56,11.54,'Denmark','Operating',207,'Fixed'],
+ ['Saint-Nazaire',47.15,-2.6,'France','Operating',480,'Fixed'],['Fécamp',49.9,.25,'France','Operating',497,'Fixed'],['Saint-Brieuc',48.85,-2.55,'France','Operating',496,'Fixed'],['Courseulles-sur-Mer',49.45,-.5,'France','Operating',448,'Fixed'],
+ ['Dieppe-Le Tréport',50.15,1.25,'France','Under construction',496,'Fixed'],['Yeu-Noirmoutier',46.9,-2.5,'France','Under construction',496,'Fixed'],['Provence Grand Large',43.3,4.8,'France','Operating',25,'Floating'],
+ ['Hywind Tampen',61.3,2.2,'Norway','Operating',88,'Floating'],['WindFloat Atlantic',41.7,-9.07,'Portugal','Operating',25,'Floating'],['Arklow Bank',52.78,-5.95,'Ireland','Operating',25,'Fixed'],
+ ['Baltic Power',54.96,17.65,'Poland','Under construction',1140,'Fixed'],['Lillgrund',55.51,12.78,'Sweden','Operating',110,'Fixed'],['Tahkoluoto',61.63,21.36,'Finland','Operating',42,'Fixed'],['Beleolico (Taranto)',40.48,17.2,'Italy','Operating',30,'Fixed'],
+ ['Rudong offshore area',32.5,121.5,'China','Operating',null,'Fixed'],['Dafeng / Yancheng area',33.3,120.9,'China','Operating',null,'Fixed'],['Pingtan / Fujian area',25.5,119.85,'China','Operating',null,'Fixed'],
+ ['Yangjiang area',21.4,111.9,'China','Operating',null,'Fixed'],['Shanwei area',22.6,115.6,'China','Operating',null,'Fixed'],['Jiaxing / Zhejiang area',30.4,121.2,'China','Operating',null,'Fixed'],['Shandong peninsula area',37.5,121.7,'China','Operating',null,'Fixed'],
+ ['Formosa 1',24.7,120.8,'Taiwan','Operating',128,'Fixed'],['Formosa 2',24.55,120.6,'Taiwan','Operating',376,'Fixed'],['Changhua 1 & 2a',24.1,120.2,'Taiwan','Operating',900,'Fixed'],['Greater Changhua 2b & 4',24.15,120.1,'Taiwan','Operating',920,'Fixed'],
+ ['Yunlin',23.75,120.1,'Taiwan','Operating',640,'Fixed'],['Hai Long',24.05,119.95,'Taiwan','Under construction',1022,'Fixed'],
+ ['Akita / Noshiro',40.0,139.98,'Japan','Operating',140,'Fixed'],['Ishikari Bay',43.25,141.25,'Japan','Operating',112,'Fixed'],['Hibikinada (Kitakyushu)',33.95,130.8,'Japan','Operating',220,'Fixed'],['Goto floating',32.7,128.8,'Japan','Operating',17,'Floating'],
+ ['Southwest offshore (Jeonbuk)',35.55,126.3,'South Korea','Operating',60,'Fixed'],['Ulsan floating (planned)',35.4,129.9,'South Korea','Planned',1500,'Floating'],
+ ['Block Island',41.12,-71.52,'USA','Operating',30,'Fixed'],['Vineyard Wind 1',41.0,-70.6,'USA','Operating',806,'Fixed'],['South Fork',41.1,-71.1,'USA','Operating',132,'Fixed'],['Revolution Wind',41.15,-71.2,'USA','Under construction',704,'Fixed'],
+ ['Coastal Virginia',36.9,-75.5,'USA','Under construction',2600,'Fixed'],['Empire Wind 1',40.3,-73.4,'USA','Under construction',810,'Fixed'],['Humboldt area (planned)',40.9,-124.6,'USA','Planned',null,'Floating'],['Morro Bay area (planned)',35.5,-121.6,'USA','Planned',null,'Floating'],
+ ['Star of the South (planned)',-38.8,146.9,'Australia','Planned',2200,'Fixed'],['Gujarat offshore zone (planned)',20.8,71.6,'India','Planned',null,'Fixed'],['Tamil Nadu offshore zone (planned)',8.8,78.5,'India','Planned',null,'Fixed']];
+
+/* Offshore wind service categories, linked to metocean limits (indicative; replace with vessel-specific criteria) */
+const SVC=[
+ {id:'ctv',n:'Wind farm service vessels (CTV)',hs:1.5,ws:25,cu:2.5,tp:99,vi:1000,d:4,c:'#ff2f92'},
+ {id:'sov',n:'SOV & walk-to-work',hs:2.5,ws:35,cu:2.5,tp:99,vi:500,d:6,c:'#ffe066'},
+ {id:'hmc',n:'Heavy maintenance & construction (jack-up / HLV)',hs:1.5,ws:20,cu:1.5,tp:9,vi:1000,d:24,c:'#c084fc'},
+ {id:'csv',n:'Construction support (MPSV / ROV)',hs:2.5,ws:30,cu:1.5,tp:99,vi:500,d:12,c:'#f08a24'},
+ {id:'cab',n:'Cable installation',hs:2.0,ws:25,cu:1.5,tp:99,vi:500,d:36,c:'#38bdf8'},
+ {id:'sur',n:'Survey vessels (geophysical / UXO)',hs:2.0,ws:25,cu:2.5,tp:14,vi:1000,d:12,c:'#a3e635'},
+ {id:'grd',n:'Guard & scout vessels',hs:4.0,ws:40,cu:3,tp:99,vi:500,d:12,c:'#94a3b8'},
+ {id:'aht',n:'Tugs & anchor handling (floating tow-out)',hs:2.0,ws:25,cu:1.5,tp:12,vi:1000,d:48,c:'#fb7185'},
+ {id:'heli',n:'Helicopter hoist',hs:6,ws:40,cu:99,tp:99,vi:1500,d:2,c:'#e2e8f0'}];
+function curOPS(){return PURPOSE==='rest'?OPS_R:OPS_E}
+function svcCheck(k,s,t0=T){const ok=t=>{const hs=D.hs[t][k];if(isNaN(hs))return null;return hs<=s.hs&&!(D.ws[t][k]>s.ws)&&!(D.cu[t][k]>s.cu)&&!(D.tp[t][k]>s.tp)&&!(D.vis[t][k]<s.vi)};
+  const now=ok(t0);if(now===null)return null;const near=D.hs[t0][k]>.85*s.hs||D.ws[t0][k]>.85*s.ws;let n=0,first=-1,run=0;
+  for(let t=t0;t<NT;t++){if(ok(t)){n++;run++;if(run>=s.d&&first<0)first=t-s.d+1}else run=0}
+  return {st:now?(near?'warn':'ok'):'bad',pct:Math.round(n/(NT-t0)*100),first}}
+
+/* Restoration & ocean-management operations */
+const OPS_R=[
+ {n:'Seagrass planting (boat + divers)',hs:.8,tp:10,ws:15,cu:.8,vi:1,d:6},
+ {n:'Oyster / biogenic reef deployment',hs:1.2,tp:10,ws:20,cu:1.0,vi:1,d:8},
+ {n:'Kelp restoration diving',hs:1.0,tp:10,ws:18,cu:.8,vi:1,d:6},
+ {n:'Coral restoration diving',hs:1.0,tp:10,ws:18,cu:.6,vi:1,d:6},
+ {n:'Water quality & eDNA sampling',hs:1.5,tp:12,ws:22,cu:2,vi:1,d:4},
+ {n:'Monitoring buoy / sensor service',hs:1.5,tp:12,ws:22,cu:1.5,vi:1,d:6},
+ {n:'Coastal habitat & bathymetry survey',hs:1.0,tp:12,ws:18,cu:2,vi:2,d:8},
+ {n:'Marine litter & ghost gear recovery',hs:1.5,tp:12,ws:20,cu:1.5,vi:1,d:8},
+ {n:'Oil spill boom deployment',hs:1.5,tp:12,ws:20,cu:.7,vi:.5,d:6}];
+
+const ASSETS={
+ NWE:{wind:[['Hornsea 1',53.88,1.79],['Hornsea 2',53.94,1.68],['Dogger Bank A',54.75,1.95],['Triton Knoll',53.5,.8],['East Anglia One',52.25,2.5],['London Array',51.64,1.55],['Beatrice',58.26,-3],['Moray East',58.19,-2.72],['Seagreen',56.58,-1.75],['Hywind Scotland',57.48,-1.35],['Kincardine',57,-1.86],['Walney Extension',54.08,-3.65],['Gwynt y Môr',53.45,-3.6],['Borssele',51.7,3],['Horns Rev 3',55.68,7.67]],
+  og:[['Brent area',61.05,1.7],['Clair',60.7,-2.5],['Schiehallion',60.35,-4.05],['Forties',57.73,.97],['Buzzard',57.8,-1],['Culzean',57.2,1.9],['Johan Sverdrup',58.85,2.6],['Ekofisk',56.55,3.2],['Leman',53.05,2.2],['Morecambe Bay',53.85,-3.6]],
+  heli:[['Aberdeen heliport',57.2,-2.2],['Sumburgh',59.88,-1.29],['Norwich',52.68,1.28],['Humberside',53.57,-.35],['Blackpool',53.77,-3.03],['Esbjerg airport',55.53,8.55]],
+  towns:[['Aberdeen',57.15,-2.1],['Inverness',57.48,-4.22],['Edinburgh',55.95,-3.19],['Glasgow',55.86,-4.25],['Newcastle',54.98,-1.61],['Hull',53.74,-.33],['Norwich',52.63,1.3],['London',51.51,-.13],['Liverpool',53.41,-2.98],['Cardiff',51.48,-3.18]]},
+ ARB:{wind:[['Gujarat offshore wind zone (planned)',20.8,71.6]],
+  og:[['Mumbai High',19.4,71.3],['Bassein',19.2,72.2],['Panna-Mukta',19.45,72.4]],
+  heli:[['Mumbai Juhu',19.1,72.83]],
+  towns:[['Mumbai',19.08,72.88],['Pune',18.52,73.86],['Ahmedabad',23.02,72.57],['Goa',15.5,73.83],['Kochi',9.93,76.27]]},
+ BOB:{wind:[['Tamil Nadu offshore wind zone (planned)',8.8,78.5]],
+  og:[['KG-D6',16.1,82.4],['KG 98/2',16.3,82.6]],
+  heli:[['Rajahmundry',17.11,81.82],['Chennai',12.99,80.17]],
+  towns:[['Chennai',13.08,80.27],['Kakinada',16.99,82.25],['Visakhapatnam',17.69,83.22],['Bhubaneswar',20.3,85.82],['Kolkata',22.57,88.36]]}};
+Object.assign(ASSETS,{
+ NOR:{wind:[['Hywind Tampen',61.3,2.2],['Utsira Nord (planned)',59.3,4.5]],og:[['Troll',60.65,3.7],['Snorre',61.45,2.15],['Ormen Lange',63.5,5.4],['Aasta Hansteen',67,7],['Goliat',71.3,22.3],['Johan Castberg',72.5,20.3]],heli:[['Bergen Flesland',60.29,5.22],['Stavanger Sola',58.88,5.64],['Kristiansund',63.11,7.82],['Hammerfest',70.68,23.67]]},
+ BAL:{wind:[['Kriegers Flak',55,12.9],['Arkona',54.78,14.12],['Anholt',56.6,11.2],['Baltic Power (planned)',54.95,17.7]],og:[],heli:[]},
+ MED:{wind:[['Taranto Beleolico',40.48,17.2],['Provence Grand Large',43.3,4.8]],og:[['Zohr area',32,31],['Leviathan area',33,34]],heli:[]},
+ WAF:{wind:[],og:[['Bonga area',4.55,4.6],['Jubilee area',4.6,-2.9],['Girassol area',-7.6,12.1]],heli:[['Port Harcourt',5.02,6.95],['Luanda',-8.86,13.23]]},
+ SAF:{wind:[],og:[['Bredasdorp basin area',-34.8,22.2]],heli:[]},
+ GUL:{wind:[],og:[['Safaniya area',28.2,48.9],['North Field area',26.6,52],['Upper Zakum area',24.8,53.6]],heli:[]},
+ SCS:{wind:[],og:[['Sarawak offshore area',4.5,113.5],['Cuu Long basin area',10,108]],heli:[]},
+ EAS:{wind:[['Formosa 1',24.7,120.8],['Changhua area',24.1,120.2],['Akita/Noshiro area',40,139.98],['Ulsan floating (planned)',35.4,129.9]],og:[],heli:[]},
+ AUW:{wind:[],og:[['North Rankin area',-19.58,116.14],['Gorgon area',-20.8,115.4],['Ichthys area',-13.9,123.3],['Prelude area',-13.8,123.3]],heli:[['Karratha',-20.71,116.77],['Broome',-17.95,122.23]]},
+ AUS:{wind:[['Star of the South (planned)',-38.8,146.9]],og:[['Gippsland basin area',-38.4,148]],heli:[]},
+ GOM:{wind:[],og:[['Mars-Ursa area',28.2,-89.2],['Thunder Horse area',28.19,-88.5],['Perdido area',26.13,-94.9],['Cantarell area',19.4,-92.2]],heli:[['Houma',29.57,-90.66],['Galveston',29.27,-94.86]]},
+ USE:{wind:[['Vineyard Wind 1',41,-70.6],['South Fork',41.1,-71.1],['Coastal Virginia',36.9,-75.5],['Empire Wind (planned)',40.3,-73.4]],og:[],heli:[]},
+ USW:{wind:[['Humboldt area (planned)',40.9,-124.6],['Morro Bay area (planned)',35.5,-121.6]],og:[['Santa Barbara Channel platforms',34.35,-119.7]],heli:[]},
+ BRA:{wind:[],og:[['Tupi area',-25.5,-42.8],['Búzios area',-24.7,-42.3],['Marlim area',-22.4,-40],['Roncador area',-21.9,-39.9]],heli:[['Macaé',-22.34,-41.77],['Jacarepaguá',-22.99,-43.37]]}});
+const AS=()=>{const k=$('region').value;if(k==='GLB'){const all=Object.values(ASSETS);return {wind:WF,og:all.flatMap(a=>a.og||[]),heli:all.flatMap(a=>a.heli||[]),towns:R.ports}}
+  const a=ASSETS[k]||{},[W0,E0,S0,N0]=R.bbox;return {wind:WF.filter(w=>w[2]>W0&&w[2]<E0&&w[1]>S0&&w[1]<N0),og:a.og||[],heli:a.heli&&a.heli.length?a.heli:R.ports,towns:a.towns||R.ports}};
+const MODES={ctv:{n:'CTV crew transfer',spd:22,hs:1.5,ws:25,vis:1000,chk:1},sov:{n:'SOV / supply vessel',spd:12,hs:3,ws:35,vis:500,chk:1.5},
+  heli:{n:'Helicopter',spd:140,hs:6,ws:50,gu:60,vis:1500,cl:90,chk:1.5},pilot:{n:'Pilot boat / workboat',spd:15,hs:2,ws:30,vis:1000,chk:.5}};
+const DEFMODE={wind:'ctv',og:'heli',port:'pilot',mine:'ctv',rest:'pilot',air:'heli',coast:'pilot'};
+let areas=store.get('tmo_areas',[]),myAssets=store.get('tmo_assets',[]),contacts=store.get('tmo_contacts',[]),consent=store.get('tmo_consent',{loc:false,share:false,home:false});
+let home=consent.home?store.get('tmo_home',null):null,homeMode=false,selAsset=null,watchId=null,shareTimer=null;
+const audit=a=>{const L=store.get('tmo_audit',[]);L.unshift({ts:new Date().toISOString(),a});store.set('tmo_audit',L.slice(0,200));plog()};
+{const L=store.get('tmo_audit',[]),cut=Date.now()-30*864e5;store.set('tmo_audit',L.filter(e=>Date.parse(e.ts)>cut))}
+const km=(a,b)=>{const r=Math.PI/180,dl=(b.lat-a.lat)*r,dn=(b.lon-a.lon)*r,x=Math.sin(dl/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dn/2)**2;return 12742*Math.asin(Math.sqrt(x))};
+function parseCSV(t){const out=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){row.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;row.push(f);f='';if(row.some(x=>x!==''))out.push(row);row=[]}else f+=c}row.push(f);if(row.some(x=>x!==''))out.push(row);return out}
+function assetList(){const k=$('region').value,A=AS(),o=[];
+  for(const [n,la,lo] of R.ports)o.push({n,lat:la,lon:lo,type:'port'});
+  for(const [n,la,lo,cc,st,mw,fd] of A.wind)o.push({n,lat:la,lon:lo,type:'wind',cc,st,mw,fd});
+  for(const w of extWF)if(w.lon>R.bbox[0]&&w.lon<R.bbox[1]&&w.lat>R.bbox[2]&&w.lat<R.bbox[3]&&!A.wind.some(x=>x[0]===w.n))o.push({...w,type:'wind'});
+  for(const [n,la,lo] of A.og)o.push({n,lat:la,lon:lo,type:'og'});
+  const inB=(la,lo)=>k==='GLB'||(lo>R.bbox[0]&&lo<R.bbox[1]&&la>R.bbox[2]&&la<R.bbox[3]);
+  for(const [n,la,lo] of (k==='GLB'?Object.values(ASSETS).flatMap(x=>x.heli||[]):(ASSETS[k]?.heli||[])))if(inB(la,lo))o.push({n,lat:la,lon:lo,type:'air'});
+  for(const [n,la,lo,kind] of COASTAL)if(inB(la,lo))o.push({n,lat:la,lon:lo,type:'coast',kind});
+  for(const a of myAssets)if(a.r===k||k==='GLB')o.push({...a,type:'mine',sub:a.type});
+  const ord={wind:0,og:1,mine:2,coast:3,air:4,port:5};if(PURPOSE==='rest')Object.assign(ord,{mine:0,wind:1,og:2});return o.map(a=>({...a,id:k+':'+a.type+':'+a.n})).sort((x,y)=>ord[x.type]-ord[y.type])}
+const TYPE={port:'Port / harbour',wind:'Offshore wind farm',og:'Oil & gas installation',mine:'My asset',air:'Airport / heliport',coast:'Coastal infrastructure'};
+const SUBT={rest:'Restoration / monitoring site',wind:'Wind farm (my register)',og:'O&G asset (my register)',port:'Port (my register)'};
+let extWF=[];
+const shown=t=>({port:'oPorts',wind:'oWind',og:'oOG',mine:'oMine',air:'oAir',coast:'oCoast',rest:'oRest'})[t];
+const visA=a=>legOn(shown(a.type==='mine'&&a.sub==='rest'?'rest':a.type))&&subOk(a);
+function assetStatus(a){const p=nearest(a.lon,a.lat);if(!p)return null;const m=MODES[a.access||DEFMODE[a.sub||a.type]||'ctv'],k=p.k;
+  const hs=D.hs[T][k],ws=D.ws[T][k];const bad=hs>m.hs||ws>m.ws||D.vis[T][k]<m.vis||(m.gu&&D.gu[T][k]>m.gu);
+  const near=hs>.85*m.hs||ws>.85*m.ws;const isBad=t=>D.hs[t][k]>m.hs||D.ws[t][k]>m.ws||D.vis[t][k]<m.vis||(m.gu&&D.gu[t][k]>m.gu);let nxt=-1;for(let t=T+1;t<NT;t++){if(isBad(t)!==bad){nxt=t;break}}
+  return {k,m,hs,ws,st:bad?'bad':near?'warn':'ok',nxt}}
+const LB=[];const lblFree=(x,y,w)=>{for(const b of LB)if(x<b[0]+b[2]&&x+w>b[0]&&Math.abs(y-b[1])<13)return false;LB.push([x,y,w]);return true};
+function drawAssets(g){const Ls=assetList();g.font='600 11px Overpass,sans-serif';
+  for(const a of Ls){if(a.type==='port')continue;if(!visA(a))continue;const x=px(a.lon),y=py(a.lat);if(x<-20||y<-20||x>W+20||y>H+20)continue;
+    g.lineWidth=2;if(a.type==='wind'||(a.type==='mine'&&a.sub==='wind')){g.strokeStyle='#fff';g.fillStyle=a.st==='Planned'?'#64748b':a.st==='Under construction'?'#f0b429':'#2fb88e';g.beginPath();g.arc(x,y,6,0,7);g.fill();g.beginPath();for(let q=0;q<3;q++){const an=q*2.094-1.57;g.moveTo(x,y);g.lineTo(x+Math.cos(an)*9,y+Math.sin(an)*9)}g.stroke()}
+    else if(a.type==='og'){g.fillStyle='#f08a24';g.strokeStyle='#fff';g.beginPath();g.moveTo(x,y-8);g.lineTo(x+7,y+6);g.lineTo(x-7,y+6);g.closePath();g.fill();g.stroke()}
+    else if(a.type==='air'){g.fillStyle='#38bdf8';g.strokeStyle='#fff';g.beginPath();g.arc(x,y,7,0,7);g.fill();g.stroke();g.strokeStyle='#0b1a21';g.beginPath();g.moveTo(x,y-5);g.lineTo(x,y+5);g.moveTo(x-4,y);g.lineTo(x,y+1.5);g.lineTo(x+4,y);g.stroke()}
+    else if(a.type==='coast'){const col={'Flood barrier':'#8fd3ff','LNG terminal':'#f97316','Coastal power station':'#e879f9','Desalination':'#22d3ee'}[a.kind]||'#8fd3ff';g.fillStyle=col;g.strokeStyle='#0b1a21';g.lineWidth=1.5;g.beginPath();for(let q=0;q<6;q++){const an=q*Math.PI/3;q?g.lineTo(x+7*Math.cos(an),y+7*Math.sin(an)):g.moveTo(x+7,y)}g.closePath();g.fill();g.stroke()}
+    else if(a.sub==='rest'){g.fillStyle='#20b37a';g.strokeStyle='#fff';g.beginPath();g.arc(x,y,7,0,7);g.fill();g.stroke();g.fillStyle='#fff';g.beginPath();g.ellipse(x,y,2.5,5,.6,0,7);g.fill()}
+    else{g.fillStyle='#8fd3ff';g.strokeStyle='#fff';g.fillRect(x-5,y-5,10,10);g.strokeRect(x-5,y-5,10,10)}
+    if(V.z>($('region').value==='GLB'?4:1.6)||(W>760&&$('region').value!=='GLB')){const w=g.measureText(a.n).width;if(lblFree(x+9,y,w)){g.fillStyle='rgba(0,0,0,.6)';g.fillText(a.n,x+10,y+5);g.fillStyle='#fff';g.fillText(a.n,x+9,y+4)}}}
+  if(selAsset){const x=px(selAsset.lon),y=py(selAsset.lat);g.strokeStyle='#ff2f92';g.lineWidth=3;g.beginPath();g.arc(x,y,14,0,7);g.stroke()}}
+function hitAsset(x,y){let best=null,bd=18*18;for(const a of assetList()){if(!visA(a))continue;const d=(px(a.lon)-x)**2+(py(a.lat)-y)**2;if(d<bd){bd=d;best=a}}return best}
+function assetCard(){const box=$('acard');if(!selAsset){box.innerHTML='';return}const a=selAsset,s=assetStatus(a);
+  const hubs=a.type==='port'?[]:R.ports.map(([n,la,lo])=>({n,lat:la,lon:lo,d:km(a,{lat:la,lon:lo})})).sort((x,y)=>x.d-y.d);
+  const isW=a.type==='wind'||a.sub==='wind',p0=nearest(a.lon,a.lat),svc=isW&&p0?SVC.map(s=>({s,r:svcCheck(p0.k,s)})):[];
+  box.innerHTML=`<div class="kpi" style="margin-bottom:10px"><span>${esc(a.type==='mine'?(SUBT[a.sub]||'My asset'):TYPE[a.type])}${a.type==='mine'?'':' · indicative position'}${a.kind?' · '+esc(a.kind):''}${a.cc?' · '+esc(a.cc):''}${a.st?' · '+esc(a.st):''}${a.mw?' · '+esc(a.mw)+' MW':''}${a.fd?' · '+esc(a.fd):''}</span><b>${esc(a.n)}</b>
+   <p style="margin:6px 0 0">${s?`<span class="st ${s.st}">${s.st==='bad'?'No-go':s.st==='warn'?'Marginal':'Go'}</span> for ${esc(s.m.n)} at ${esc(fmtT(T))} · Hs ${f1(s.hs)} m · wind ${f0(s.ws)} kn${s.nxt>=0?` · changes ${esc(fmtT(s.nxt).replace(' UTC',''))}`:''}`:'No marine forecast at this point'}</p>
+   ${hubs.length?`<p class="note" style="margin:6px 0 0">Nearest port: ${esc(hubs[0].n)}, ${(hubs[0].d/1.852).toFixed(0)} NM</p>`:''}
+   ${svc.length?`<h3>Offshore wind services at ${esc(fmtT(T).replace(' UTC',''))}</h3><ul class="legs" style="margin:6px 0">${svc.map(({s,r})=>`<li style="grid-template-columns:10px minmax(0,1fr) auto;align-items:center"><i style="background:${s.c};height:100%;min-height:28px"></i><div><b style="font-size:14px">${esc(s.n)}</b><small>${r?`${r.pct}% workable to 72 h · ${r.first<0?`no ${s.d} h window`:`${s.d} h window from ${esc(fmtT(r.first).replace(' UTC',''))}`}`:'No forecast here'}</small></div>${r?`<span class="st ${r.st}">${r.st==='bad'?'No-go':r.st==='warn'?'Marginal':'Go'}</span>`:''}</li>`).join('')}</ul><p class="note">Indicative limits per service class; set vessel-specific criteria in the asset register.</p>`:''}
+   <div class="row"><button class="btn p" id="aplan">Plan crew journey here</button><button class="btn" id="asite">Full site forecast</button><a class="btn" href="${gEarth(a.lat,a.lon)}" target="_blank" rel="noopener">View in Google Earth</a><a class="btn" href="${mtArea(a.lat,a.lon)}" target="_blank" rel="noopener">Traffic on MarineTraffic</a></div></div>`;
+  $('aplan').onclick=()=>{fillJourneySelects();$('jasset').value=a.id;$('jmode').value=a.access||DEFMODE[a.sub||a.type];showTab('pJourney');journey()};
+  $('asite').onclick=()=>{const p=nearest(a.lon,a.lat);if(!p)return;sel={lon:p.lon,lat:p.lat,k:p.k};over();showTab('pSite')}}
+function assetsPane(){if(!D.hs)return;assetCard();const f=$('afilt').value,Ls=assetList().filter(a=>f==='all'||a.type===f);
+  $('alist').innerHTML=`<div class="scroll"><table class="stack"><thead><tr><th>Asset</th><th>Type</th><th>Access</th><th>Now</th><th>Hs / wind</th></tr></thead><tbody>${Ls.map(a=>{const s=assetStatus(a);
+    return `<tr data-a="${esc(a.id)}" style="cursor:pointer"><td>${esc(a.n)}</td><td>${esc(TYPE[a.type])}</td><td>${esc(MODES[a.access||DEFMODE[a.sub||a.type]||'ctv'].n)}</td><td>${s?`<span class="st ${s.st}">${s.st==='bad'?'No-go':s.st==='warn'?'Marginal':'Go'}</span>`:'–'}</td><td>${s?`${f1(s.hs)} m · ${f0(s.ws)} kn`:'–'}</td></tr>`}).join('')}</tbody></table></div>`;
+  $('alist').querySelectorAll('[data-a]').forEach(r=>r.onclick=()=>{selAsset=assetList().find(a=>a.id===r.dataset.a);V.clon=selAsset.lon;V.clat=selAsset.lat;V.z=Math.max(V.z,2.5);clampV();clearFlow();draw();assetCard();$('acard').scrollIntoView({block:'nearest'})})}
+$('afilt').onchange=assetsPane;
+$('areg').onchange=async e=>{const f=e.target.files[0];if(!f)return;const txt=await f.text(),k=$('region').value,add=[];
+  try{if(/\.kml$/i.test(f.name)){const d=new DOMParser().parseFromString(txt,'application/xml');d.querySelectorAll('Placemark').forEach(pm=>{const pg=pm.querySelector('Polygon coordinates');if(pg){const pts=pg.textContent.trim().split(/\s+/).map(c=>c.split(',').map(Number)).filter(c=>isFinite(c[0])&&isFinite(c[1])).map(([lo,la])=>[la,lo]);if(pts.length>2){areas.push({n:pm.querySelector('name')?.textContent||'Area',pts,r:k});const cy=pts.reduce((s,p)=>s+p[0],0)/pts.length,cx=pts.reduce((s,p)=>s+p[1],0)/pts.length;add.push({n:pm.querySelector('name')?.textContent||'Area',lat:cy,lon:cx})}return}const c=pm.querySelector('Point coordinates');if(!c)return;const [lo,la]=c.textContent.trim().split(',').map(Number);add.push({n:pm.querySelector('name')?.textContent||'Asset',lat:la,lon:lo})})}
+   else if(/json$/i.test(f.name)){const j=JSON.parse(txt);for(const ft of j.features||[])if(ft.geometry?.type==='Point'){const [lo,la]=ft.geometry.coordinates;add.push({n:ft.properties?.name||'Asset',lat:la,lon:lo,type:ft.properties?.type,access:ft.properties?.access})}}
+   else{const rows=parseCSV(txt),hd=rows.shift().map(s=>s.toLowerCase().trim()),ix=(...ns)=>{for(const n of ns){const i=hd.indexOf(n);if(i>=0)return i}return -1},g=(r,...ns)=>{const i=ix(...ns);return i>=0?r[i]:undefined};
+     const it=ix('installation type'),isWindFile=ix('capacity (mw)','capacity','power_mw')>=0;
+     for(const r of rows){if(it>=0&&!/offshore/i.test(r[it]||''))continue;const la=+g(r,'lat','latitude','y'),lo=+g(r,'lon','long','longitude','x');if(isFinite(la)&&isFinite(lo))add.push({n:g(r,'name','project name','wind farm name','project','phase name')||'Asset',lat:la,lon:lo,type:g(r,'type')||(isWindFile?'wind':undefined),access:g(r,'access'),st:g(r,'status'),mw:+g(r,'capacity (mw)','capacity','power_mw')||undefined,cc:g(r,'country','country/area')})}}}
+  catch(x){$('alist').insertAdjacentHTML('afterbegin','<p class="note">Could not read that file.</p>');return}
+  const rk=a=>{let best='GLB';for(const [kk,rr] of Object.entries(REG)){if(kk==='GLB')continue;const [W0,E0,S0,N0]=rr.bbox;if(a.lon>W0&&a.lon<E0&&a.lat>S0&&a.lat<N0){best=kk;break}}return k==='GLB'?best:k};
+  const ok=add.filter(a=>isFinite(a.lat)&&isFinite(a.lon)).slice(0,5000).map(a=>({n:String(a.n).slice(0,80),lat:a.lat,lon:a.lon,type:['port','wind','og','rest'].includes(String(a.type).toLowerCase())?String(a.type).toLowerCase():(PURPOSE==='rest'?'rest':'wind'),access:MODES[a.access]?a.access:undefined,st:a.st?String(a.st).slice(0,30):undefined,mw:isFinite(a.mw)?a.mw:undefined,cc:a.cc?String(a.cc).slice(0,30):undefined,r:rk(a)}));
+  myAssets=myAssets.concat(ok);store.set('tmo_assets',myAssets);store.set('tmo_areas',areas);audit(`Imported ${ok.length} assets from ${f.name}`);e.target.value='';draw();assetsPane();fillJourneySelects()};
+$('aclr').onclick=()=>{const k=$('region').value;myAssets=myAssets.filter(a=>a.r!==k);areas=areas.filter(a=>a.r!==k);store.set('tmo_assets',myAssets);store.set('tmo_areas',areas);draw();assetsPane();fillJourneySelects()};
+
+/* ---- crew journey ---- */
+$('jmode').innerHTML=Object.entries(MODES).map(([k,m])=>`<option value="${k}">${esc(m.n)}</option>`).join('');
+function fillJourneySelects(){const k=$('region').value,A=AS(),cur=$('jfrom').value;
+  $('jfrom').innerHTML=(home?`<option value="home">${esc(home.label)}</option>`:'')+A.towns.map(([n])=>`<option value="t:${esc(n)}">${esc(n)}</option>`).join('');
+  if(cur&&[...$('jfrom').options].some(o=>o.value===cur))$('jfrom').value=cur;
+  const curA=$('jasset').value;$('jasset').innerHTML=assetList().filter(a=>a.type!=='port').map(a=>`<option value="${esc(a.id)}">${esc(a.n)}</option>`).join('');
+  if(curA&&[...$('jasset').options].some(o=>o.value===curA))$('jasset').value=curA}
+function origin(){const v=$('jfrom').value;if(v==='home'&&home)return home;const t=AS().towns.find(([n])=>'t:'+n===v);return t?{label:t[0],lat:t[1],lon:t[2]}:null}
+function setHome(lat,lon,label){home={lat:+lat.toFixed(4),lon:+lon.toFixed(4),label:label||'My start point'};if(consent.home)store.set('tmo_home',home);fillJourneySelects();$('jfrom').value='home';journey()}
+function legCheck(pts,m,t0h,spd){let worst='g',why=[],maxHs=0,maxWs=0;const L=pts.length;
+  for(let i=0;i<L;i++){const p=pts[i],t=Math.round(t0h+p.d/spd);if(t>NT-1)return {rag:'a',why:['beyond 72 h forecast'],maxHs,maxWs};const near=nearest(p.lon,p.lat);if(!near)continue;const k=near.k;
+    const hs=D.hs[t][k],ws=D.ws[t][k],gu=D.gu[t][k],vi=D.vis[t][k],cl=D.cl[t][k];maxHs=Math.max(maxHs,hs||0);maxWs=Math.max(maxWs,ws||0);
+    const red=hs>m.hs||ws>m.ws||(m.gu&&gu>m.gu)||vi<m.vis,amb=hs>.85*m.hs||ws>.85*m.ws||(m.cl&&cl>m.cl);
+    if(red){worst='r';if(hs>m.hs)why.push('Hs');if(ws>m.ws)why.push('wind');if(m.gu&&gu>m.gu)why.push('gusts');if(vi<m.vis)why.push('visibility')}else if(amb&&worst==='g')worst='a'}
+  return {rag:worst,why:[...new Set(why)],maxHs,maxWs}}
+function linePts(a,b){const d=km(a,b)/1.852,n=Math.max(1,Math.ceil(d/5)),o=[];for(let i=0;i<=n;i++){const f=i/n;o.push({lat:a.lat+(b.lat-a.lat)*f,lon:a.lon+(b.lon-a.lon)*f,d:d*f})}return {pts:o,nm:d}}
+function planJourney(lv){const o=origin(),a=assetList().find(x=>x.id===$('jasset').value);if(!o||!a)return null;const mk=$('jmode').value,m=MODES[mk];
+  const hubs=(mk==='heli'?AS().heli:R.ports).map(([n,la,lo])=>({n,lat:la,lon:lo})).sort((x,y)=>km(x,a)-km(y,a));const hub=hubs[0];
+  const roadKm=km(o,hub)*1.3,roadH=roadKm/70,tHub=lv+roadH,tGo=tHub+m.chk,sea=linePts(hub,a),legH=sea.nm/m.spd,tArr=tGo+legH,shift=Math.max(1,+$('jshift').value||12),tRet=tArr+shift;
+  const ht=Math.min(NT-1,Math.round(tHub)),hp=nearest(hub.lon,hub.lat);let road={rag:'g',why:[]};
+  if(hp){const k=hp.k,gu=D.gu[ht][k],pr=D.pr[ht][k],vi=D.vis[ht][k];if(gu>55||vi<500)road={rag:'r',why:[gu>55?'severe gusts':'fog']};else if(gu>45||pr>4||vi<1000)road={rag:'a',why:[gu>45?'strong gusts':pr>4?'heavy rain':'poor visibility']}}
+  const out=legCheck(sea.pts,m,tGo,m.spd),back=legCheck(sea.pts.slice().reverse().map(p=>({...p,d:sea.nm-p.d})),m,tRet,m.spd);
+  const ak=nearest(a.lon,a.lat)?.k,ta=Math.round(tArr);let site={rag:'a',why:['no forecast']},win=0;
+  if(ak!==undefined&&ta<NT){LM=lim();const ok=okAt(ta,ak);win=runFrom(ta,ak);site=ok?{rag:win>=Math.min(shift,LM.d)?'g':'a',why:win<shift?[`window ${win} h`]:[]}:{rag:'r',why:['outside operation limits']}}
+  const all=[road,out,site,back],rag=all.some(x=>x.rag==='r')?'r':all.some(x=>x.rag==='a')?'a':'g';
+  return {o,a,m,mk,hub,roadKm,roadH,tHub,tGo,legH,tArr,tRet,shift,sea,road,out,site,back,rag,lv,win}}
+let J=null;
+function journey(){const box=$('jout');if(!D.hs){return}fillJourneySelects();J=planJourney(T);over();
+  if(!J){box.innerHTML='<p class="note">Choose a start point and an asset.</p>';return}
+  let best=-1;for(let lv=0;lv<NT-12;lv++){const p=planJourney(lv);if(p&&p.rag==='g'){best=lv;break}}
+  const tt=h=>esc(fmtT(h).replace(' UTC','')),R_={g:'Go',a:'Caution',r:'No-go'},cl={g:'ok',a:'warn',r:'bad'};
+  const leg=(rag,title,sub,why)=>`<li><i class="${rag}"></i><div><b>${title}</b><small>${sub}${why&&why.length?` · ${esc(why.join(', '))}`:''}</small></div></li>`;
+  const gm=`https://www.google.com/maps/dir/?api=1&origin=${J.o.lat},${J.o.lon}&destination=${J.hub.lat},${J.hub.lon}&travelmode=driving`;
+  box.innerHTML=`<p style="margin:12px 0 0"><span class="st ${cl[J.rag]}">${R_[J.rag]}</span> leaving ${tt(J.lv)} · recommended leave time: <b>${best<0?'none in forecast':tt(best)}</b></p>
+  <ol class="legs">
+   ${leg(J.road.rag,`Drive ${esc(J.o.label)} → ${esc(J.hub.n)}`,`${J.roadKm.toFixed(0)} km est. · ${J.roadH.toFixed(1)} h · arrive ${tt(J.tHub)}`,J.road.why)}
+   ${leg('g',`Check-in and briefing at ${esc(J.hub.n)}`,`${J.m.chk} h · depart ${tt(J.tGo)}`)}
+   ${leg(J.out.rag,`${esc(J.m.n)} → ${esc(J.a.n)}`,`${J.sea.nm.toFixed(0)} NM · ${J.legH.toFixed(1)} h · max Hs ${f1(J.out.maxHs)} m, wind ${f0(J.out.maxWs)} kn · arrive ${tt(J.tArr)}`,J.out.why)}
+   ${leg(J.site.rag,`On asset, ${J.shift} h`,`Workable window from arrival: ${J.win} h against “${esc($('op').selectedOptions[0].text)}” limits`,J.site.why)}
+   ${leg(J.back.rag,`Return to ${esc(J.hub.n)}`,`Depart ${tt(J.tRet)} · max Hs ${f1(J.back.maxHs)} m, wind ${f0(J.back.maxWs)} kn`,J.back.why)}
+  </ol>
+  <div class="row"><a class="btn" href="${gm}" target="_blank" rel="noopener">Road directions in Google Maps</a></div>
+  <p class="note">Road leg is a straight-line estimate at 70 km/h${HOSTED&&CONFIG.ROUTER?'; live road routing is on':'; live road routing turns on when hosted'}. Mode limits are indicative; follow your company's marine and aviation procedures.</p>`;
+  contactsUI()}
+for(const id of ['jfrom','jasset','jmode','jshift'])$(id).addEventListener('input',journey);
+$('jgeo').onclick=()=>{if(!consent.loc){$('jmsg').textContent='Turn on “Use my location during active journeys” in Privacy & GDPR first.';showTab('pPriv');return}
+  if(!navigator.geolocation){$('jmsg').textContent='Location is not available on this device.';return}
+  navigator.geolocation.getCurrentPosition(p=>{setHome(p.coords.latitude,p.coords.longitude,'My location');audit('Used device location as start point');$('jmsg').textContent='Start point set from your device.'},
+    ()=>{$('jmsg').textContent=HOSTED?'Location permission was refused.':'Device location works in the hosted app; this preview blocks it. Tap Home on the map instead.'},{enableHighAccuracy:false,timeout:10000})};
+$('jfind').onclick=async()=>{const q=$('jaddr').value.trim();if(!q)return;
+  try{const r=await fetch(`${CONFIG.GEOCODER}?format=jsonv2&limit=1&q=${encodeURIComponent(q)}`);const j=await r.json();if(!j[0])throw 0;
+    const label=(j[0].display_name||q).split(',').slice(-4,-2).join(',').trim()||'Searched place';setHome(+j[0].lat,+j[0].lon,label);$('jmsg').textContent='Start point found. Only the area name is shown in shared updates.'}
+  catch(x){$('jmsg').textContent=HOSTED?'Address not found.':'Address search runs in the hosted app. Pick a town or tap Home on the map.'}};
+function contactsUI(){$('jcont').innerHTML=contacts.length?`<ul class="legs">${contacts.map((c,i)=>`<li><i class="g"></i><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span><b>${esc(c.n)}</b><small>${esc(c.r)}</small></span><button class="btn" data-cdel="${i}" aria-label="Remove ${esc(c.n)}">✕</button></div></li>`).join('')}</ul>`:'<p class="note">No one added yet.</p>';
+  $('jcont').querySelectorAll('[data-cdel]').forEach(b=>b.onclick=()=>{contacts.splice(+b.dataset.cdel,1);store.set('tmo_contacts',contacts);contactsUI()})}
+$('cadd').onclick=()=>{const n=$('cname').value.trim();if(!n)return;contacts.push({n:n.slice(0,60),r:$('crole').value});store.set('tmo_contacts',contacts);$('cname').value='';contactsUI();audit(`Added sharing contact (${$('crole').value})`)};
+const canShare=()=>{if(!consent.share){$('jsmsg').textContent='Turn on “Allow journey sharing” in Privacy & GDPR first.';return false}if(!$('jconsent').checked){$('jsmsg').textContent='Tick the agreement box to share this trip.';return false}if(!J){$('jsmsg').textContent='Plan a journey first.';return false}return true};
+$('jcopy').onclick=async()=>{if(!canShare())return;const tt=h=>fmtT(h);
+  const txt=`TERAOM journey update\n${J.o.label} → ${J.hub.n} → ${J.a.n} (${J.m.n})\nLeave: ${tt(J.lv)}\nAt ${J.hub.n}: ${tt(J.tHub)}\nOn asset: ${tt(J.tArr)}\nReturn from asset: ${tt(J.tRet)}\nWeather status: ${({g:'Go',a:'Caution',r:'No-go'})[J.rag]}\nFor: ${contacts.map(c=>c.n+' ('+c.r+')').join(', ')||'—'}`;
+  try{await navigator.clipboard.writeText(txt);$('jsmsg').textContent='Copied. Paste it into your usual messaging app.';audit(`Copied journey status update for ${contacts.length} contact(s)`)}catch(e){$('jsmsg').textContent='Clipboard blocked here.'}};
+$('jlive').onclick=()=>{if(!canShare())return;if(document.querySelector('[name=jwhat]:checked').value!=='live'){$('jsmsg').textContent='Choose “Plus live position” to share location.';return}
+  if(!consent.loc){$('jsmsg').textContent='Turn on location use in Privacy & GDPR first.';return}
+  if(!HOSTED||!CONFIG.SHARE_ENDPOINT||!navigator.geolocation){$('jsmsg').textContent='Live sharing needs the hosted TERAOM app and its UK-hosted sharing service. Nothing was sent.';return}
+  const id=crypto.randomUUID(),until=t0.getTime()+(J.tArr+1)*3600e3;
+  watchId=navigator.geolocation.watchPosition(p=>{if(Date.now()>until){stopShare('expired');return}
+    fetch(CONFIG.SHARE_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({journey:id,lat:+p.coords.latitude.toFixed(3),lon:+p.coords.longitude.toFixed(3),ts:Date.now(),status:J.rag,eta:t0.getTime()+J.tArr*3600e3,recipients:contacts.map(c=>c.r)})}).catch(()=>{})},()=>stopShare('permission refused'),{enableHighAccuracy:true,maximumAge:60000});
+  $('jsmsg').textContent='Live sharing on. It stops 1 hour after planned arrival.';audit('Started live journey sharing')};
+function stopShare(why){if(watchId!==null&&navigator.geolocation)navigator.geolocation.clearWatch(watchId);const was=watchId!==null;watchId=null;$('jsmsg').textContent=was?`Sharing stopped${why?' ('+why+')':''}.`:'Nothing is being shared.';if(was)audit('Stopped live journey sharing'+(why?' ('+why+')':''))}
+$('jstop').onclick=()=>stopShare();
+
+/* ---- privacy ---- */
+for(const [id,key] of [['cLoc','loc'],['cShare','share'],['cHome','home']]){$(id).checked=!!consent[key];$(id).onchange=()=>{consent[key]=$(id).checked;store.set('tmo_consent',consent);
+  audit(`${consent[key]?'Gave':'Withdrew'} consent: ${$(id).closest('label').querySelector('b').textContent}`);
+  if(key==='home'){if(consent.home&&home)store.set('tmo_home',home);if(!consent.home){try{localStorage.removeItem('tmo_home')}catch(e){}}}
+  if(key==='loc'&&!consent.loc)stopShare('consent withdrawn');if(key==='share'&&!consent.share)stopShare('consent withdrawn')}}
+function plog(){const L=store.get('tmo_audit',[]);$('plog').innerHTML=L.length?`<div class="scroll"><table><thead><tr><th>When (UTC)</th><th>What</th></tr></thead><tbody>${L.slice(0,30).map(e=>`<tr><td>${esc(e.ts.slice(0,16).replace('T',' '))}</td><td style="white-space:normal;text-align:left">${esc(e.a)}</td></tr>`).join('')}</tbody></table></div><p class="note">Entries older than 30 days are deleted automatically.</p>`:'<p class="note">No activity yet.</p>'}
+$('pexp').onclick=async()=>{const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('tmo_'))o[k]=JSON.parse(localStorage.getItem(k))}}catch(e){}
+  try{await navigator.clipboard.writeText(JSON.stringify(o,null,2));$('pmsg').textContent='Copied all data held on this device.'}catch(e){$('pmsg').textContent='Clipboard blocked here.'}};
+$('pdel').onclick=()=>{$('confirm').classList.add('open');$('cfno').focus()};
+$('cfno').onclick=()=>$('confirm').classList.remove('open');
+$('cfyes').onclick=()=>{stopShare();try{Object.keys(localStorage).filter(k=>k.startsWith('tmo_')).forEach(k=>localStorage.removeItem(k))}catch(e){}
+  sites=[];route=[];myAssets=[];areas=[];watch=[];contacts=[];home=null;consent={loc:false,share:false,home:false};for(const id of ['cLoc','cShare','cHome'])$(id).checked=false;
+  $('confirm').classList.remove('open');$('pmsg').textContent='All data on this device deleted.';plog();draw();alerts();journey()};
+
+/* ---- street & Windy map (hosted) ---- */
+const loadScript=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+const loadCss=href=>{const l=document.createElement('link');l.rel='stylesheet';l.href=href;document.head.appendChild(l)};
+let mvReady=false;
+$('tMap').onclick=async()=>{$('mapv').classList.add('open');$('mvclose').focus();if(mvReady)return;const mv=$('mv');
+  if(!HOSTED||(!CONFIG.WINDY_MAP_KEY&&!CONFIG.TILE_URL)){mv.innerHTML=`<div class="wrap" style="padding:20px"><div class="card"><h2>Available in the hosted app</h2><p>This view puts TERAOM assets, crew journeys and routes on a street map with search, or on the Windy map when a Windy Map Forecast Professional key is configured. This preview cannot load outside maps.</p><p class="note">Configure WINDY_MAP_KEY or TILE_URL in the deployed file.</p></div></div>`;return}
+  try{let map;
+    if(CONFIG.WINDY_MAP_KEY){loadCss('https://unpkg.com/leaflet@1.4.0/dist/leaflet.css');await loadScript('https://unpkg.com/leaflet@1.4.0/dist/leaflet.js');await loadScript('https://api.windy.com/assets/map-forecast/libBoot.js');
+      mv.id='windy';map=await new Promise(ok=>windyInit({key:CONFIG.WINDY_MAP_KEY,lat:V.clat,lon:V.clon,zoom:6,overlay:'waves'},api=>ok(api.map)))}
+    else{loadCss('https://unpkg.com/leaflet@1.9.4/dist/leaflet.css');await loadScript('https://unpkg.com/leaflet@1.9.4/dist/leaflet.js');map=L.map(mv).setView([V.clat,V.clon],6);L.tileLayer(CONFIG.TILE_URL,{attribution:CONFIG.TILE_ATTR,maxZoom:18}).addTo(map)}
+    const col={port:'#8fd3ff',wind:'#2fb88e',og:'#f08a24',mine:'#ffe066'};
+    for(const a of assetList())L.circleMarker([a.lat,a.lon],{radius:6,color:'#fff',weight:1.5,fillColor:col[a.type],fillOpacity:1}).bindTooltip(a.n).addTo(map);
+    if(J){L.polyline([[J.o.lat,J.o.lon],[J.hub.lat,J.hub.lon]],{color:'#cfd8dc',dashArray:'6 6'}).addTo(map);L.polyline([[J.hub.lat,J.hub.lon],[J.a.lat,J.a.lon]],{color:'#ff2f92',weight:3}).addTo(map)}
+    mvReady=true}catch(x){mv.innerHTML='<p class="wrap" style="padding:20px">The map service could not be loaded. Check the keys and allowed domains.</p>'}};
+$('mvclose').onclick=()=>{$('mapv').classList.remove('open');$('tMap').focus()};
+addEventListener('keydown',e=>{if(e.key==='Escape'){$('mapv').classList.remove('open');$('confirm').classList.remove('open')}});
+$('wstat').textContent=`Windy map: ${CONFIG.WINDY_MAP_KEY?'key configured':'no key configured'} · Windy point forecasts: ${CONFIG.POINT_PROXY?'backend configured':'not configured'} · Street map: ${CONFIG.TILE_URL?'configured':'not configured'} · Running ${HOSTED?'hosted':'as preview'}.`;
+$('tHome').onclick=()=>{homeMode=!homeMode;$('tHome').setAttribute('aria-pressed',homeMode);if(homeMode){routeMode=false;$('tRoute').setAttribute('aria-pressed',false)}$('routehint').textContent=homeMode?'Tap the map to set your start point':'Tap the sea to add waypoints';$('routehint').style.display=homeMode?'block':'none'};
+contactsUI();plog();
+
+/* ---------------- vessels / AIS ---------------- */
+CONFIG.AIS_RELAY='';  /* TERAOM backend WebSocket that relays aisstream.io (or a licensed MarineTraffic/Kpler feed) for this region */
+const VT={};for(const s of SVC)if(s.id!=='heli')VT[s.id]=[s.n.replace(/ \(.*\)/,''),s.c];Object.assign(VT,{sup:['Supply / PSV','#f97316'],tank:['Tanker','#e0435c'],cargo:['Cargo','#8fd3ff'],fish:['Fishing','#b6e388'],other:['Other','#cfd8dc']});
+const VLIM={};for(const s of SVC)VLIM[s.id]={hs:s.hs,ws:s.ws};Object.assign(VLIM,{sup:{hs:4.5,ws:40},tank:{hs:8,ws:55},cargo:{hs:8,ws:55},fish:{hs:3.5,ws:35},other:{hs:4,ws:40}});
+const SAMPLE_ROUTES={
+ NWE:[['ctv',[[53.58,-.07],[53.88,1.79]],22],['ctv',[[53.58,-.07],[53.94,1.68]],20],['ctv',[[52.6,1.73],[52.25,2.5]],21],['sov',[[53.9,1.75],[53.95,1.62],[53.86,1.7]],4],
+  ['sup',[[57.14,-2.08],[57.73,.97]],12],['sup',[[57.14,-2.08],[58.85,2.6]],12],['sup',[[60.15,-1.14],[60.7,-2.5]],11],['tank',[[50.2,-5.6],[50.6,-1],[51.05,1.6],[51.9,3.6]],13],
+  ['cargo',[[51.9,3.4],[51.1,1.7],[50.5,-1.3],[49.9,-5.8]],16],['cargo',[[53.7,0],[54.5,3],[55.5,7.5]],14],['fish',[[56.2,-.5],[56.5,.6],[56.0,.9]],6],['sov',[[58.2,-2.85],[58.27,-2.95]],3],['hmc',[[53.86,2.55],[53.9,2.65]],1],['cab',[[53.87,2.6],[53.3,1.2],[52.95,1.0]],3],['sur',[[54.9,2.4],[55.1,2.2],[55.0,1.9]],4.5],['grd',[[55.0,2.0],[55.1,2.1]],2],['csv',[[51.95,1.29],[51.88,1.93]],10],['aht',[[57.14,-2.08],[57.0,-1.86]],6]],
+ ARB:[['sup',[[18.95,72.84],[19.4,71.3]],11],['sup',[[18.95,72.84],[19.2,72.2]],11],['tank',[[23.6,59],[19.2,64],[12,70]],13],['cargo',[[18.9,72.7],[15,70.5],[9.5,75.8]],15],['fish',[[15.4,73.4],[15.0,73.2],[14.7,73.6]],5]],
+ BOB:[['sup',[[16.99,82.35],[16.1,82.4]],11],['sup',[[16.99,82.35],[16.3,82.6]],11],['cargo',[[13.1,80.6],[17.6,84],[21.6,88.2]],14],['tank',[[6,82],[13,85.5],[20,89]],13],['fish',[[20,86.9],[19.6,86.5],[19.3,86.9]],5]]};
+let vessels=[],watch=store.get('tmo_watch',[]),selVessel=null,aisWS=null;
+function routeLen(pts){let L=0;for(let i=1;i<pts.length;i++)L+=km({lat:pts[i-1][0],lon:pts[i-1][1]},{lat:pts[i][0],lon:pts[i][1]})/1.852;return L}
+function autoRoutes(){const A=AS(),P=R.ports,o=[];if(!P.length||$('region').value==='GLB')return o;const near=a=>P.slice().sort((x,y)=>km({lat:x[1],lon:x[2]},{lat:a[1],lon:a[2]})-km({lat:y[1],lon:y[2]},{lat:a[1],lon:a[2]}))[0];
+  A.wind.slice(0,3).forEach(a=>{const p=near(a);o.push(['ctv',[[p[1],p[2]],[a[1],a[2]]],21])});A.wind.slice(3,4).forEach(a=>{const p=near(a);o.push(['cab',[[a[1],a[2]],[p[1],p[2]]],3]);o.push(['sov',[[a[1],a[2]],[a[1]+.05,a[2]+.08]],3])});A.og.slice(0,3).forEach(a=>{const p=near(a);o.push(['sup',[[p[1],p[2]],[a[1],a[2]]],12])});
+  if(P.length>2){o.push(['cargo',[[P[0][1],P[0][2]],[P[P.length-1][1],P[P.length-1][2]]],15]);o.push(['tank',[[P[1][1],P[1][2]],[P[P.length-2][1],P[P.length-2][2]]],13])}return o}
+function sampleVessels(){const k=$('region').value;return (SAMPLE_ROUTES[k]||autoRoutes()).map(([type,pts,spd],i)=>{
+  const loop=pts.concat(pts.slice(0,-1).reverse()),L=routeLen(loop),off=(i*37)%Math.max(1,L);let d=(off+spd*T)%L,p,cog=0;
+  for(let s=1;s<loop.length;s++){const a={lat:loop[s-1][0],lon:loop[s-1][1]},b={lat:loop[s][0],lon:loop[s][1]},l=km(a,b)/1.852;if(d<=l||s===loop.length-1){const f=l?Math.min(1,d/l):0;p={lat:a.lat+(b.lat-a.lat)*f,lon:a.lon+(b.lon-a.lon)*f};cog=(Math.atan2((b.lon-a.lon)*Math.cos(a.lat*Math.PI/180),b.lat-a.lat)*180/Math.PI+360)%360;break}d-=l}
+  return {id:'S'+k+i,name:`Sample ${VT[type][0]} ${i+1}`,mmsi:null,type,...p,sog:spd,cog,dest:'',sample:true}})}
+function liveAIS(){if(!HOSTED||!CONFIG.AIS_RELAY)return false;try{if(aisWS)aisWS.close();const live={};aisWS=new WebSocket(CONFIG.AIS_RELAY);
+  aisWS.onopen=()=>aisWS.send(JSON.stringify({bbox:R.bbox}));
+  aisWS.onmessage=e=>{try{const m=JSON.parse(e.data);if(!m.mmsi||!isFinite(m.lat))return;live[m.mmsi]={id:String(m.mmsi),mmsi:String(m.mmsi),name:String(m.name||m.mmsi).slice(0,40),type:VT[m.type]?m.type:'other',lat:+m.lat,lon:+m.lon,sog:+m.sog||0,cog:+m.cog||0,dest:String(m.dest||'').slice(0,30),ts:Date.now()};
+    const cut=Date.now()-30*60e3;vessels=Object.values(live).filter(v=>v.ts>cut);over()}catch(x){}};return true}catch(x){return false}}
+let AISLIVE=false;
+function refreshVessels(){if(!AISLIVE)vessels=sampleVessels()}
+function vWx(v){const p=nearest(v.lon,v.lat);if(!p)return null;const t=T,lim=VLIM[v.type];const hs=D.hs[t][p.k],ws=D.ws[t][p.k];return {hs,ws,st:hs>lim.hs||ws>lim.ws?'bad':hs>.85*lim.hs||ws>.85*lim.ws?'warn':'ok'}}
+function vCPA(v){let best=null;const r=v.cog*Math.PI/180;
+  for(const a of assetList()){if(a.type==='port')continue;let md=1e9,mt=0;for(let h=0;h<=6;h+=.25){const d=v.sog*h,p={lat:v.lat+d/60*Math.cos(r),lon:v.lon+d/60*Math.sin(r)/Math.cos(v.lat*Math.PI/180)},x=km(p,a)/1.852;if(x<md){md=x;mt=h}}
+    if(!best||md<best.d)best={a,d:md,h:mt}}return best}
+function drawVessels(g){if(!legOn('oVes'))return;refreshVessels();
+  for(const v of vessels){const x=px(v.lon),y=py(v.lat);if(x<-10||y<-10||x>W+10||y>H+10)continue;const w=vWx(v),c=VT[v.type][1],r=v.cog*Math.PI/180;
+    g.save();g.translate(x,y);g.rotate(r);g.fillStyle=c;g.strokeStyle=w&&w.st==='bad'?'#e0435c':'#0b1a21';g.lineWidth=w&&w.st==='bad'?2.5:1.2;g.beginPath();g.moveTo(0,-9);g.lineTo(5,7);g.lineTo(0,4);g.lineTo(-5,7);g.closePath();g.fill();g.stroke();g.restore();
+    if(watch.includes(v.id)){g.strokeStyle='#fff';g.lineWidth=1.5;g.beginPath();g.arc(x,y,12,0,7);g.stroke()}}
+  if(selVessel){const v=vessels.find(x=>x.id===selVessel);if(v){const x=px(v.lon),y=py(v.lat),r=v.cog*Math.PI/180,d=v.sog*6;g.setLineDash([4,4]);g.strokeStyle='rgba(255,255,255,.8)';g.lineWidth=1.5;g.beginPath();g.moveTo(x,y);g.lineTo(px(v.lon+d/60*Math.sin(r)/Math.cos(v.lat*Math.PI/180)),py(v.lat+d/60*Math.cos(r)));g.stroke();g.setLineDash([]);g.strokeStyle='#ff2f92';g.lineWidth=3;g.beginPath();g.arc(x,y,14,0,7);g.stroke()}}}
+function hitVessel(x,y){if(!legOn('oVes'))return null;let b=null,bd=16*16;for(const v of vessels){const d=(px(v.lon)-x)**2+(py(v.lat)-y)**2;if(d<bd){bd=d;b=v}}return b}
+const gEarth=(la,lo)=>`https://earth.google.com/web/@${la.toFixed(4)},${lo.toFixed(4)},0a,25000d,35y,0h,0t,0r`;
+const mtArea=(la,lo)=>`https://www.marinetraffic.com/en/ais/home/centerx:${lo.toFixed(3)}/centery:${la.toFixed(3)}/zoom:10`;
+const mtShip=m=>`https://www.marinetraffic.com/en/ais/details/ships/mmsi:${encodeURIComponent(m)}`;
+function vesselsPane(){if(!D.hs)return;refreshVessels();const v=vessels.find(x=>x.id===selVessel),box=$('vcard');
+  if(v){const w=vWx(v),c=vCPA(v);box.innerHTML=`<div class="kpi" style="margin-bottom:10px"><span>${esc(VT[v.type][0])}${v.sample?' · sample vessel, not real traffic':v.mmsi?' · MMSI '+esc(v.mmsi):''}</span><b>${esc(v.name)}</b>
+    <p style="margin:6px 0 0">${esc(v.sog.toFixed(1))} kn · course ${Math.round(v.cog)}°${v.dest?' · to '+esc(v.dest):''}</p>
+    <p style="margin:6px 0 0">${w?`<span class="st ${w.st}">${w.st==='bad'?'Above':w.st==='warn'?'Near':'Within'} ${esc(VT[v.type][0])} limits</span> Hs ${f1(w.hs)} m · wind ${f0(w.ws)} kn at ${esc(fmtT(T))}`:''}</p>
+    ${c?`<p class="note" style="margin:6px 0 0">Closest asset on current course: ${esc(c.a.n)}, ${c.d.toFixed(1)} NM in ${c.h.toFixed(1)} h</p>`:''}
+    <div class="row"><button class="btn p" id="vwatch">${watch.includes(v.id)?'Remove from watchlist':'Add to watchlist'}</button>${v.mmsi?`<a class="btn" href="${mtShip(v.mmsi)}" target="_blank" rel="noopener">Open in MarineTraffic</a>`:''}<a class="btn" href="${gEarth(v.lat,v.lon)}" target="_blank" rel="noopener">View in Google Earth</a></div></div>`;
+    $('vwatch').onclick=()=>{watch=watch.includes(v.id)?watch.filter(x=>x!==v.id):watch.concat(v.id);store.set('tmo_watch',watch);over();vesselsPane()}}else box.innerHTML='';
+  const f=$('vfilt').value,q=($('vq').value||'').toLowerCase(),list=vessels.filter(x=>(!q||x.name.toLowerCase().includes(q)||(x.mmsi||'').includes(q))).filter(x=>f==='all'||(f==='watch'?watch.includes(x.id):f==='alert'?vWx(x)?.st==='bad':x.type===f));
+  $('vlist').innerHTML=list.length?`<div class="scroll"><table class="stack"><thead><tr><th>Vessel</th><th>Type</th><th>Speed</th><th>Weather at vessel</th></tr></thead><tbody>${list.map(x=>{const w=vWx(x);return `<tr data-v="${esc(x.id)}" style="cursor:pointer"><td>${watch.includes(x.id)?'★ ':''}${esc(x.name)}</td><td>${esc(VT[x.type][0])}</td><td>${x.sog.toFixed(1)} kn</td><td>${w?`<span class="st ${w.st}">${w.st==='bad'?'Above limit':w.st==='warn'?'Near limit':'OK'}</span> ${f1(w.hs)} m · ${f0(w.ws)} kn`:'–'}</td></tr>`}).join('')}</tbody></table></div>`:'<p class="note">No vessels match.</p>';
+  $('vlist').querySelectorAll('[data-v]').forEach(r=>r.onclick=()=>{selVessel=r.dataset.v;const x=vessels.find(y=>y.id===selVessel);if(x){V.clon=x.lon;V.clat=x.lat;V.z=Math.max(V.z,2.5);clampV();clearFlow()}draw();vesselsPane();$('vcard').scrollIntoView({block:'nearest'})});
+  $('vsrc').textContent=AISLIVE?'Live AIS via the TERAOM relay.':'Showing sample traffic for demonstration. Live AIS appears when the hosted app is connected to the TERAOM AIS relay.'}
+$('vfilt').onchange=vesselsPane;$('vq').oninput=vesselsPane;
+
+/* ---------------- asset legend (everything off until selected) ---------------- */
+const COASTAL=[['Thames Barrier',51.497,.037,'Flood barrier'],['Maeslantkering',51.955,4.163,'Flood barrier'],['Oosterscheldekering',51.63,3.7,'Flood barrier'],['MOSE barrier, Venice',45.42,12.43,'Flood barrier'],
+ ['Isle of Grain LNG',51.44,.72,'LNG terminal'],['South Hook LNG',51.7,-5.07,'LNG terminal'],['Gate LNG, Rotterdam',51.97,4.03,'LNG terminal'],['Zeebrugge LNG',51.33,3.2,'LNG terminal'],['Ras Laffan',25.9,51.55,'LNG terminal'],['Dahej LNG',21.68,72.53,'LNG terminal'],['Sabine Pass LNG',29.74,-93.87,'LNG terminal'],['Cameron LNG',30.04,-93.33,'LNG terminal'],['Gorgon LNG, Barrow Island',-20.79,115.45,'LNG terminal'],['Pluto LNG, Karratha',-20.6,116.78,'LNG terminal'],
+ ['Hinkley Point',51.21,-3.13,'Coastal power station'],['Sizewell',52.21,1.62,'Coastal power station'],['Torness',55.97,-2.41,'Coastal power station'],['Heysham',54.03,-2.92,'Coastal power station'],['Hartlepool',54.64,-1.18,'Coastal power station'],['Gravelines',51.01,2.13,'Coastal power station'],['Barakah',23.96,52.26,'Coastal power station'],['Kudankulam',8.17,77.71,'Coastal power station'],
+ ['Jebel Ali power & desalination',25.06,55.12,'Desalination'],['Ras Al Khair desalination',27.55,49.23,'Desalination']];
+const LEG=[
+ {id:'oWind',n:'Offshore wind farms',ic:'wind',t:'wind',subs:[['oWop','Operating','Operating','#2fb88e'],['oWuc','Under construction','Under construction','#f0b429'],['oWpl','Planned','Planned','#64748b']]},
+ {id:'oOG',n:'Oil & gas platforms',ic:'og',t:'og'},
+ {id:'oPorts',n:'Ports & harbours',ic:'port',t:'port'},
+ {id:'oAir',n:'Airports & heliports',ic:'air',t:'air'},
+ {id:'oCoast',n:'Coastal infrastructure',ic:'coast',t:'coast',subs:[['oCfb','Flood barriers','Flood barrier','#8fd3ff'],['oClng','LNG terminals','LNG terminal','#f97316'],['oCpw','Power stations','Coastal power station','#e879f9'],['oCds','Desalination','Desalination','#22d3ee']]},
+ {id:'oRest',n:'Restoration & monitoring sites',ic:'rest',t:'rest'},
+ {id:'oMine',n:'My asset register',ic:'mine',t:'mine'},
+ {id:'oVes',n:'Vessels (AIS)',ic:'ves',t:'ves'}];
+const ICON={wind:'<svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="6" fill="#2fb88e"/><path d="M11 11V2M11 11l7.8 4.5M11 11l-7.8 4.5" stroke="#fff" stroke-width="2"/></svg>',
+ og:'<svg viewBox="0 0 22 22"><path d="M11 3l8 15H3z" fill="#f08a24" stroke="#fff" stroke-width="1.5"/></svg>',
+ port:'<svg viewBox="0 0 22 22"><rect x="7" y="7" width="8" height="8" fill="#fff"/></svg>',
+ air:'<svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="8" fill="#38bdf8" stroke="#fff" stroke-width="1.5"/><path d="M11 5v12M6 10l5 2 5-2" stroke="#0b1a21" stroke-width="2" fill="none"/></svg>',
+ coast:'<svg viewBox="0 0 22 22"><path d="M3 15h16M5 15V9h3v6M10 15V7h3v8M15 15v-5h3v5" stroke="#8fd3ff" stroke-width="2" fill="none"/></svg>',
+ rest:'<svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="7" fill="#20b37a" stroke="#fff" stroke-width="1.5"/><ellipse cx="11" cy="11" rx="2.5" ry="5" transform="rotate(35 11 11)" fill="#fff"/></svg>',
+ mine:'<svg viewBox="0 0 22 22"><path d="M11 3l6 8-6 8-6-8z" fill="#ffe066"/></svg>',
+ ves:'<svg viewBox="0 0 22 22"><path d="M11 3l5 15-5-3-5 3z" fill="#ff2f92" stroke="#0b1a21"/></svg>'};
+let LEGS=store.get('tmo_legend',{});
+const legOn=id=>!!LEGS[id];
+function subOk(a){if(a.type==='wind'){const m={'Operating':'oWop','Under construction':'oWuc','Planned':'oWpl'}[a.st||'Operating']||'oWop';return LEGS[m]!==false}
+  if(a.type==='coast'){const m={'Flood barrier':'oCfb','LNG terminal':'oClng','Coastal power station':'oCpw','Desalination':'oCds'}[a.kind];return LEGS[m]!==false}return true}
+function legCounts(){const L=assetList(),c={};for(const a of L){const t=a.type==='mine'&&a.sub==='rest'?'rest':a.type;c[t]=(c[t]||0)+1}c.ves=vessels.length;return c}
+function renderLegend(){const c=legCounts();
+  $('legrows').innerHTML=LEG.map(g=>`<label><input type="checkbox" data-leg="${g.id}"${legOn(g.id)?' checked':''}>${ICON[g.ic]}<span>${esc(g.n)}</span><span class="c">${c[g.t]||0}</span></label>${g.subs&&legOn(g.id)?g.subs.map(([sid,sn,,col])=>`<label class="sub"><input type="checkbox" data-leg="${sid}"${LEGS[sid]!==false?' checked':''}><i style="width:12px;height:12px;border-radius:50%;background:${col};justify-self:center"></i><span>${esc(sn)}</span><span></span></label>`).join(''):''}`).join('');
+  const n=LEG.filter(g=>legOn(g.id)).length;$('legn').textContent=n?`${n} on`:'none'}
+$('legrows').onchange=e=>{const id=e.target.dataset.leg;if(!id)return;LEGS[id]=e.target.checked;store.set('tmo_legend',LEGS);renderLegend();if(id==='oVes')refreshVessels();draw()};
+$('legbtn').onclick=()=>{const o=$('legend2').hidden;$('legend2').hidden=!o;$('legbtn').setAttribute('aria-expanded',o);if(o)renderLegend()};
+$('legx').onclick=()=>{$('legend2').hidden=true;$('legbtn').setAttribute('aria-expanded','false');$('legbtn').focus()};
+$('legnone').onclick=()=>{for(const g of LEG)LEGS[g.id]=false;store.set('tmo_legend',LEGS);renderLegend();draw()};
+/* ---------------- plans ---------------- */
+const PLANS=[
+ {id:'free',n:'Explorer',p:'Free',s:'Public demo',f:['Global map, 18 regions, sample or live forecast','Asset legend and wind farm layer','Site forecast for any sea point']},
+ {id:'pilot',n:'Founding pilot',p:'£1,500',s:'one-off, 90 days',f:['One site or wind farm, up to 10 users','Your operating limits and asset register loaded','Fortnightly review call and a verification report at day 90'],hi:true},
+ {id:'pro',n:'Professional',p:'£79',s:'per user / month, or £790 / year',f:['All regions and 58 open models','Workability, weather windows, services matrix','Crew journeys, route planner, alerts, CSV export']},
+ {id:'team',n:'Operations team',p:'£4,950',s:'per site / year, up to 15 users',f:['Port, wind farm, O&G or restoration project','Client limits and PMSC criteria configured','Onboarding, quarterly verification against buoys']},
+ {id:'ent',n:'Enterprise',p:'Custom',s:'contracted',f:['Licensed AIS and Windy map, data gateway models','API and AI agent (MCP) access, SLA','Multi-site portfolios and custom integrations']}];
+function renderPlans(){const P=CONFIG.PAY,mail=CONFIG.SALES_EMAIL;
+  const btn=(url,label,fb,subj)=>url?`<a class="btn p" href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>`:(fb?`<a class="btn" href="mailto:${esc(mail)}?subject=${encodeURIComponent(subj)}">${esc(fb)}</a>`:'');
+  $('plans').innerHTML=PLANS.map(pl=>`<div class="kpi" style="display:flex;flex-direction:column;gap:6px;padding:14px;${pl.hi?'outline:2px solid var(--acc);':''}"><span>${esc(pl.n)}${pl.hi?' · recommended start':''}</span><b style="font-size:26px">${esc(pl.p)}</b><span>${esc(pl.s)}</span>
+    <ul style="margin:4px 0;padding-left:18px;font-size:14px">${pl.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="row" style="margin-top:auto">${
+     pl.id==='free'?`<button class="btn" data-go="map">Use the map</button>`:
+     pl.id==='pilot'?btn(P.pilot,'Start pilot','Request a pilot','TERAOM Marine Ops founding pilot'):
+     pl.id==='pro'?btn(P.pro_month,'Pay monthly','Request access','TERAOM Marine Ops Professional')+btn(P.pro_year,'Pay yearly','',''):
+     pl.id==='team'?btn(P.team,'Subscribe','Request a quote','TERAOM Marine Ops Operations team'):
+     `<a class="btn" href="mailto:${esc(mail)}?subject=${encodeURIComponent('TERAOM Marine Ops Enterprise')}">Talk to us</a>`}</div></div>`).join('');
+  $('paynote').innerHTML=`Payments are processed securely by Stripe; TERAOM never sees card details. ${CONFIG.BILLING_PORTAL?`Existing customers: <a href="${esc(CONFIG.BILLING_PORTAL)}" target="_blank" rel="noopener">manage billing</a>.`:''} Questions: ${esc(mail)}`}
+renderPlans();$('plans').onclick=e=>{if(e.target.closest('[data-go=map]'))$('stage').scrollIntoView({behavior:RM?'auto':'smooth'})};
+/* ---------------- dual purpose ---------------- */
+const PURP={energy:{tag:'Technology for Energy Resilience And Ocean Monitoring',layer:'ops'},rest:{tag:'Technology for Environmental Restoration and Ocean Management',layer:'sst'}};
+function setPurpose(pu,init){PURPOSE=pu;store.set('tmo_purpose',pu);$('ptag').textContent=PURP[pu].tag;
+  for(const b of $('purpose').children){const on=b.dataset.pu===pu;b.setAttribute('aria-pressed',on);b.style.background=on?'var(--acc)':'transparent';b.style.color=on?'#fff':'var(--ink)'}
+  fillOps();setOp(0);if(!init){layer=LAYERS.find(l=>l.id===PURP[pu].layer)||layer;audit('Switched platform purpose to '+PURP[pu].tag);clearFlow();refresh()}}
+$('purpose').onclick=e=>{const b=e.target.closest('[data-pu]');if(b&&b.dataset.pu!==PURPOSE)setPurpose(b.dataset.pu)};
+/* EMODnet wind farms (CC BY 4.0) when hosted: merged into the wind farm layer */
+async function loadEMODnet(){if(!HOSTED)return;try{const r=await fetch('https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeName=emodnet:windfarms&outputFormat=application/json');const j=await r.json();
+  extWF=(j.features||[]).filter(f=>f.geometry&&f.geometry.type==='Point').map(f=>{const pr=f.properties||{},g=k=>{for(const kk in pr)if(kk.toLowerCase().includes(k))return pr[kk]};return {n:String(g('name')||'Wind farm').slice(0,80),lat:f.geometry.coordinates[1],lon:f.geometry.coordinates[0],st:g('status'),mw:+g('power')||undefined,cc:g('country'),src:'EMODnet'}});draw()}catch(e){}}
+/* ---------------- wiring ---------------- */
+$('region').innerHTML=`<option value="GLB">Global overview</option><optgroup label="Regions">${Object.entries(REG).filter(([k])=>k!=='GLB').map(([k,r])=>`<option value="${k}">${esc(r.n)}</option>`).join('')}</optgroup>`;$('region').value='NWE';
+const DNAME={atm:'Atmosphere',wav:'Waves',ocn:'Ocean',aq:'Air quality'};
+$('mcount').textContent=Object.values(MFLAT).filter(m=>m.id!=='best_match'&&m.id!=='auto').length;$('mcat').innerHTML=Object.values(MFLAT).filter(m=>m.id!=='best_match'&&m.id!=='auto').map(m=>`<tr><td>${esc(m.g)}</td><td>${esc(m.n)} <span class="note">(${DNAME[m.d]})</span></td><td>${esc(m.res)}</td><td>${m.cov?'Regional':'Global'}</td><td><span class="pill ${m.acc==='om'?'on':'cf'}">${m.acc==='om'?'Live':'Gateway'}</span></td></tr>`).join('');
+function renderLayers(q=''){q=q.toLowerCase();const gs=[...new Set(LAYERS.map(l=>l.g))];
+  $('lgroups').innerHTML=gs.map(g=>{const ls=LAYERS.filter(l=>l.g===g&&(!q||l.n.toLowerCase().includes(q)));if(!ls.length)return '';
+    return `<div class="grp">${esc(g)}</div><div class="tiles">${ls.map(l=>`<button class="tile" data-l="${l.id}" aria-pressed="${l===layer}"><i style="background:${grad(l.ramp)}"></i><span>${esc(l.n)}</span></button>`).join('')}</div>`}).join('')}
+const openSheet=o=>{$('sheet').classList.toggle('open',o);if(o){renderLayers($('lsearch').value);$('sclose').focus()}else $('lyrbtn').focus()};
+$('lyrbtn').onclick=()=>openSheet(true);$('sclose').onclick=()=>openSheet(false);
+$('sheet').onclick=e=>{if(e.target===$('sheet'))openSheet(false)};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('sheet').classList.contains('open'))openSheet(false)});
+$('lsearch').oninput=e=>renderLayers(e.target.value);
+$('lgroups').onclick=async e=>{const b=e.target.closest('[data-l]');if(!b)return;layer=LAYERS.find(l=>l.id===b.dataset.l);renderLayers($('lsearch').value);openSheet(false);
+  if(layer.spr&&!SPREAD){$('load').hidden=false;$('load').textContent='Comparing models…';try{SPREAD=LIVE?await liveSpread():demoSpread()}catch(x){SPREAD=demoSpread()}$('load').hidden=true}
+  clearFlow();draw()};
+for(const id of ['oJour','oArea','oSites','oTracks','oGrid'])$(id).onchange=draw;
+const tog=(id,key)=>$(id).onclick=()=>{opt[key]=!opt[key];$(id).setAttribute('aria-pressed',opt[key]);if(key==='part')startFlow();else draw()};
+tog('tPart','part');tog('tIso','iso');tog('tNum','num');$('tPart').setAttribute('aria-pressed',opt.part);
+$('tRoute').onclick=()=>{routeMode=!routeMode;homeMode=false;$('tHome').setAttribute('aria-pressed',false);$('routehint').textContent='Tap the sea to add waypoints';$('tRoute').setAttribute('aria-pressed',routeMode);$('routehint').style.display=routeMode?'block':'none';if(routeMode)showTab('pRoute')};
+function fillOps(){$('op').innerHTML=curOPS().map((o,n)=>`<option value="${n}">${esc(o.n)}</option>`).join('')}fillOps();
+const setOp=n=>{const o=curOPS()[n];$('lhs').value=o.hs;$('ltp').value=o.tp;$('lws').value=o.ws;$('lcu').value=o.cu;$('lvi').value=o.vi;$('ldur').value=o.d};
+const refresh=()=>{draw();site();planRoute();alerts();if(!$('pAssets').hidden)assetsPane();if(!$('pJourney').hidden)journey();if(!$('pVes').hidden)vesselsPane()};
+$('op').onchange=()=>{setOp($('op').value);refresh()};setOp(0);
+for(const id of ['lhs','ltp','lws','lcu','lvi','ldur'])$(id).addEventListener('input',refresh);
+const setT=t=>{T=t;$('t').value=t;$('tlab').textContent=fmtT(t);refresh()};
+$('t').oninput=e=>setT(+e.target.value);
+let timer=null;$('play').onclick=()=>{if(timer){clearInterval(timer);timer=null;$('play').textContent='▶';$('play').setAttribute('aria-label','Play forecast');return}
+  $('play').textContent='❚❚';$('play').setAttribute('aria-label','Pause forecast');timer=setInterval(()=>setT((T+1)%NT),RM?1200:450)};
+function showTab(id){for(const b of $('tabs').children){const on=b.dataset.p===id;b.setAttribute('aria-selected',on)}for(const p of document.querySelectorAll('.pane'))p.hidden=p.id!==id;
+  if(id==='pSeason')enso();if(id==='pAssets')assetsPane();if(id==='pVes')vesselsPane();if(id==='pJourney')journey();if(id==='pPriv')plog();if(id==='pAlerts')alerts();if(id==='pRoute')planRoute();if(id==='pSite')site()}
+$('tabs').onclick=e=>{const b=e.target.closest('[data-p]');if(b)showTab(b.dataset.p)};
+
+async function load(){
+  $('load').hidden=false;sel=null;selAsset=null;selVessel=null;J=null;SPREAD=null;
+  if(!COAST50){$('load').textContent='Loading coastlines…';try{[COAST110,COAST50]=await Promise.all(['data/coast110m.json','data/coast50m.json'].map(u=>fetch(u).then(r=>r.json())))}catch(e){COAST110=COAST50=[]}}
+  setRegion($('region').value);fillAllModels();
+  try{if(!CONFIG.LIVE_DATA)throw new Error('sample mode');D=await live(p=>$('load').textContent=`Fetching open marine forecasts… ${Math.round(p*100)}%`);LIVE=true}
+  catch(e){D=gen($('model').value,$('wmodel').value);LIVE=false;NOTE=''}
+  const mn=MFLAT['atm:'+$('model').value]?.n||'',wn=MFLAT['wav:'+$('wmodel').value]?.n||'';
+  $('mode').textContent=LIVE?`Live · ${mn} · ${wn}`:`Sample field · ${mn} · ${wn}`;$('mode').className=LIVE?'live':'';
+  $('mnote').textContent=(LIVE?'':'Preview: sample fields vary by model to show how the menus work. Live model data loads when hosted. ')+NOTE;
+  $('load').hidden=true;AISLIVE=liveAIS();refreshVessels();if(!$('legend2').hidden)renderLegend();$('legn').textContent=LEG.filter(g=>legOn(g.id)).length?LEG.filter(g=>legOn(g.id)).length+' on':'none';fillJourneySelects();if(W===1)resize();fitView();clearFlow();setT(T);startFlow();
+  $('site').innerHTML='<p style="margin:0">Tap any sea point on the map for a 72-hour workability read-out, tide curve, first weather window and limiting parameter.</p>'}
+$('region').onchange=load;
+for(const d in MSEL)for(const id of MSEL[d])$(id).onchange=()=>{for(const o of MSEL[d])$(o).value=$(id).value;load()};
+const ro=new ResizeObserver(()=>{resize();if(sel)site()});ro.observe(st);
+setPurpose(PURPOSE,true);load();loadEMODnet();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#op,#lhs,#ltp,#lws,#lcu,#lvi,#ldur,#rspd,#rhs,#jshift,#afilt,#vfilt').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
