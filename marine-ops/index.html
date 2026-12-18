@@ -168,6 +168,54 @@ header h1 b{color:var(--acc)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
 label.f{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
 select.f,input.f{width:100%;font-size:16px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--deep)}
+.grid2>#pFiles{grid-column:1/-1;order:-1}#pFiles [hidden]{display:none!important}.sfdrop{display:grid;gap:4px;border:2px dashed var(--line);border-radius:12px;padding:16px;margin-top:10px;cursor:pointer;text-align:center}.sfdrop.on,.sfdrop:hover{border-color:var(--acc)}.sflist{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:640px;overflow:auto}.sfit{display:flex;gap:10px;align-items:flex-start;background:var(--panel);border-radius:10px;padding:8px}.sfth{width:56px;height:42px;object-fit:cover;border-radius:6px;background:var(--deep);flex:none;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}.sfit .btn.sm{margin-top:0}
+.grid2>#pSc{grid-column:1/-1;order:-1}#pSc [hidden]{display:none!important}.scgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;margin:10px 0}.scgrid h3{margin:0 0 6px;font-size:15px}.scgrid h3 select{background:var(--deep);border:1px solid var(--line);border-radius:6px;color:var(--ink);padding:3px}.scc{width:100%;height:260px;display:block;border-radius:8px}.btn.sm{min-height:36px;padding:4px 10px;margin-top:6px}.chip.on{border-color:var(--acc);background:#5a1033}
+.grid2>#pEws{grid-column:1/-1;order:-1}#pEws [hidden]{display:none!important}
+.ewpill{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px;margin:12px 0}.ewpill span{background:var(--deep);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;color:var(--mute)}.ewpill b{display:block;color:var(--ink);font-size:13px}
+.ewsum{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:8px 0 12px}.ewsum div{background:var(--deep);border:1px solid var(--line);border-top:4px solid var(--line);border-radius:10px;padding:8px;text-align:center}.ewsum b{font-size:24px;display:block}.ewsum small{color:var(--mute)}
+.ewgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px;margin-bottom:12px}@media(max-width:1100px){.ewgrid{grid-template-columns:1fr}}
+.ewtab{border-collapse:collapse;font-size:12px;width:100%}.ewtab th,.ewtab td{padding:3px;border-bottom:1px solid var(--line);text-align:center}.ewtab tbody th{text-align:left;min-width:150px}.ewtab tbody th small{display:block;color:var(--mute);font-weight:400}.ewtab thead th{font-size:11px;color:var(--mute);vertical-align:bottom}
+.ewcell{width:34px;height:34px;border:0;border-radius:8px;color:#06121a;font-weight:800;cursor:pointer}.ewna{color:var(--mute)}
+.ewoff{list-style:none;padding:0;margin:0;display:grid;gap:6px;max-height:420px;overflow:auto}.ewoff li{background:var(--panel);border-radius:8px;padding:6px 10px}.ewoff small{display:block;color:var(--mute)}
+.ewh{background:var(--panel);border-radius:10px;padding:8px 12px;margin:8px 0}.ewc{width:100%;height:170px;display:block;border-radius:8px;margin-top:6px}.ewlist{margin:4px 0;padding-left:18px}
+.grid2>#pClim{grid-column:1/-1;order:-1}
+#climate [hidden]{display:none!important}
+.clhead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.clbar1{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 10px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--deep);gap:2px}
+.seg button{border:0;background:none;border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;font-weight:700;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--acc);color:#fff}
+.clyr{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:12px;padding:3px;background:var(--deep)}
+.clyr button{border:0;background:none;min-width:40px;min-height:40px;border-radius:8px;cursor:pointer;color:var(--ink)}
+.clyr output{min-width:70px;text-align:center;font-weight:800;font-size:20px}
+.clregs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin:6px 0 10px}
+.clreg{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--deep);border-radius:12px;padding:8px;cursor:pointer;min-height:64px}
+.clreg canvas{border-radius:22px;flex:none;width:96px;height:48px}
+.clreg small{display:block;color:var(--mute);font-size:12px;line-height:1.3}
+.clreg[aria-pressed=true]{background:#5a1033;border-color:var(--acc)}
+.clsitebox{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:10px}
+.clstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-bottom:10px}
+.clstats>div{background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.clstats small{display:block;color:var(--mute)}.clstats b{display:block;font-size:20px;font-weight:800}.clstats span{font-size:12px;color:var(--mute)}
+.clgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px}
+@media (max-width:1200px){.clgrid{grid-template-columns:1fr}}
+.clcard{background:var(--deep);border:1px solid var(--line);border-radius:14px;padding:10px}
+.clcard:fullscreen{padding:20px;overflow:auto}.clcard:fullscreen .clchart,.clcard:fullscreen .clmapc{height:75vh}
+.cltools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.cltools .btn{min-height:40px;padding:6px 12px}
+.clopt{position:relative}.clopt>summary{list-style:none;display:inline-flex;align-items:center}.clopt>summary::-webkit-details-marker{display:none}
+.clmenu{position:absolute;z-index:20;top:46px;left:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:6px;min-width:230px;box-shadow:0 10px 30px #0008}
+.clchart{width:100%;height:340px;display:block;border-radius:10px;touch-action:pan-y}
+.clmapc{width:100%;height:360px;display:block;border-radius:10px;touch-action:none;cursor:grab}
+.cltip{position:absolute;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px;pointer-events:none;white-space:nowrap}
+.clbar{height:12px;border-radius:6px;margin-top:4px}.clticks{display:flex;justify-content:space-between;font-size:11px;color:var(--mute)}
+.cltab{width:100%;border-collapse:collapse;font-size:13px}.cltab td,.cltab th{padding:4px 6px;border-bottom:1px solid var(--line);text-align:right}.cltab tr.sel{background:#5a1033}
+.lnk{background:none;border:0;color:var(--acc);text-decoration:underline;cursor:pointer;padding:0;font:inherit}
+.chip{border:1px solid var(--line);background:var(--deep);border-radius:999px;padding:4px 10px;cursor:pointer}
+#clmapper input,#clmapper select{background:var(--deep);border:1px solid var(--line);border-radius:6px;padding:4px;color:var(--ink)}
+.pjctl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.pjctl label{display:grid;gap:2px}.pjctl select{background:var(--deep);border:1px solid var(--line);border-radius:8px;padding:6px;color:var(--ink);min-height:40px}
+.pjpanel{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}.pjgwl{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 10px}.pjgwl small{display:block;color:var(--mute)}
+.pjt td,.pjt th{text-align:left;white-space:nowrap}.pjt small{color:var(--mute)}.pjstrat{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:8px 12px}.pjstrat li{margin:4px 0}
 .lims{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:6px 0 12px}
 .kpi{background:var(--deep);border-radius:10px;padding:10px}
@@ -210,6 +258,10 @@ a{color:#8fd3ff}
     <button role="tab" aria-selected="true" data-p="pSite">Site forecast</button>
     <button role="tab" aria-selected="false" data-p="pMission">Mission plan</button>
     <button role="tab" aria-selected="false" data-p="pRep">Reports</button>
+    <button role="tab" aria-selected="false" data-p="pClim">Climate</button>
+    <button role="tab" aria-selected="false" data-p="pEws">Early warning</button>
+    <button role="tab" aria-selected="false" data-p="pSc">Site climate</button>
+    <button role="tab" aria-selected="false" data-p="pFiles">Site files</button>
     <button role="tab" aria-selected="false" data-p="pAssets">Assets</button>
     <button role="tab" aria-selected="false" data-p="pJourney">Crew journey</button>
     <button role="tab" aria-selected="false" data-p="pTrip">Trip &amp; expenses</button>
@@ -270,6 +322,164 @@ a{color:#8fd3ff}
 
       <section class="card pane" id="pMission" hidden aria-labelledby="mh"><h2 id="mh">Mission plan</h2><p style="margin:0">Departure port, transit, time on site and return, checked hour by hour against the operation limits.</p><div id="mout"></div></section>
 
+      <section class="card pane" id="pFiles" hidden aria-labelledby="sfh2">
+        <div class="clhead"><div><h2 id="sfh2">Site files</h2><p class="note" style="margin:0">Photos, documents, instrument data and GIS layers (shapefile, GeoJSON, KML) for each site, checked against the standards and formats expected for the instrument. Files stay on this device.</p></div>
+          <div class="row" style="gap:6px"><button class="btn" type="button" id="sfexp">Export this site (zip)</button><button class="btn" type="button" id="sfexpall">Export all sites</button></div></div>
+        <div class="ewgrid" style="margin-top:12px">
+          <div class="clcard">
+            <label class="f" for="sfsite">Site</label><select class="f" id="sfsite"></select>
+            <details style="margin-top:6px"><summary class="note">Add a site</summary><div class="lims"><div><label class="f" for="sfsn">Name</label><input class="f" id="sfsn" maxlength="60"></div><div></div><div><label class="f" for="sfsla">Latitude (°)</label><input class="f" id="sfsla" type="number" step="0.0001" inputmode="decimal"></div><div><label class="f" for="sfslo">Longitude (°)</label><input class="f" id="sfslo" type="number" step="0.0001" inputmode="decimal"></div></div><button class="btn" type="button" id="sfaddsite" style="margin-top:6px">Add site</button></details>
+            <label class="f" for="sfins">Instrument or file type</label><select class="f" id="sfins"></select>
+            <div class="lims"><div><label class="f" for="sfdesc">Description (optional)</label><input class="f" id="sfdesc" maxlength="200"></div><div><label class="f" for="sfdate">Date taken or issued</label><input class="f" id="sfdate" type="date"></div><div><label class="f" for="sfser">Instrument serial (optional)</label><input class="f" id="sfser" maxlength="60"></div><div><label class="f" for="sfcal">Calibration due (optional)</label><input class="f" id="sfcal" type="date"></div></div>
+            <label id="sfdrop" class="sfdrop" for="sfin"><b>Add files</b><span class="note">Tap to choose, or drop photos, documents, data or GIS files here. For a shapefile choose the .shp, .shx, .dbf and .prj together, or one .zip. Up to 50 MB a file.</span></label>
+            <input type="file" id="sfin" multiple hidden>
+            <p class="note" id="sfmsg" aria-live="polite"></p></div>
+          <div class="clcard" id="sfstd"></div>
+        </div>
+        <div class="ewgrid">
+          <div class="clcard"><h3 style="margin-top:0">Library</h3><p class="note" id="sfcount"></p><ul id="sflist" class="sflist"></ul></div>
+          <div class="clcard"><h3 style="margin-top:0">Site map and GIS layers</h3><canvas id="sfmap" class="clmapc" style="height:320px" role="img" aria-label="Map of the site with uploaded shapefile, GeoJSON and KML layers"></canvas>
+            <p class="note">Layers must be in WGS 84 longitude and latitude (EPSG:4326). Layers in a projected system (for example UTM or British National Grid) are flagged and not drawn.</p></div>
+        </div>
+        <p class="note">Files are kept only on this device (browser storage) until exported. Photos can contain people, vehicle plates or location data: share them only as your privacy notice allows. The register in each export lists SHA-256 checksums for document control (ISO 9001 7.5).</p>
+      </section>
+      <section class="card pane" id="pSc" hidden aria-labelledby="sch2">
+        <div class="clhead"><div><h2 id="sch2">Site climate</h2><p class="note" style="margin:0">Free climate profiles for any position on Earth from global open data (ERA5 reanalysis): tap the map, type positions, or upload a CSV or TXT file. Style reference: Copernicus ERA Explorer and the Bureau of Meteorology ENSO chart.</p></div>
+          <label class="note">Reference period <select id="scper" class="f" style="width:auto"><option value="9120" selected>1991–2020 (WMO normal)</option><option value="8110">1981–2010</option><option value="last10">Last 10 full years</option></select></label></div>
+        <div class="ewgrid" style="margin-top:12px">
+          <div class="clcard"><div class="cltools"><button class="btn" type="button" id="sczin" aria-label="Zoom in">＋</button><button class="btn" type="button" id="sczout" aria-label="Zoom out">－</button><button class="btn" type="button" id="sczs">Zoom to site</button></div>
+            <canvas id="scmap" class="clmapc" style="height:300px" role="img" aria-label="Map of climate sites. Tap the map to add a site; tap a site to show it."></canvas>
+            <p class="note">Tap the map to add a position. Tap a dot to show that site. Drag to move, scroll or use ＋/－ to zoom.</p>
+            <div id="sclist" class="row" style="flex-wrap:wrap;gap:6px"></div></div>
+          <div class="clcard"><h3 style="margin-top:0">Add positions</h3>
+            <div class="lims"><div><label class="f" for="scname">Name (optional)</label><input class="f" id="scname" maxlength="60"></div><div></div><div><label class="f" for="sclat">Latitude (°)</label><input class="f" id="sclat" type="number" step="0.0001" inputmode="decimal"></div><div><label class="f" for="sclon">Longitude (°)</label><input class="f" id="sclon" type="number" step="0.0001" inputmode="decimal"></div></div>
+            <button class="btn" type="button" id="scadd" style="margin-top:8px">Add position</button>
+            <label class="f" for="sctext" style="margin-top:12px">Paste several positions (one per line: name, latitude, longitude)</label><textarea class="f" id="sctext" rows="4" placeholder="Fife, 56.27, -2.55&#10;Dogger Bank A, 54.75, 1.90&#10;57.15 -2.09"></textarea>
+            <div class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap"><button class="btn" type="button" id="scpaste">Add pasted positions</button><label class="btn" for="scfile">Upload CSV or TXT</label><input type="file" id="scfile" accept=".csv,.txt,text/csv,text/plain" hidden><button class="btn" type="button" id="scclear">Remove all</button></div>
+            <p class="note">Files can have a header (name, lat, lon in any order; latitude and longitude also accepted) or none. Separators: comma, semicolon, tab or spaces. Up to 20 sites, kept on this device only.</p>
+            <p class="note" id="scmsg" aria-live="polite"></p></div>
+        </div>
+        <details class="clcard" id="sccds"><summary><b>Copernicus CDS ERA5 download</b> · use your own Climate Data Store account for full ERA5 data</summary>
+          <ol class="note">
+            <li>Register at the <a href="https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels?tab=download" target="_blank" rel="noopener">Copernicus Climate Data Store</a> and accept the ERA5 licence on the dataset's Download tab.</li>
+            <li>Download the TERAOM request script below. It asks the CDS for hourly ERA5 point time series (2 m temperature, dewpoint, 10 m wind, precipitation, mean sea level pressure) for every site in your list and the chosen period.</li>
+            <li>Run it on your computer with your CDS token in <code>~/.cdsapirc</code>. Your token never goes into TERAOM.</li>
+            <li>Import the CSV files here. The cards then show your CDS data, labelled as such.</li></ol>
+          <div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn" type="button" id="sccdspy">Download CDS script (Python)</button><button class="btn" type="button" id="sccdsjs">Gridded request (JSON)</button><label class="btn" for="sccdsin">Import CDS CSV</label><input type="file" id="sccdsin" accept=".csv,text/csv" multiple hidden></div>
+          <p class="note">The gridded request uses the full <i>reanalysis-era5-single-levels</i> dataset for the box around your sites, one request per year. Use it if the point time-series service is unavailable. CDS requests are queued and can take minutes to hours. Files are read on this device only.</p></details>
+        <p id="scsum" class="note" aria-live="polite"></p>
+        <div id="sccards" class="scgrid">
+          <div class="clcard"><h3>Temperature <small class="note">°C · daily mean, climatology</small></h3><canvas id="scc1" class="scc" role="img" aria-label="Daily mean temperature through the year as a ring"></canvas><button class="btn sm" type="button" data-scs="scc1|Daily temperature climatology">PNG</button></div>
+          <div class="clcard"><h3>Relative humidity <small class="note">% · monthly</small></h3><canvas id="scc2" class="scc" role="img" aria-label="Monthly mean relative humidity"></canvas><button class="btn sm" type="button" data-scs="scc2|Relative humidity">PNG</button></div>
+          <div class="clcard"><h3>Precipitation <small class="note">mm/month</small></h3><canvas id="scc3" class="scc" role="img" aria-label="Monthly precipitation"></canvas><button class="btn sm" type="button" data-scs="scc3|Precipitation">PNG</button></div>
+          <div class="clcard"><h3>Temperature <small class="note">°C · monthly min–max, P10–P90 shaded, mean line</small></h3><canvas id="scc4" class="scc" role="img" aria-label="Monthly temperature range"></canvas><button class="btn sm" type="button" data-scs="scc4|Monthly temperature">PNG</button></div>
+          <div class="clcard"><h3>Temperature and wind thresholds <small class="note">% of days</small></h3><canvas id="scc5" class="scc" role="img" aria-label="Percentage of frost days, summer days, tropical nights and gale days by month"></canvas><button class="btn sm" type="button" data-scs="scc5|Thresholds">PNG</button></div>
+          <div class="clcard"><h3>Wind <small class="note">m/s · mean of daily max at 10 m</small></h3><canvas id="scc6" class="scc" role="img" aria-label="Monthly wind"></canvas><button class="btn sm" type="button" data-scs="scc6|Wind">PNG</button></div>
+          <div class="clcard"><h3>Compare sites <select id="sccmp" aria-label="Variable to compare"><option value="tm" data-u="°C" selected>Mean temperature</option><option value="pr" data-u="mm/month">Precipitation</option><option value="rh" data-u="%">Relative humidity</option><option value="ws" data-u="m/s">Wind</option><option value="ga" data-u="% days">Gale days</option></select></h3><canvas id="scc7" class="scc" role="img" aria-label="Comparison of up to six sites by month"></canvas><button class="btn sm" type="button" data-scs="scc7|Site comparison">PNG</button></div>
+          <div class="clcard"><h3>Niño3.4 index <small class="note">weekly, °C anomaly vs 1991–2020</small></h3><canvas id="scenso" class="scc" role="img" aria-label="Weekly Niño3.4 index since 2009 with El Niño and La Niña bands"></canvas>
+            <p class="note">NOAA CPC weekly Niño3.4 (traditional index, El Niño/La Niña guide ±0.5 °C). The Bureau of Meteorology uses the Relative Niño3.4 index with ±0.8 °C; see the Reports outlook for BoM values.</p><button class="btn sm" type="button" data-scs="scenso|Nino3.4 index">PNG</button></div>
+        </div>
+        <div class="row" style="gap:6px"><button class="btn" type="button" data-scs="csv|">Download all sites (CSV)</button></div>
+        <p class="note">Sources: ERA5 reanalysis (Copernicus C3S/ECMWF) via Open-Meteo, or from your own Copernicus CDS download, about 25–30 km grid, so values are area averages, not station observations. NOAA CPC Niño indices. Generated using Copernicus Climate Change Service information.</p>
+      </section>
+      <section class="card pane" id="pEws" hidden aria-labelledby="ewh2">
+        <div class="clhead"><div><h2 id="ewh2">TERAOM Early Warning</h2><p class="note" style="margin:0">Flood, wildfire, storm, wave, coastal, heat, earthquake, tsunami and cyclone warnings for your wind, solar, oil and gas, port and coastal sites. Style reference: Copernicus CEMS Early Warning live dashboards, UN Early Warnings for All and NOAA.</p></div>
+          <div class="row" style="gap:6px"><label class="note">Look ahead <select id="ewdays" class="f" style="width:auto"><option value="3">3 days</option><option value="7" selected>7 days</option><option value="10">10 days</option></select></label><button class="btn" type="button" id="ewrun">Check now</button></div></div>
+        <div class="ewpill" aria-label="Early Warnings for All pillars"><span><b>1 Risk knowledge</b>site type and thresholds</span><span><b>2 Detection and forecasting</b>GloFAS, forecast models, NOAA, USGS, GDACS, FIRMS</span><span><b>3 Warning dissemination</b>official warnings, share, acknowledge</span><span><b>4 Preparedness and response</b>actions by level, emergency tab</span></div>
+        <p class="note" id="ewstatus" aria-live="polite"></p>
+        <div class="ewsum" id="ewsum"></div>
+        <div class="ewgrid">
+          <div class="clcard"><h3 style="margin-top:0">Site hazard matrix</h3><div style="overflow-x:auto"><table class="ewtab" id="ewtab"></table></div>
+            <p class="note">G Green · Y Yellow · A Amber · R Red over the look-ahead period. Tap a cell for the forecast, thresholds, actions and official links.</p></div>
+          <div class="clcard"><div class="cltools"><button class="btn" type="button" id="ewzin" aria-label="Zoom in">＋</button><button class="btn" type="button" id="ewzout" aria-label="Zoom out">－</button><button class="btn" type="button" id="ewfit">Fit sites</button></div>
+            <canvas id="ewmap" class="clmapc" role="img" aria-label="Map of sites coloured by highest warning level, with earthquakes, cyclones, floods, fires and tsunami messages"></canvas>
+            <p class="note">● site (colour = highest level) · ◉ earthquake · 🌀 cyclone · ≋ flood · ▲ fire or volcano · ≈ tsunami message</p></div>
+        </div>
+        <div id="ewdet" class="clcard" hidden aria-live="polite"></div>
+        <div class="ewgrid">
+          <div class="clcard"><h3 style="margin-top:0">Official warnings in force</h3><ul class="ewoff" id="ewoff"></ul></div>
+          <details class="clcard"><summary><b>Add or edit early-warning sites</b></summary>
+            <label class="f" for="ewsite_n">Site name</label><input class="f" id="ewsite_n" maxlength="60">
+            <label class="f" for="ewsite_t">Site type</label><select class="f" id="ewsite_t"></select>
+            <div class="lims"><div><label class="f" for="ewsite_la">Latitude (°)</label><input class="f" id="ewsite_la" type="number" step="0.001" inputmode="decimal"></div><div><label class="f" for="ewsite_lo">Longitude (°)</label><input class="f" id="ewsite_lo" type="number" step="0.001" inputmode="decimal"></div></div>
+            <div class="row" style="margin-top:8px;gap:6px"><button class="btn" type="button" id="ewadd">Add site</button><button class="btn" type="button" id="ewclear">Remove my sites</button></div>
+            <p class="note">Sites are kept on this device only. Without your own sites, the tab uses your saved sites and assets, or sample sites.</p></details>
+        </div>
+        <details class="clcard"><summary><b>How levels are set</b></summary><ul class="note">
+          <li><b>River flood:</b> Copernicus GloFAS ensemble forecast compared with 2, 5 and 20-year flows worked out from GloFAS daily discharge since 1984. Yellow: ensemble max above the 2-year flow. Amber: median above 2-year or max above 5-year. Red: median above 5-year or max above 20-year. UK Environment Agency and GDACS flood warnings raise the level.</li>
+          <li><b>Wind and waves:</b> daily max gust and max significant wave height against TERAOM defaults for each site type (shown on each chart).</li>
+          <li><b>Coastal water level:</b> forecast tide-plus-surge peak compared with the peak of the last 30 days (screening only).</li>
+          <li><b>Wildfire:</b> hot, dry and windy days from the forecast, raised by NASA FIRMS and GDACS active fires within 10, 25 or 60 km. Fire danger maps: GWIS and EFFIS.</li>
+          <li><b>Heat:</b> daily max feels-like temperature 32, 38 and 44 °C.</li>
+          <li><b>Earthquake, tsunami, cyclone:</b> USGS and GDACS events by distance and magnitude; NOAA NTWC and PTWC tsunami messages; GDACS cyclone alert level by distance.</li>
+          <li><b>Official warnings:</b> MeteoAlarm national feeds (Europe incl. UK), NDMA SACHET (IMD, CWC, INCOIS) for India, NOAA NWS for the US. National feeds cover the whole country, so check whether your area is included.</li></ul>
+          <p class="note">TERAOM indicators support decisions but do not replace official warnings, site procedures or the duty holder's judgement. Copernicus EWDS gridded datasets need an ECMWF account and can be added as a TERAOM data service.</p></details>
+        <p class="note" id="ewsrc"></p>
+      </section>
+      <section class="card pane" id="pClim" hidden aria-labelledby="clh2"><div id="climate">
+        <div class="clhead"><div><h2 id="clh2">TERAOM Climate</h2><p class="note" style="margin:0">Air and sea temperature, past and present, for the globe, the Niño regions and your own sites. Style reference: Copernicus Climate Pulse.</p></div>
+          <button class="btn" id="clshare" type="button">Copy link</button></div>
+        <div class="clbar1">
+          <div class="seg" role="group" aria-label="Variable"><button type="button" data-clv="t2" aria-pressed="false">🌡 Air temperature</button><button type="button" data-clv="sst" aria-pressed="true">🌊 Sea temperature</button></div>
+          <div class="seg" role="group" aria-label="Time scale"><button type="button" data-clres="d" aria-pressed="true">Daily</button><button type="button" data-clres="m" aria-pressed="false">Monthly</button><button type="button" data-clres="y" aria-pressed="false">Annual</button></div>
+          <div class="clyr" role="group" aria-label="Year"><button type="button" id="clfirst" aria-label="First year">⏮</button><button type="button" id="clprev" aria-label="Previous year">◀</button><output id="clyear" aria-live="polite">–</output><button type="button" id="clnext" aria-label="Next year">▶</button><button type="button" id="cllast" aria-label="Latest year">⏭</button></div>
+        </div>
+        <div class="clregs" id="clregs" role="group" aria-label="Region"></div>
+        <details class="clsitebox"><summary><b>Zoom to your site</b> · saved sites, your location, or any position</summary>
+          <select class="f" id="clsite" aria-label="Saved site or asset"></select>
+          <div class="lims"><div><label class="f" for="cllat">Latitude (°)</label><input class="f" id="cllat" type="number" step="0.001" inputmode="decimal"></div><div><label class="f" for="cllon">Longitude (°)</label><input class="f" id="cllon" type="number" step="0.001" inputmode="decimal"></div></div>
+          <div class="row" style="margin-top:8px"><button class="btn" type="button" id="clgo">Show this position</button><button class="btn" type="button" id="clme">Use my location once</button></div>
+          <p class="note">Or press <b>Pick on map</b> and tap the sea or land. Your position is not stored or shared.</p></details>
+        <div class="clstats" id="clstats" aria-live="polite"></div>
+        <div class="clgrid">
+          <div class="clcard" id="clcard">
+            <div class="cltools"><div class="seg" role="group" aria-label="Values"><button type="button" id="clabs" aria-pressed="true">Absolute</button><button type="button" id="clano" aria-pressed="false">Anomalies</button></div>
+              <details class="clopt"><summary class="btn">⚙ Options</summary><div class="clmenu">
+                <label class="chk"><input type="checkbox" id="clomean" checked> <span>1991–2020 average</span></label>
+                <label class="chk"><input type="checkbox" id="cloall" checked> <span>All other years (faint)</span></label>
+                <label class="chk"><input type="checkbox" id="clotrend" checked> <span>Trend line (annual view)</span></label>
+                <div class="row"><input class="f" id="claddy" type="number" placeholder="Year" aria-label="Year to highlight" style="width:110px"><button class="btn" type="button" id="cladd">Highlight</button></div>
+                <div id="clchips" class="row"></div></div></details>
+              <details class="clopt"><summary class="btn">⤓ Download</summary><div class="clmenu"><button class="btn" type="button" data-cls="csv">Data (CSV)</button><button class="btn" type="button" data-cls="png">Chart (PNG)</button></div></details>
+              <button class="btn" type="button" id="clfs1" aria-label="Chart full screen">⛶</button></div>
+            <div style="position:relative"><canvas id="clc" role="img" class="clchart"></canvas><div class="cltip" id="cltip" hidden></div></div>
+            <p class="note" id="clstatus" aria-live="polite"></p>
+            <details><summary class="note"><b>Rank by year</b> (warmest first)</summary><table class="cltab"><thead><tr><th>Rank</th><th>Year</th><th>Mean °C</th><th>Anomaly °C</th></tr></thead><tbody id="clranktb"></tbody></table></details>
+          </div>
+          <div class="clcard" id="clmapcard">
+            <div class="cltools"><div class="seg" role="group" aria-label="Projection"><button type="button" id="clmapm" aria-pressed="true">Map</button><button type="button" id="clglobe" aria-pressed="false">Globe</button></div>
+              <button class="btn" type="button" data-clz="+" aria-label="Zoom in">＋</button><button class="btn" type="button" data-clz="-" aria-label="Zoom out">－</button>
+              <button class="btn" type="button" id="clzsite">Zoom to site</button><button class="btn" type="button" id="clpick" aria-pressed="false">Pick on map</button><button class="btn" type="button" id="clreset">World</button>
+              <details class="clopt"><summary class="btn">⤓</summary><div class="clmenu"><button class="btn" type="button" data-cls="mappng">Map (PNG)</button><button class="btn" type="button" data-cls="mapcsv">Map values (CSV)</button></div></details>
+              <button class="btn" type="button" id="clfs2" aria-label="Map full screen">⛶</button></div>
+            <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:6px"><div class="seg" role="group" aria-label="Map layer"><button type="button" id="pjoff" aria-pressed="true">Observed</button><button type="button" id="pjon" aria-pressed="false">Projections (IPCC AR6)</button></div><span class="note" id="pjmsg" aria-live="polite"></span></div>
+            <div id="pjctl" class="pjctl" hidden>
+              <label class="note">Pathway<select id="pjpath"><optgroup label="Global Warming Levels"><option value="gwl1.5">+1.5 °C global warming level</option><option value="gwl2" selected>+2 °C global warming level</option><option value="gwl3">+3 °C global warming level</option><option value="gwl4">+4 °C global warming level</option></optgroup><optgroup label="Emissions pathways"><option value="ssp119">SSP1-1.9 pathway</option><option value="ssp126">SSP1-2.6 pathway</option><option value="ssp245">SSP2-4.5 pathway</option><option value="ssp370">SSP3-7.0 pathway</option><option value="ssp585">SSP5-8.5 pathway</option></optgroup></select></label>
+              <label class="note">Period<select id="pjper"><option value="near">Near term 2021–2040</option><option value="mid">Medium term 2041–2060</option><option value="long" selected>Long term 2081–2100</option></select></label>
+              <label class="note">Baseline<select id="pjbl"><option value="pi" selected>1850–1900 (pre-industrial)</option><option value="rp">1995–2014 (recent past)</option></select></label>
+              <label class="note">Statistic<select id="pjstat"><option value="0">P10 (low end)</option><option value="1" selected>Median</option><option value="2">P90 (high end)</option></select></label>
+              <label class="note">Surface<select id="pjsfc"><option value="landsea" selected>Land and sea</option><option value="sea">Over the sea only</option></select></label>
+              <button class="btn" type="button" id="pjcsv">Table (CSV)</button>
+            </div>
+            <div class="row" id="clmapper"></div>
+            <canvas id="clmap" class="clmapc" role="img" aria-label="Temperature map. Drag to move, pinch or scroll to zoom, tap for values."></canvas>
+            <div class="row"><button class="btn" type="button" id="clt2btn" hidden>Load field for this view</button><span class="note" id="clfmsg" aria-live="polite"></span></div>
+            <div id="cllegend"></div>
+            <div id="pjpanel" class="pjpanel" hidden></div>
+            <details id="pjstrat" class="pjstrat" hidden open><summary><b>Which pathway should I use?</b> TERAOM planning guide</summary>
+              <ul>
+                <li><b>Policy and net-zero alignment:</b> the +1.5 °C and +2 °C global warming levels match the Paris Agreement goals. Warming levels are independent of timing, so pair them with a pathway when you need a date.</li>
+                <li><b>Central planning case:</b> SSP2-4.5 is widely used as a middle-of-the-road case. The IPCC gives no likelihood to any scenario, so treat it as a reference, not a forecast.</li>
+                <li><b>Stress test for long-life assets</b> (ports, seawalls, cables, foundations): check SSP3-7.0 and SSP5-8.5, and look at P90 (high end), not only the median.</li>
+                <li><b>Low-emission check:</b> SSP1-1.9 and SSP1-2.6 show what deep, early emission cuts would mean. SSP1-1.9 is global only here.</li>
+                <li><b>Match the period to the asset life:</b> 2021–2040 for operations and maintenance windows, 2041–2060 for a 25–30 year offshore wind or survey asset life, 2081–2100 for ports and coastal defences.</li>
+                <li><b>Baseline:</b> 1850–1900 matches the warming-level and Paris framing; 1995–2014 shows change from the climate your design data may already reflect.</li>
+              </ul>
+              <p class="note">These are regional averages of air temperature over large AR6 regions, not site values. Combine them with the Observed layer and site data, and with sea-level and extreme-event guidance (IPCC AR6 WGI Chapters 9, 11 and 12) before setting design values.</p></details>
+          </div>
+        </div>
+        <p class="note">Sources: ERA5 via Copernicus Climate Pulse (Generated using Copernicus Climate Change Service information; credit C3S/ECMWF) · NOAA CPC Niño indices · NOAA OISST v2.1 via NOAA ERDDAP · ERA5 via Open-Meteo. Projections: IPCC AR6 WGI Atlas regionally aggregated CMIP6 data (Iturbide et al. 2022, IPCC-WG1/Atlas, CC BY 4.0), the same CMIP6 basis as the C3S Atlas, and IPCC AR6 WGI Table SPM.1. Anomalies are against 1991–2020, except the sea map field, which uses the OISST 1971–2000 base. Reanalysis and analyses are not observations at your exact site; use them for context, not as an operational limit.</p>
+      </div></section>
       <section class="card pane" id="pRep" hidden aria-labelledby="rph2">
         <h2 id="rph2">Reports and data export</h2>
         <p style="margin:0">Compare past, present and forecast conditions at any site, then print or download the report.</p>
@@ -650,7 +860,7 @@ const t0=new Date();t0.setMinutes(0,0,0);
 const fmtT=h=>new Date(t0.getTime()+Math.round(h*12)/12*3600e3).toLocaleString('en-GB',{weekday:'short',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'UTC'})+' UTC';
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let COAST50=null,COAST110=null,ISL=[];
-const OMB=k=>CONFIG.OM_PROXY?`${CONFIG.OM_PROXY}/${k}`:{marine:'https://marine-api.open-meteo.com',forecast:'https://api.open-meteo.com',aq:'https://air-quality-api.open-meteo.com',archive:'https://archive-api.open-meteo.com'}[k];
+const OMB=k=>CONFIG.OM_PROXY?`${CONFIG.OM_PROXY}/${k}`:{marine:'https://marine-api.open-meteo.com',forecast:'https://api.open-meteo.com',aq:'https://air-quality-api.open-meteo.com',archive:'https://archive-api.open-meteo.com',flood:'https://flood-api.open-meteo.com'}[k];
 const RG=(n,bbox,step,o={})=>{const [W,E,S,N]=bbox,m=o.m??step;const lon0=o.lon0??W+m,lat1=o.lat1??N-m,lon1=o.lon1??E-m,lat0=o.lat0??S+m;
   return {n,bbox,lon0,lat1,dlon:step,dlat:step,nx:Math.floor((lon1-lon0)/step+1e-6)+1,ny:Math.floor((lat1-lat0)/step+1e-6)+1,ports:o.ports||[]}};
 const REG={
@@ -1152,7 +1362,7 @@ const CONFIG={ /* fill these when deploying; leave blank in prototypes */
   PARTNERS:{aid:'',desk:{email:'',whatsapp:''},hotel:[],car:[]}, /* e.g. hotel:[{n:'PartnerName',url:'https://partner.example/search?lat={lat}&lon={lon}&checkin={in}&checkout={out}&aid={aid}'}] */
   SALES_EMAIL:'jagadish@teraom.co.uk'            /* TERAOM backend: POST journey status / positions, UK or EU hosted */
 };
-const APP={version:'1.2.1',release:'TMO-REL-2026-005',built:'2026-12-18'};
+const APP={version:'1.6.0',release:'TMO-REL-2026-009',built:'2026-12-18'};
 const HOSTED=!/claude\.ai|claudeusercontent|^$|^localhost$/.test(location.hostname)&&location.protocol.startsWith('http');
 /* ---------------- global offshore wind farms (indicative centroids, built-in starter set) ----------------
    [name, lat, lon, country, status, MW, foundation]. Replace or extend with EMODnet (CC BY 4.0), GEM Global Wind Power Tracker,
@@ -1472,6 +1682,698 @@ async function bomLive(){if(BOMLIVE||!HOSTED||!CONFIG.HZ_PROXY)return BOMLIVE;tr
 function bomState(v){const n=v.nino,i=v.iod;return {enso:n==null?'not available':n>0.8?`El Niño range (Relative Niño3.4 ${n>0?'+':''}${n.toFixed(2)} °C)`:n<-0.8?`La Niña range (Relative Niño3.4 ${n.toFixed(2)} °C)`:`Neutral (Relative Niño3.4 ${n>0?'+':''}${n.toFixed(2)} °C)`,
   iod:i==null?'not available':i>0.4?`Above the positive IOD threshold (${'+'+i.toFixed(2)} °C); an event needs sustained values`:i<-0.4?`Below the negative IOD threshold (${i.toFixed(2)} °C); an event needs sustained values`:`Neutral (${i>0?'+':''}${i.toFixed(2)} °C)`}}
 function bomHTML(v){const s=bomState(v);return `<b>Regional climate drivers: ${esc(BOM.title)}</b> (${v.live?'live, ':''}week ending ${esc(v.week)})<ul style="margin:6px 0 4px;padding-left:18px"><li>ENSO: ${esc(s.enso)}</li><li>Indian Ocean Dipole: ${esc(s.iod)}</li></ul><details><summary class="note">How BoM classifies these</summary><ul class="note" style="padding-left:18px">${BOM.method.map(m=>`<li>${esc(m)}</li>`).join('')}</ul></details><span class="note">${v.live?'':'Latest values TERAOM has recorded; '}check the <a href="${BOM.url}" target="_blank" rel="noopener">BoM Climate Driver Update</a> before planning.</span>`}
+
+/* ================= Site files tab: photos, documents, data and GIS (shapefile, GeoJSON, KML) per site and instrument =================
+   Files stay on this device (IndexedDB). Standards and expected formats per instrument type; register export with SHA-256. */
+const SFI={
+ site:{n:'Site layout and GIS',std:[['OGC / ESRI Shapefile technical description (1998)','Shapefile set: .shp, .shx, .dbf and .prj together'],['IETF RFC 7946 GeoJSON','WGS 84 longitude/latitude only'],['OGC KML 2.2','Placemarks, lines and polygons']],fmt:['shp','shx','dbf','prj','cpg','zip','geojson','json','kml','gpkg','pdf','dwg','dxf'],meta:['Coordinate reference system (WGS 84 / EPSG:4326 preferred)','Survey or drawing date','Source and revision']},
+ fls:{n:'Floating LiDAR system',std:[['IEA Wind Recommended Practice 18: Floating Lidar Systems','Classification, verification and uncertainty'],['Carbon Trust OWA Roadmap for commercial acceptance of floating LiDAR','Pre-deployment verification and acceptance stages'],['IEC 61400-50-2','Wind measurement with ground-mounted remote sensing (reference for lidar)']],fmt:['csv','txt','nc','xlsx','pdf','jpg','jpeg','png'],meta:['10-minute statistics at each measurement height','Verification report against a reference mast','Position, buoy ID, deployment and recovery dates','Data availability and quality flags']},
+ mast:{n:'Meteorological mast',std:[['IEC 61400-50-1','Wind measurement: application of meteorological mast, nacelle and spinner instruments'],['IEC 61400-12-1','Power performance measurement'],['MEASNET Cup Anemometer Calibration procedure','Calibration of anemometers']],fmt:['csv','txt','nc','xlsx','pdf','jpg','jpeg','png'],meta:['10-minute mean, SD, min, max per channel','Boom orientation and heights drawing','Calibration certificates (ISO/IEC 17025 laboratory)']},
+ wave:{n:'Wave / metocean buoy',std:[['ISO 19901-1','Metocean design and operating considerations'],['WMO-No. 8 Guide to Instruments and Methods of Observation','Marine observations'],['IOOS QARTOD manual for in-situ surface wave data','Real-time quality control tests']],fmt:['csv','txt','nc','xlsx','pdf','jpg','jpeg','png'],meta:['Hs, Tp, Tz, mean direction, spreading','Spectral files if available','Mooring diagram and position','QC flags (QARTOD)']},
+ adcp:{n:'ADCP / current meter',std:[['IOOS QARTOD manual for in-situ currents','Quality control of current data'],['ISO 19901-1','Current criteria for design and operations']],fmt:['csv','txt','nc','pd0','xlsx','pdf','jpg','jpeg','png'],meta:['Bin depths and blanking distance','Heading, pitch and roll','Magnetic declination applied','Raw file (e.g. PD0) and processed NetCDF-CF']},
+ tide:{n:'Tide gauge / water level',std:[['IOC Manual on Sea Level Measurement and Interpretation (Manuals and Guides 14)','Sea-level measurement practice, GLOSS'],['IHO S-104','Water level information for surface navigation (S-100 based)']],fmt:['csv','txt','nc','h5','xlsx','pdf','jpg','jpeg','png'],meta:['Vertical datum (chart datum, LAT or MSL) and benchmark levelling','Sampling interval and time zone (UTC)']},
+ hydro:{n:'Hydrographic survey (MBES / SSS)',std:[['IHO S-44 Standards for Hydrographic Surveys','Survey orders and uncertainty'],['IHO S-102','Bathymetric surface product (S-100 based)']],fmt:['tif','tiff','bag','xyz','csv','h5','las','laz','shp','shx','dbf','prj','zip','pdf','jpg','jpeg','png'],meta:['Survey order achieved (S-44)','Horizontal and vertical datum','Total propagated uncertainty','Report of survey']},
+ wq:{n:'Water quality / CTD',std:[['IOOS QARTOD manuals for temperature, salinity, dissolved oxygen and turbidity','Real-time quality control'],['ISO 5667 series','Water quality sampling']],fmt:['csv','txt','nc','cnv','xlsx','pdf','jpg','jpeg','png'],meta:['Sensor calibration dates','Sampling depth and method','QC flags']},
+ wx:{n:'Weather station (onshore or platform)',std:[['WMO-No. 8 Guide to Instruments and Methods of Observation','Siting and exposure, measurement'],['WMO-No. 1160 Manual on WIGOS','Station metadata']],fmt:['csv','txt','nc','xlsx','pdf','jpg','jpeg','png'],meta:['Sensor heights and exposure photos (N, E, S, W)','Station metadata (WIGOS ID if registered)']},
+ solar:{n:'Solar irradiance / PV monitoring',std:[['ISO 9060:2018','Classification of pyranometers'],['IEC 61724-1','PV system performance monitoring']],fmt:['csv','txt','xlsx','pdf','jpg','jpeg','png'],meta:['Pyranometer class and calibration certificate','Plane-of-array tilt and azimuth','1-minute or 10-minute data']},
+ dust:{n:'Air quality / dust (PM)',std:[['EN 12341','Standard gravimetric reference method for PM10 and PM2.5'],['EN 16450','Automated measuring systems for PM']],fmt:['csv','txt','xlsx','pdf','jpg','jpeg','png'],meta:['Instrument type and equivalence status','Flow calibration and inlet height']},
+ ais:{n:'AIS receiver',std:[['ITU-R M.1371','AIS technical characteristics'],['IEC 61162-1 (NMEA 0183)','Marine data sentences']],fmt:['nmea','txt','csv','log','pdf'],meta:['Receiver location and antenna height','Retention period (personal data: vessel tracks)']},
+ other:{n:'Other / general',std:[['ISO 9001 7.5 documented information','Control of records'],['PDF/A (ISO 19005)','Long-term archiving of documents']],fmt:['pdf','docx','xlsx','csv','txt','jpg','jpeg','png','heic','zip'],meta:['Title, date and author','Revision and approval status']}};
+const SFCAT=ext=>/^(jpe?g|png|heic|webp|gif|tiff?)$/.test(ext)&&ext!=='tif'&&ext!=='tiff'?'Photo':/^(shp|shx|dbf|prj|cpg|geojson|kml|gpkg|zip|bag|las|laz|dwg|dxf|tiff?)$/.test(ext)?'GIS / survey':/^(pdf|docx?|xlsx?|pptx?)$/.test(ext)?'Document':'Data';
+const SF={site:null,ins:'site',items:store.get('tmo_sfreg',[]),geo:{},db:null,map:{z:1,cx:0,cy:25}};
+const sfSave=()=>store.set('tmo_sfreg',SF.items);
+function sfDB(){return SF.db||(SF.db=new Promise((ok,no)=>{const r=indexedDB.open('tmo_files',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}))}
+async function sfPut(id,blob){const d=await sfDB();return new Promise((ok,no)=>{const t=d.transaction('f','readwrite');t.objectStore('f').put(blob,id);t.oncomplete=ok;t.onerror=()=>no(t.error)})}
+async function sfGetBlob(id){const d=await sfDB();return new Promise((ok,no)=>{const q=d.transaction('f').objectStore('f').get(id);q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})}
+async function sfDel(id){const d=await sfDB();return new Promise(ok=>{const t=d.transaction('f','readwrite');t.objectStore('f').delete(id);t.oncomplete=ok})}
+const sfHex=async b=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',await b.arrayBuffer()))].map(x=>x.toString(16).padStart(2,'0')).join('');
+function sfSites(){const L=[];const add=(n,la,lo)=>{if(n&&isFinite(la)&&isFinite(lo)&&!L.some(x=>x.n===n))L.push({n,lat:+la,lon:+lo})};
+  for(const s of store.get('tmo_sfsites',[]))add(s.n,s.lat,s.lon);for(const x of SF.items)add(x.site,x.lat,x.lon);try{for(const s of ewStore())add(s.n,s.lat,s.lon)}catch(e){}try{for(const s of SC.sites)add(s.n,s.lat,s.lon)}catch(e){}try{for(const l of rpLocs())add(l[0],l[1],l[2])}catch(e){}return L}
+/* ---------- shapefile / GeoJSON / KML parsing ---------- */
+function sfShp(buf){const v=new DataView(buf),type=v.getInt32(32,true),feats=[];let o=100;
+  while(o+8<=buf.byteLength){const len=v.getInt32(o+4,false)*2,st=v.getInt32(o+8,true),b=o+8;o+=8+len;if(st===0)continue;const base=st%10;
+    if(base===1){feats.push({t:'Point',c:[[[v.getFloat64(b+4,true),v.getFloat64(b+12,true)]]]})}
+    else if(base===8){const n=v.getInt32(b+36,true),p=[];for(let i=0;i<n;i++)p.push([v.getFloat64(b+40+i*16,true),v.getFloat64(b+48+i*16,true)]);feats.push({t:'MultiPoint',c:[p.map(x=>[x])].flat()})}
+    else if(base===3||base===5){const np=v.getInt32(b+36,true),n=v.getInt32(b+40,true),parts=[];for(let i=0;i<np;i++)parts.push(v.getInt32(b+44+i*4,true));const pts=b+44+np*4,rings=[];
+      for(let i=0;i<np;i++){const e=i+1<np?parts[i+1]:n,r=[];for(let k=parts[i];k<e;k++)r.push([v.getFloat64(pts+k*16,true),v.getFloat64(pts+k*16+8,true)]);rings.push(r)}feats.push({t:base===3?'Line':'Polygon',c:rings})}}
+  return{type:{0:'Null',1:'Point',3:'PolyLine',5:'Polygon',8:'MultiPoint'}[type%10]+(type>10?(type>20?' M':' Z'):''),feats,bbox:[v.getFloat64(36,true),v.getFloat64(44,true),v.getFloat64(52,true),v.getFloat64(60,true)]}}
+function sfDbfCount(buf){const v=new DataView(buf);return{n:v.getUint32(4,true),fields:(v.getUint16(8,true)-33)/32}}
+function sfPrj(txt){if(!txt)return{ok:null,msg:'No .prj file: coordinate system unknown. Add the .prj so the layer can be checked.'};if(/PROJCS/i.test(txt))return{ok:false,msg:'Projected coordinate system ('+((txt.match(/PROJCS\["([^"]+)/i)||[])[1]||'unnamed')+'). Re-project to WGS 84 (EPSG:4326) before upload; TERAOM does not re-project in the browser.'};
+  return/WGS[_ ]?(19)?84|EPSG[",:]+4326/i.test(txt)?{ok:true,msg:'WGS 84 geographic coordinates.'}:{ok:null,msg:'Geographic coordinate system other than WGS 84 ('+((txt.match(/GEOGCS\["([^"]+)/i)||[])[1]||'unnamed')+'): positions may be shifted by tens of metres.'}}
+function sfGeoJSON(j){const feats=[],walk=g=>{if(!g)return;const t=g.type,c=g.coordinates;if(t==='Point')feats.push({t:'Point',c:[[c]]});else if(t==='MultiPoint')feats.push({t:'MultiPoint',c:c.map(x=>[x])});else if(t==='LineString')feats.push({t:'Line',c:[c]});else if(t==='MultiLineString')feats.push({t:'Line',c});
+  else if(t==='Polygon')feats.push({t:'Polygon',c});else if(t==='MultiPolygon')c.forEach(p=>feats.push({t:'Polygon',c:p}));else if(t==='GeometryCollection')g.geometries.forEach(walk);else if(t==='Feature')walk(g.geometry);else if(t==='FeatureCollection')g.features.forEach(f=>walk(f.geometry))};walk(j);return{type:'GeoJSON',feats}}
+function sfKML(txt){const d=new DOMParser().parseFromString(txt,'text/xml'),feats=[],pc=s=>s.trim().split(/\s+/).map(p=>p.split(',').map(Number).slice(0,2)).filter(p=>p.length===2&&p.every(isFinite));
+  for(const e of d.getElementsByTagName('Point'))feats.push({t:'Point',c:[pc(e.getElementsByTagName('coordinates')[0]?.textContent||'')]});for(const e of d.getElementsByTagName('LineString'))feats.push({t:'Line',c:[pc(e.getElementsByTagName('coordinates')[0]?.textContent||'')]});
+  for(const e of d.getElementsByTagName('Polygon'))feats.push({t:'Polygon',c:[...e.getElementsByTagName('coordinates')].map(x=>pc(x.textContent))});return{type:'KML',feats}}
+function sfCheckGeo(g){const all=g.feats.flatMap(f=>f.c.flat());if(!all.length)return'No features found.';const bad=all.filter(([x,y])=>Math.abs(x)>180||Math.abs(y)>90).length;return bad?`${bad} of ${all.length} positions are outside longitude/latitude range: the layer is probably projected.`:''}
+/* ---------- upload ---------- */
+async function sfAdd(files){const s=SF.site;if(!s){$('sfmsg').textContent='Choose a site first.';return}const I=SFI[SF.ins],list=[...files],msgs=[];let total=SF.items.reduce((a,x)=>a+x.size,0);
+  const shp={};for(const f of list){const m=f.name.match(/^(.*)\.(shp|shx|dbf|prj|cpg)$/i);if(m)(shp[m[1].toLowerCase()]=shp[m[1].toLowerCase()]||{})[m[2].toLowerCase()]=f}
+  if(list.some(f=>/\.zip$/i.test(f.name))&&!window.fflate)await loadScript('vendor/fflate-0.8.4/fflate.js');
+  for(const f of list){const ext=(f.name.split('.').pop()||'').toLowerCase();if(f.size>50e6){msgs.push(`${f.name}: over 50 MB, not added.`);continue}if(total+f.size>500e6){msgs.push(`${f.name}: device library limit (500 MB) reached.`);continue}
+    const id='f'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),exp=I.fmt.includes(ext),rec={id,site:s.n,lat:s.lat,lon:s.lon,ins:SF.ins,name:f.name.slice(0,120),ext,cat:SFCAT(ext),size:f.size,type:f.type||'',at:new Date().toISOString(),desc:$('sfdesc').value.trim().slice(0,200),date:$('sfdate').value||'',serial:$('sfser').value.trim().slice(0,60),cal:$('sfcal').value||'',status:exp?'Expected format':'Not in expected formats for '+I.n,notes:[]};
+    try{rec.sha=await sfHex(f);if(SF.items.some(x=>x.sha===rec.sha&&x.site===s.n)){msgs.push(`${f.name}: already in this site's library.`);continue}
+      if(ext==='shp'){const set=shp[f.name.replace(/\.shp$/i,'').toLowerCase()];const g=sfShp(await f.arrayBuffer());rec.notes.push(`Shapefile ${g.type}, ${g.feats.length} feature(s)`);
+        const miss=['shx','dbf','prj'].filter(k=>!set?.[k]);if(miss.length)rec.notes.push('Missing companion file(s): .'+miss.join(', .'));if(set?.dbf)rec.notes.push(`${sfDbfCount(await set.dbf.arrayBuffer()).n} attribute record(s)`);
+        const p=sfPrj(set?.prj?await set.prj.text():'');rec.notes.push(p.msg);const c=sfCheckGeo(g);if(c)rec.notes.push(c);if(p.ok===false||c)rec.status='Check coordinate system';if(!c)SF.geo[id]=g}
+      else if(ext==='zip'){const z=fflate.unzipSync(new Uint8Array(await f.arrayBuffer())),names=Object.keys(z),shpN=names.find(n=>/\.shp$/i.test(n));rec.notes.push(`${names.length} file(s) in archive`);
+        if(shpN){const b=shpN.replace(/\.shp$/i,''),g=sfShp(z[shpN].buffer.slice(z[shpN].byteOffset,z[shpN].byteOffset+z[shpN].byteLength)),miss=['shx','dbf','prj'].filter(k=>!names.some(n=>n.toLowerCase()===(b+'.'+k).toLowerCase()));
+          rec.notes.push(`Shapefile ${g.type}, ${g.feats.length} feature(s)`);if(miss.length)rec.notes.push('Missing in zip: .'+miss.join(', .'));const pn=names.find(n=>n.toLowerCase()===(b+'.prj').toLowerCase()),p=sfPrj(pn?new TextDecoder().decode(z[pn]):'');rec.notes.push(p.msg);
+          const c=sfCheckGeo(g);if(c)rec.notes.push(c);if(p.ok===false||c)rec.status='Check coordinate system';if(!c)SF.geo[id]=g}}
+      else if(ext==='geojson'||(ext==='json'&&SF.ins==='site')){const g=sfGeoJSON(JSON.parse(await f.text()));rec.notes.push(`GeoJSON, ${g.feats.length} feature(s)`);const c=sfCheckGeo(g);if(c){rec.notes.push(c);rec.status='Check coordinate system'}else SF.geo[id]=g}
+      else if(ext==='kml'){const g=sfKML(await f.text());rec.notes.push(`KML, ${g.feats.length} feature(s)`);const c=sfCheckGeo(g);if(c)rec.notes.push(c);else SF.geo[id]=g}
+      else if(['shx','dbf','prj','cpg'].includes(ext)){rec.notes.push('Shapefile companion file')}
+      else if(rec.cat==='Photo'){rec.notes.push('Photos can show people or vehicle plates and may hold GPS position data: check before sharing.')}
+      if(ext==='pdf'&&!/^%PDF-/.test(await f.slice(0,5).text())){rec.status='Not a valid PDF';rec.notes.push('File does not start with a PDF header.')}
+      await sfPut(id,f);SF.items.unshift(rec);total+=f.size;msgs.push(`${f.name}: added (${rec.status.toLowerCase()}).`)}catch(e){msgs.push(`${f.name}: could not be read (${e.message||e}).`)}}
+  sfSave();$('sfmsg').textContent=msgs.join(' ');audit(`Site files added for ${s.n}: ${list.length}`);sfUI()}
+/* ---------- UI ---------- */
+function sfStd(){const I=SFI[SF.ins];$('sfstd').innerHTML=`<h3 style="margin:0 0 6px">${esc(I.n)}</h3><p class="note" style="margin:0 0 4px"><b>Standards</b></p><ul class="ewlist">${I.std.map(([a,b])=>`<li><b>${esc(a)}</b> <small class="note">${esc(b)}</small></li>`).join('')}</ul>
+  <p class="note" style="margin:6px 0 4px"><b>Expected formats</b></p><div class="row" style="flex-wrap:wrap;gap:4px">${I.fmt.map(x=>`<span class="chip">.${x}</span>`).join('')}</div>
+  <p class="note" style="margin:8px 0 4px"><b>Include</b></p><ul class="ewlist note">${I.meta.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`;$('sfin').setAttribute('accept',I.fmt.map(x=>'.'+x).join(',')+',image/*')}
+function sfUI(){const S=sfSites();if(!SF.site&&S.length)SF.site=(SF.items[0]&&S.find(s=>s.n===SF.items[0].site))||S[0];$('sfsite').innerHTML=S.map((s,i)=>`<option value="${i}"${SF.site&&s.n===SF.site.n?' selected':''}>${esc(s.n)}</option>`).join('')||'<option value="">No sites yet: add one below</option>';
+  sfStd();const L=SF.items.filter(x=>!SF.site||x.site===SF.site.n),sz=SF.items.reduce((a,x)=>a+x.size,0);
+  $('sfcount').textContent=`${L.length} file(s) for this site · ${(sz/1e6).toFixed(1)} MB of 500 MB used on this device`;
+  $('sflist').innerHTML=L.length?L.map(x=>`<li class="sfit">${x.cat==='Photo'?`<img data-sfthumb="${x.id}" alt="" class="sfth">`:`<span class="sfth sfext">.${esc(x.ext)}</span>`}
+    <div style="min-width:0;flex:1"><b style="word-break:break-all">${esc(x.name)}</b> <span class="pill ${/^Expected/.test(x.status)?'on':'cf'}">${esc(x.status)}</span><small class="note" style="display:block">${esc(SFI[x.ins]?.n||x.ins)} · ${esc(x.cat)} · ${(x.size/1024).toFixed(0)} kB${x.serial?' · S/N '+esc(x.serial):''}${x.cal?' · calibration due '+esc(x.cal):''}${x.desc?' · '+esc(x.desc):''}</small>${x.notes.length?`<small class="note" style="display:block">${x.notes.map(esc).join(' · ')}</small>`:''}</div>
+    <div class="row" style="gap:4px;flex:none"><button class="btn sm" type="button" data-sfo="${x.id}">Open</button><button class="btn sm" type="button" data-sfx="${x.id}" aria-label="Delete ${esc(x.name)}">✕</button></div></li>`).join(''):'<li class="note">No files yet for this site.</li>';
+  $('sflist').querySelectorAll('[data-sfthumb]').forEach(async im=>{const b=await sfGetBlob(im.dataset.sfthumb).catch(()=>null);if(b)im.src=URL.createObjectURL(b)});sfMap()}
+async function sfReload(){for(const x of SF.items.filter(x=>!SF.geo[x.id]&&/^(shp|zip|geojson|kml|json)$/.test(x.ext)&&x.status!=='Check coordinate system')){try{const b=await sfGetBlob(x.id);if(!b)continue;
+  if(x.ext==='shp')SF.geo[x.id]=sfShp(await b.arrayBuffer());else if(x.ext==='geojson'||x.ext==='json')SF.geo[x.id]=sfGeoJSON(JSON.parse(await b.text()));else if(x.ext==='kml')SF.geo[x.id]=sfKML(await b.text());
+  else if(x.ext==='zip'){if(!window.fflate)await loadScript('vendor/fflate-0.8.4/fflate.js');const z=fflate.unzipSync(new Uint8Array(await b.arrayBuffer())),n=Object.keys(z).find(k=>/\.shp$/i.test(k));if(n)SF.geo[x.id]=sfShp(z[n].buffer.slice(z[n].byteOffset,z[n].byteOffset+z[n].byteLength))}}catch(e){}}sfMap()}
+function sfMap(){const cv=$('sfmap');if(!cv||!cv.clientWidth)return;const dpr=devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#0a2a38';g.fillRect(0,0,W,H);
+  const s=SF.site,lay=SF.items.filter(x=>s&&x.site===s.n&&SF.geo[x.id]).map(x=>SF.geo[x.id]);let pts=lay.flatMap(l=>l.feats.flatMap(f=>f.c.flat()));if(s)pts=pts.concat([[s.lon,s.lat]]);if(!pts.length)return;
+  const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),sp=Math.max(x1-x0,(y1-y0)*W/H,.02)*1.25,k=W/sp,cx=(x0+x1)/2,cy=(y0+y1)/2,P=(lo,la)=>[W/2+(lo-cx)*k,H/2-(la-cy)*k];
+  g.strokeStyle='rgba(232,241,244,.5)';g.lineWidth=.8;g.beginPath();for(const r of (sp<20&&COAST50?.length?COAST50:COAST110)||[]){let pen=false;for(let i=0;i<r.length;i+=2){if(Math.abs(r[i]-cx)>sp*2||Math.abs(r[i+1]-cy)>sp*2){pen=false;continue}const p=P(r[i],r[i+1]);pen?g.lineTo(...p):g.moveTo(...p);pen=true}}g.stroke();
+  const col=['#ffd166','#4cc9f0','#80ed99','#c77dff','#ff8c42'];lay.forEach((l,i)=>{g.strokeStyle=col[i%5];g.fillStyle=col[i%5]+'33';g.lineWidth=1.6;for(const f of l.feats){if(f.t==='Point'||f.t==='MultiPoint'){for(const q of f.c.flat()){const p=P(...q);g.fillStyle=col[i%5];g.beginPath();g.arc(p[0],p[1],3.5,0,7);g.fill()}continue}
+    g.beginPath();for(const r of f.c){r.forEach((q,j)=>{const p=P(...q);j?g.lineTo(...p):g.moveTo(...p)});if(f.t==='Polygon')g.closePath()}if(f.t==='Polygon'){g.fillStyle=col[i%5]+'33';g.fill('evenodd')}g.stroke()}});
+  if(s){const p=P(s.lon,s.lat);g.fillStyle='#ff2f92';g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.arc(p[0],p[1],6,0,7);g.fill();g.stroke();g.fillStyle='#fff';g.font='700 11px Overpass,sans-serif';g.fillText(s.n,p[0]+9,p[1]+4)}
+  g.fillStyle='#9db4bd';g.font='10px Overpass,sans-serif';g.fillText(`${lay.length} GIS layer(s) · view ${sp.toFixed(sp<1?3:1)}° wide · WGS 84`,8,H-8)}
+async function sfExport(all){const L=SF.items.filter(x=>all||(SF.site&&x.site===SF.site.n));if(!L.length){$('sfmsg').textContent='No files to export.';return}if(!window.fflate)await loadScript('vendor/fflate-0.8.4/fflate.js');
+  const reg=['site,lat,lon,instrument,category,file,format,size_bytes,sha256,added_utc,description,date_taken,serial,calibration_due,status,notes',...L.map(x=>[x.site,x.lat,x.lon,SFI[x.ins]?.n,x.cat,x.name,x.ext,x.size,x.sha,x.at,x.desc,x.date,x.serial,x.cal,x.status,x.notes.join(' | ')].map(v=>`"${String(v??'').replace(/"/g,"'")}"`).join(','))].join('\n');
+  const Z={'register.csv':new TextEncoder().encode('\ufeff'+reg+'\n'),'README.txt':new TextEncoder().encode(`TERAOM site files export ${new Date().toISOString()}\nOne folder per site and instrument. register.csv lists every file with its SHA-256 for ISO 9001 7.5 record control.\nStandards per instrument are listed in standards.txt.\n`),
+    'standards.txt':new TextEncoder().encode([...new Set(L.map(x=>x.ins))].map(k=>`${SFI[k].n}\n${SFI[k].std.map(s=>'  - '+s[0]+': '+s[1]).join('\n')}\n  Expected formats: ${SFI[k].fmt.join(', ')}\n`).join('\n'))};
+  for(const x of L){const b=await sfGetBlob(x.id);if(b)Z[`${x.site.replace(/[^\w .-]/g,'_')}/${x.ins}/${x.name.replace(/[^\w .-]/g,'_')}`]=new Uint8Array(await b.arrayBuffer())}
+  const name=`TERAOM site files ${all?'all sites':SF.site.n}`.replace(/[^\w .-]/g,'')+'.zip';$('sfmsg').textContent=await saveFile(name,new Blob([fflate.zipSync(Z,{level:6})],{type:'application/zip'}),'application/zip');audit('Exported site files: '+L.length)}
+let sfInit=false;function sfPane(){if(sfInit){sfUI();return}sfInit=true;$('sfins').innerHTML=Object.entries(SFI).map(([k,v])=>`<option value="${k}">${esc(v.n)}</option>`).join('');
+  $('sfsite').onchange=e=>{SF.site=sfSites()[+e.target.value]||null;sfUI()};$('sfins').onchange=e=>{SF.ins=e.target.value;sfStd()};
+  $('sfin').onchange=async e=>{await sfAdd(e.target.files);e.target.value=''};const dz=$('sfdrop');['dragover','dragenter'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('on')}));['dragleave','drop'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove('on')}));dz.addEventListener('drop',e=>sfAdd(e.dataTransfer.files));
+  $('sfaddsite').onclick=()=>{const n=$('sfsn').value.trim(),la=+$('sfsla').value,lo=+$('sfslo').value;if(!n||$('sfsla').value===''||!isFinite(la)||!isFinite(lo)||Math.abs(la)>90||Math.abs(lo)>180){$('sfmsg').textContent='Enter a site name, latitude and longitude.';return}
+    const L=store.get('tmo_sfsites',[]).filter(x=>x.n!==n);L.unshift({n,lat:la,lon:lo});store.set('tmo_sfsites',L.slice(0,50));SF.site={n,lat:la,lon:lo};sfUI()};
+  $('pFiles').addEventListener('click',async e=>{const b=e.target.closest('[data-sfo],[data-sfx]');if(!b)return;const id=b.dataset.sfo||b.dataset.sfx,x=SF.items.find(i=>i.id===id);if(!x)return;
+    if(b.dataset.sfo){const bl=await sfGetBlob(id);if(bl)$('sfmsg').textContent=await saveFile(x.name,bl,x.type||'application/octet-stream')}
+    else{if(!confirm(`Delete ${x.name} from this device?`))return;await sfDel(id);SF.items=SF.items.filter(i=>i.id!==id);delete SF.geo[id];sfSave();audit('Site file deleted: '+x.name);sfUI()}});
+  $('sfexp').onclick=()=>sfExport(false);$('sfexpall').onclick=()=>sfExport(true);addEventListener('resize',()=>{if(!$('pFiles').hidden)sfMap()});
+  (COAST110?Promise.resolve():fetch('data/coast110m.json').then(r=>r.json()).then(c=>{COAST110=c}).catch(()=>{})).then(()=>{sfUI();sfReload()})}
+
+/* ================= Site climate tab (ERA-Explorer-style site climatology + ENSO weekly) =================
+   Data: ERA5 daily via Open-Meteo archive (1991–2020 by default), NOAA CPC weekly Niño indices. Sites: map tap, manual entry, CSV/TXT upload. */
+const SC={sites:store.get('tmo_scsites',[]),act:0,per:'9120',data:{},busy:false,map:{z:1,cx:0,cy:25},enso:null};
+const SCPER={'9120':[1991,2020,'1991–2020 (WMO normal)'],'8110':[1981,2010,'1981–2010'],'last10':[new Date().getUTCFullYear()-10,new Date().getUTCFullYear()-1,'Last 10 full years']};
+const scSave=()=>store.set('tmo_scsites',SC.sites.slice(0,20));
+function scParse(txt){const out=[],bad=[];const L=txt.replace(/^\ufeff/,'').split(/\r?\n/).map(l=>l.trim()).filter(l=>l&&!l.startsWith('#'));if(!L.length)return{out,bad};
+  const sp=l=>l.split(/[,;\t]/.test(l)?/\s*[,;\t]\s*/:/\s+/).map(x=>x.replace(/^"|"$/g,'').trim());let h=sp(L[0]).map(x=>x.toLowerCase()),il=h.findIndex(x=>/^lat/.test(x)),io=h.findIndex(x=>/^(lon|lng|long)/.test(x)),inm=h.findIndex(x=>/^(name|site|id|station|label)/.test(x)),start=1;
+  if(il<0||io<0){start=0;il=-1}
+  for(const [k,l] of L.slice(start).entries()){const f=sp(l);let la,lo,n;if(il>=0){la=+f[il];lo=+f[io];n=inm>=0?f[inm]:''}else{const nums=f.map(x=>+x),idx=nums.map((v,i)=>isFinite(v)&&f[i]!==''?i:-1).filter(i=>i>=0);if(idx.length<2){bad.push(k+start+1);continue}la=nums[idx[0]];lo=nums[idx[1]];n=f.filter((x,i)=>!idx.includes(i)).join(' ')}
+    if(!isFinite(la)||!isFinite(lo)||Math.abs(la)>90||Math.abs(lo)>180){bad.push(k+start+1);continue}out.push({n:(n||`${la.toFixed(3)}, ${lo.toFixed(3)}`).slice(0,60),lat:+la.toFixed(4),lon:+lo.toFixed(4)})}return{out,bad}}
+function scAdd(list,msg){let added=0;for(const s of list){if(SC.sites.length>=20)break;if(SC.sites.some(x=>Math.abs(x.lat-s.lat)<1e-3&&Math.abs(x.lon-s.lon)<1e-3))continue;SC.sites.push(s);added++}scSave();SC.act=Math.max(0,SC.sites.length-1);$('scmsg').textContent=(msg||'')+`${added} site${added===1?'':'s'} added${SC.sites.length>=20?' (limit 20)':''}.`;scUI();scLoad()}
+/* ---------- data ---------- */
+function scSample(s){const [y0,y1]=SCPER[SC.per],D={time:[],tm:[],tx:[],tn:[],pr:[],rh:[],ws:[]},a=Math.abs(s.lat),sea=s.lat<0?Math.PI:0,base=29-.0062*s.lat*s.lat,amp=Math.min(12,.12*a+1);
+  for(let t=Date.UTC(y0,0,1);t<=Date.UTC(y1,11,31);t+=864e5){const d=new Date(t),doy=(t-Date.UTC(d.getUTCFullYear(),0,1))/864e5,n=Math.sin(t/864e5*.37)*2.2+Math.sin(t/864e5*.091)*1.4,tm=base+amp*Math.cos(2*Math.PI*(doy-200)/365+sea)+n;
+    D.time.push(d.toISOString().slice(0,10));D.tm.push(tm);D.tx.push(tm+4+Math.sin(doy)*.5);D.tn.push(tm-4);D.pr.push(Math.max(0,(Math.sin(t/864e5*1.7)+.2)*(a>45?4.5:a<15?6:2.5)*(1+.4*Math.cos(2*Math.PI*(doy-300)/365))));D.rh.push(Math.min(98,70+10*Math.cos(2*Math.PI*doy/365)+(a>45?10:0)));D.ws.push(Math.max(1,(a>45?11:7)+3*Math.cos(2*Math.PI*(doy-15)/365)+2*Math.sin(t/864e5*.5)))}
+  return D}
+async function scFetch(batch){const [y0,y1]=SCPER[SC.per];const q=v=>`${OMB('archive')}/v1/archive?latitude=${batch.map(s=>s.lat).join(',')}&longitude=${batch.map(s=>s.lon).join(',')}&start_date=${y0}-01-01&end_date=${y1}-12-31&daily=${v}&wind_speed_unit=ms&timezone=GMT`;
+  const V='temperature_2m_mean,temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max';let j,rh=true;try{j=await omJSON(q(V+',relative_humidity_2m_mean'))}catch(e){j=await omJSON(q(V));rh=false}
+  return (Array.isArray(j)?j:[j]).map(r=>{const d=r.daily;return{time:d.time,tm:d.temperature_2m_mean,tx:d.temperature_2m_max,tn:d.temperature_2m_min,pr:d.precipitation_sum,rh:rh?d.relative_humidity_2m_mean:null,ws:d.wind_speed_10m_max}})}
+function scStats(D){const M=[...Array(12)].map(()=>({tm:[],tx:[],tn:[],pr:{},rh:[],ws:[],n:0,fr:0,su:0,tr:0,ga:0})),day=new Array(366).fill(0).map(()=>[]);
+  D.time.forEach((t,i)=>{const m=+t.slice(5,7)-1,y=t.slice(0,4),o=M[m],tm=D.tm[i];if(tm==null)return;o.n++;o.tm.push(tm);o.tx.push(D.tx[i]);o.tn.push(D.tn[i]);o.pr[y]=(o.pr[y]||0)+(D.pr[i]||0);if(D.rh&&D.rh[i]!=null)o.rh.push(D.rh[i]);o.ws.push(D.ws[i]);
+    if(D.tn[i]<0)o.fr++;if(D.tx[i]>25)o.su++;if(D.tn[i]>20)o.tr++;if(D.ws[i]>=17.2)o.ga++;const T=Date.parse(t+'T00:00:00Z'),doy=Math.floor((T-Date.UTC(+y,0,1))/864e5);day[Math.min(365,doy)].push(tm)});
+  const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:NaN,pct=(a,p)=>{if(!a.length)return NaN;const s=[...a].sort((x,y)=>x-y);return s[Math.floor((s.length-1)*p)]};
+  const raw=day.map(mean),dc=raw.map((_,i)=>{let s=0,c=0;for(let j=-3;j<=3;j++){const v=raw[(i+j+366)%366];if(isFinite(v)){s+=v;c++}}return c?s/c:NaN});
+  return{daily:dc.slice(0,365),m:M.map(o=>({tm:mean(o.tm),tx:mean(o.tx),tn:mean(o.tn),tx90:pct(o.tx,.9),tn10:pct(o.tn,.1),pr:mean(Object.values(o.pr)),rh:mean(o.rh),ws:mean(o.ws),fr:o.n?100*o.fr/o.n:0,su:o.n?100*o.su/o.n:0,tr:o.n?100*o.tr/o.n:0,ga:o.n?100*o.ga/o.n:0})),
+    yr:{tm:mean(D.tm.filter(v=>v!=null)),pr:M.reduce((s,o)=>s+mean(Object.values(o.pr)),0)}}}
+async function scLoad(){if(SC.busy||!SC.sites.length){scDraw();return}SC.busy=true;const need=SC.sites.filter(s=>!SC.data[scK(s)]);
+  try{if(LIVE_OK()&&need.length){for(let i=0;i<need.length;i+=5){$('scmsg').textContent=`Loading ERA5 ${SCPER[SC.per][2]} for ${Math.min(need.length,i+5)} of ${need.length} sites…`;const R=await scFetch(need.slice(i,i+5));R.forEach((D,k)=>SC.data[scK(need[i+k])]={st:scStats(D),live:true})}SC.src='ERA5 reanalysis (Copernicus C3S/ECMWF) via Open-Meteo'}
+    else throw new Error('preview')}catch(e){for(const s of need)SC.data[scK(s)]={st:scStats(scSample(s)),live:false};SC.src='Sample data (preview): ERA5 loads in the hosted app';if(e.message!=='preview')$('scmsg').textContent='ERA5 could not be loaded; showing sample data.'}
+  SC.busy=false;if(/Loading/.test($('scmsg').textContent))$('scmsg').textContent='';scDraw()}
+const scK=s=>`${SC.per}|${s.lat},${s.lon}`;
+/* ---------- charts ---------- */
+const SCC=['#ff2f92','#4cc9f0','#ffd166','#80ed99','#c77dff','#ff8c42'],SCM='JFMAMJJASOND'.split('');
+function scCv(cv,light){const dpr=devicePixelRatio||1,W=cv.clientWidth||cv._w,H=cv.clientHeight||cv._h;if(!light){cv.width=W*dpr;cv.height=H*dpr}const g=cv.getContext('2d');g.setTransform(light?cv.width/W:dpr,0,0,light?cv.height/H:dpr,0,0);g.fillStyle=light?'#fff':'#0b1a21';g.fillRect(0,0,W,H);return[g,W,H,light?'#14232b':'#e8f1f4',light?'#5b6f78':'#9db4bd',light?'#dde5e9':'#244250']}
+function scAxes(g,W,H,lo,hi,ink,mute,grid,unit,T=14){const L=40,B=22,pw=W-L-8,ph=H-T-B,Y=v=>T+(hi-v)/(hi-lo)*ph,st=clNice((hi-lo)/5);g.font='10px Overpass,sans-serif';g.textAlign='right';
+  for(let v=Math.ceil(lo/st)*st;v<=hi+1e-9;v+=st){g.strokeStyle=grid;g.beginPath();g.moveTo(L,Y(v));g.lineTo(L+pw,Y(v));g.stroke();g.fillStyle=mute;g.fillText(+v.toFixed(2),L-4,Y(v)+3)}
+  g.textAlign='center';for(let m=0;m<12;m++)g.fillText(MON[m].slice(0,3),L+(m+.5)/12*pw,H-6);g.textAlign='left';g.fillText(unit,L+2,T-3);return{L,pw,Y,X:m=>L+(m+.5)/12*pw}}
+function scTempCol(t){return clColor(t,false)}
+function scPolar(cv,st,light){const [g,W,H,ink,mute,grid]=scCv(cv,light),cx=W/2,cy=H/2+4,R=Math.min(W,H)/2-26,d=st.daily.filter(isFinite),lo=Math.floor(Math.min(...d)/5)*5-5,hi=Math.ceil(Math.max(...d)/5)*5,r=v=>R*.18+(v-lo)/(hi-lo)*R*.82;
+  g.strokeStyle=grid;g.fillStyle=mute;g.font='10px Overpass,sans-serif';g.textAlign='center';for(let v=lo;v<=hi;v+=5){g.beginPath();g.arc(cx,cy,r(v),0,7);g.stroke();g.fillText(v+'°',cx+3,cy-r(v)+10)}
+  for(let m=0;m<12;m++){const a=-Math.PI/2+m/12*2*Math.PI;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R);g.stroke();const b=a+Math.PI/12;g.fillText(MON[m].slice(0,3),cx+Math.cos(b)*(R+12),cy+Math.sin(b)*(R+12)+3)}
+  g.lineWidth=4;st.daily.forEach((v,i)=>{if(!isFinite(v))return;const a0=-Math.PI/2+i/365*2*Math.PI,a1=a0+2*Math.PI/365*1.4;g.strokeStyle=scTempCol(v);g.beginPath();g.arc(cx,cy,r(v),a0,a1);g.stroke()});g.lineWidth=1}
+function scBars(cv,st,key,unit,col,light,lohi){const [g,W,H,ink,mute,grid]=scCv(cv,light),v=st.m.map(o=>o[key]);if(!v.some(isFinite)){g.fillStyle=mute;g.fillText('Not available for this source',20,30);return}
+  const [lo,hi]=lohi||[0,Math.max(...v.filter(isFinite))*1.15||1],A=scAxes(g,W,H,lo,hi,ink,mute,grid,unit),bw=A.pw/12*.6;v.forEach((x,m)=>{if(!isFinite(x))return;g.fillStyle=col;g.beginPath();g.roundRect?g.roundRect(A.X(m)-bw/2,A.Y(x),bw,A.Y(lo)-A.Y(x),[6,6,0,0]):g.rect(A.X(m)-bw/2,A.Y(x),bw,A.Y(lo)-A.Y(x));g.fill()})}
+function scDots(cv,st,key,unit,col,light,lohi){const [g,W,H,ink,mute,grid]=scCv(cv,light),v=st.m.map(o=>o[key]);if(!v.some(isFinite)){g.fillStyle=mute;g.font='12px Overpass,sans-serif';g.fillText('Relative humidity not available from this source',20,40);return}
+  const A=scAxes(g,W,H,lohi[0],lohi[1],ink,mute,grid,unit);v.forEach((x,m)=>{g.fillStyle=col;g.beginPath();g.arc(A.X(m),A.Y(x),7,0,7);g.fill()})}
+function scRange(cv,st,light){const [g,W,H,ink,mute,grid]=scCv(cv,light),lo=Math.floor(Math.min(...st.m.map(o=>o.tn10))-2),hi=Math.ceil(Math.max(...st.m.map(o=>o.tx90))+2),A=scAxes(g,W,H,lo,hi,ink,mute,grid,'°C'),bw=A.pw/12*.42;
+  st.m.forEach((o,m)=>{g.fillStyle=light?'#f3c1cf':'rgba(255,47,146,.25)';g.fillRect(A.X(m)-bw/2,A.Y(o.tx90),bw,A.Y(o.tn10)-A.Y(o.tx90));g.fillStyle='#e0435c';g.beginPath();g.roundRect?g.roundRect(A.X(m)-bw/2,A.Y(o.tx),bw,A.Y(o.tn)-A.Y(o.tx),bw/2):g.rect(A.X(m)-bw/2,A.Y(o.tx),bw,A.Y(o.tn)-A.Y(o.tx));g.fill();g.fillStyle=ink;g.fillRect(A.X(m)-bw/2,A.Y(o.tm)-1,bw,2)})}
+function scThr(cv,st,light){const [g,W,H,ink,mute,grid]=scCv(cv,light),A=scAxes(g,W,H,0,100,ink,mute,grid,'% of days'),S=[['fr','Frost days (min < 0 °C)','#4cc9f0','●'],['su','Summer days (max > 25 °C)','#ffd166','✕'],['tr','Tropical nights (min > 20 °C)','#ff2f92','▲'],['ga','Gale days (max wind ≥ 17.2 m/s)','#80ed99','■']];
+  for(const [k,n,c,sym] of S){g.strokeStyle=c;g.lineWidth=1.5;g.beginPath();st.m.forEach((o,m)=>m?g.lineTo(A.X(m),A.Y(o[k])):g.moveTo(A.X(m),A.Y(o[k])));g.stroke();g.fillStyle=c;g.font='11px Overpass,sans-serif';g.textAlign='center';st.m.forEach((o,m)=>g.fillText(sym,A.X(m),A.Y(o[k])+4))}
+  g.textAlign='left';g.font='10px Overpass,sans-serif';S.forEach(([k,n,c],i)=>{g.fillStyle=c;g.fillText(n,A.L+6+(i%2)*(A.pw/2),24+Math.floor(i/2)*13)})}
+function scCompare(cv,light,key,unit){const [g,W,H,ink,mute,grid]=scCv(cv,light),S=SC.sites.slice(0,6).map(s=>SC.data[scK(s)]?.st).filter(Boolean);if(!S.length)return;const all=S.flatMap(s=>s.m.map(o=>o[key])).filter(isFinite),lo=Math.floor(Math.min(0,...all)),hi=Math.ceil(Math.max(...all)*1.1+.5);
+  const A=scAxes(g,W,H,lo,hi,ink,mute,grid,unit,30);S.forEach((s,i)=>{g.strokeStyle=SCC[i];g.lineWidth=2;g.beginPath();s.m.forEach((o,m)=>m?g.lineTo(A.X(m),A.Y(o[key])):g.moveTo(A.X(m),A.Y(o[key])));g.stroke()});
+  g.font='700 10px Overpass,sans-serif';let lx=A.L;SC.sites.slice(0,6).forEach((s,i)=>{g.fillStyle=SCC[i];const t='━ '+s.n.slice(0,18);g.fillText(t,lx,12);lx+=g.measureText(t).width+8})}
+/* ENSO weekly (NOAA CPC) in the style of BoM's Niño3.4 chart */
+async function scEnso(){if(!SC.enso){let rows=null;try{if(HOSTED)rows=clParseCPCw(await hzGet(CLSRC.cpcw,'text'),'n34')}catch(e){}
+  if(!rows||!rows.length){rows=[];for(let t=Date.UTC(2009,6,1);t<Date.now();t+=7*864e5){const y=new Date(t).getUTCFullYear()+new Date(t).getUTCMonth()/12;const a=1.1*Math.sin((y-2009.3)*2*Math.PI/3.6)+.5*Math.sin(y*5.1)+(y>2026.2?(y-2026.2)*3.4:0)+(y>2015.3&&y<2016.4?1.4:0);rows.push(clRow(t,27+a,27,a))}SC.ensoSample=true}SC.enso=rows}
+  scEnsoDraw($('scenso'))}
+function scEnsoDraw(cv,light){if(!SC.enso||!cv)return;const [g,W,H,ink,mute,grid]=scCv(cv,light),R=SC.enso.filter(r=>r.y>=2009&&isFinite(r.a)),L=34,T=10,B=22,pw=W-L-8,ph=H-T-B,t0=R[0].t,t1=R[R.length-1].t,X=t=>L+(t-t0)/(t1-t0)*pw,Y=v=>T+(3-v)/6*ph;
+  g.fillStyle='rgba(224,67,92,.13)';g.fillRect(L,Y(3),pw,Y(.5)-Y(3));g.fillStyle='rgba(90,110,240,.16)';g.fillRect(L,Y(-.5),pw,Y(-3)-Y(-.5));
+  for(const v of [-3,-2,-1,0,1,2,3]){g.strokeStyle=grid;g.setLineDash([3,3]);g.beginPath();g.moveTo(L,Y(v));g.lineTo(L+pw,Y(v));g.stroke();g.setLineDash([]);g.fillStyle=mute;g.font='10px Overpass,sans-serif';g.textAlign='right';g.fillText(v,L-4,Y(v)+3)}
+  for(const [v,c] of [[.5,'#f08a8a'],[-.5,'#8a8af0']]){g.strokeStyle=c;g.lineWidth=2;g.setLineDash([8,5]);g.beginPath();g.moveTo(L,Y(v));g.lineTo(L+pw,Y(v));g.stroke();g.setLineDash([])}
+  g.strokeStyle=ink;g.lineWidth=1.3;g.beginPath();R.forEach((r,i)=>i?g.lineTo(X(r.t),Y(Math.max(-3,Math.min(3,r.a)))):g.moveTo(X(r.t),Y(r.a)));g.stroke();
+  g.fillStyle=mute;g.textAlign='center';for(let y=2010;y<=new Date().getUTCFullYear();y+=2)g.fillText(y,X(Date.UTC(y,0,1)),H-6);const last=R[R.length-1];g.textAlign='left';g.fillStyle=ink;g.font='700 11px Overpass,sans-serif';g.fillText(`Latest ${new Date(last.t).toISOString().slice(0,10)}: ${last.a>0?'+':''}${last.a.toFixed(1)} °C`,L+6,T+12)}
+function scDraw(){const s=SC.sites[SC.act],box=$('sccards');if(!s){box.hidden=true;$('scsum').textContent='Add a site to see its climate.';scMapDraw();return}const D=SC.data[scK(s)];box.hidden=false;if(!D){$('scsum').textContent='Loading…';return}const st=D.st;
+  $('scsum').innerHTML=`<b>${esc(s.n)}</b> · ${s.lat.toFixed(3)}°, ${s.lon.toFixed(3)}° · ${D.cds?'':SCPER[SC.per][2]+' · '}annual mean ${st.yr.tm.toFixed(1)} °C · annual precipitation ${st.yr.pr.toFixed(0)} mm · ${esc(D.src||SC.src||'')}`;
+  scPolar($('scc1'),st);scDots($('scc2'),st,'rh','%','#e0435c',false,[0,100]);scBars($('scc3'),st,'pr','mm/month','#c8102e');scRange($('scc4'),st);scThr($('scc5'),st);scBars($('scc6'),st,'ws','m/s (mean of daily max)','#4cc9f0');
+  scCompare($('scc7'),false,$('sccmp').value,$('sccmp').selectedOptions[0].dataset.u);scMapDraw();scList()}
+function scList(){$('sclist').innerHTML=SC.sites.map((s,i)=>`<span class="chip${i===SC.act?' on':''}"><button class="lnk" data-sci="${i}">${esc(s.n)}</button> <button class="lnk" data-scx="${i}" aria-label="Remove ${esc(s.n)}">✕</button></span>`).join('')||'<span class="note">No sites yet.</span>'}
+/* map */
+function scProj(lon,lat,W,H){const M=SC.map,k=W/360*M.z;return[W/2+(((lon-M.cx+540)%360)-180)*k,H/2+(M.cy-lat)*k]}
+function scMapDraw(){const cv=$('scmap');if(!cv||!cv.clientWidth)return;const dpr=devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#0a2a38';g.fillRect(0,0,W,H);
+  g.strokeStyle='rgba(232,241,244,.65)';g.lineWidth=.7;g.beginPath();for(const r of (SC.map.z>3&&COAST50?.length?COAST50:COAST110)||[]){let px=null;for(let i=0;i<r.length;i+=2){const p=scProj(r[i],r[i+1],W,H);if(px===null||Math.abs(p[0]-px)>W/3)g.moveTo(...p);else g.lineTo(...p);px=p[0]}}g.stroke();
+  SC.sites.forEach((s,i)=>{const p=scProj(s.lon,s.lat,W,H);g.fillStyle=i===SC.act?'#ff2f92':'#e8f1f4';g.strokeStyle='#0b1a21';g.lineWidth=2;g.beginPath();g.arc(p[0],p[1],i===SC.act?7:5,0,7);g.fill();g.stroke();if(i===SC.act||SC.sites.length<8){g.fillStyle='#fff';g.font='700 11px Overpass,sans-serif';g.textAlign='left';g.fillText(s.n,p[0]+9,p[1]+4)}})}
+async function scPNG(id,title){const src=$(id),c=document.createElement('canvas');c.width=1400;c.height=900;c._w=700;c._h=450;Object.defineProperty(c,'clientWidth',{value:0});Object.defineProperty(c,'clientHeight',{value:0});
+  const s=SC.sites[SC.act],st=SC.data[scK(s)]?.st,g0=c.getContext('2d');const sub=document.createElement('canvas');sub.width=1400;sub.height=760;sub._w=700;sub._h=380;Object.defineProperty(sub,'clientWidth',{value:0});Object.defineProperty(sub,'clientHeight',{value:0});
+  const f={scc1:()=>scPolar(sub,st,true),scc2:()=>scDots(sub,st,'rh','%','#c8102e',true,[0,100]),scc3:()=>scBars(sub,st,'pr','mm/month','#c8102e',true),scc4:()=>scRange(sub,st,true),scc5:()=>scThr(sub,st,true),scc6:()=>scBars(sub,st,'ws','m/s','#1d6fb8',true),scc7:()=>scCompare(sub,true,$('sccmp').value,$('sccmp').selectedOptions[0].dataset.u),scenso:()=>scEnsoDraw(sub,true)}[id];f&&f();
+  g0.fillStyle='#fff';g0.fillRect(0,0,1400,900);g0.drawImage(sub,0,100);g0.fillStyle='#14232b';g0.font='800 34px Overpass,sans-serif';g0.fillText(title,30,50);g0.font='22px Overpass,sans-serif';g0.fillStyle='#5b6f78';
+  g0.fillText(id==='scenso'?`Niño3.4 weekly anomaly (NOAA CPC, 1991–2020 base) · ${SC.ensoSample?'sample':'live'} · TERAOM`:id==='scc7'?`${SCPER[SC.per][2]} · ${SC.src}`:`${s.n} (${s.lat.toFixed(3)}, ${s.lon.toFixed(3)}) · ${SCPER[SC.per][2]} · ${SC.src}`,30,84);
+  return new Promise(ok=>c.toBlob(ok,'image/png'))}
+function scCSV(){const rows=[];for(const s of SC.sites){const st=SC.data[scK(s)]?.st;if(!st)continue;st.m.forEach((o,m)=>rows.push([`"${s.n.replace(/"/g,"'")}"`,s.lat,s.lon,MON[m],...['tm','tn','tx','tn10','tx90','pr','rh','ws','fr','su','tr','ga'].map(k=>isFinite(o[k])?o[k].toFixed(2):'')].join(',')))}
+  return'\ufeff# TERAOM Site climate · '+SCPER[SC.per][2]+' · '+(SC.src||'')+'\n# tm/tn/tx mean daily mean/min/max °C; tn10/tx90 10th/90th percentile of daily min/max; pr mm/month; rh %; ws mean of daily max wind 10 m m/s; fr/su/tr/ga % of days frost/summer/tropical night/gale\nsite,lat,lon,month,tm,tn,tx,tn10,tx90,pr,rh,ws,frost_pct,summer_pct,tropical_night_pct,gale_pct\n'+rows.join('\n')+'\n'}
+let scInit=false;function scPane(){if(scInit){scDraw();return}scInit=true;
+  if(!SC.sites.length)SC.sites=[{n:'Fife, Scotland',lat:56.27,lon:-2.55},{n:'Dogger Bank',lat:54.75,lon:1.9},{n:'Mumbai High',lat:19.4,lon:71.3}];
+  scCdsInit();$('scper').onchange=e=>{SC.per=e.target.value;scLoad()};$('sccmp').onchange=()=>scDraw();
+  $('scadd').onclick=()=>{const la=+$('sclat').value,lo=+$('sclon').value;if($('sclat').value===''||!isFinite(la)||!isFinite(lo)||Math.abs(la)>90||Math.abs(lo)>180){$('scmsg').textContent='Enter a valid latitude and longitude.';return}scAdd([{n:($('scname').value.trim()||`${la.toFixed(3)}, ${lo.toFixed(3)}`).slice(0,60),lat:la,lon:lo}])};
+  $('scpaste').onclick=()=>{const {out,bad}=scParse($('sctext').value);if(!out.length){$('scmsg').textContent='No valid positions found. Use lines like: name, latitude, longitude';return}scAdd(out,bad.length?`Skipped line${bad.length>1?'s':''} ${bad.slice(0,8).join(', ')}. `:'')};
+  $('scfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>1e6){$('scmsg').textContent='File is over 1 MB.';return}const {out,bad}=scParse(await f.text());e.target.value='';if(!out.length){$('scmsg').textContent='No valid positions in '+f.name+'.';return}scAdd(out,`${f.name}: ${bad.length?`skipped ${bad.length} line(s). `:''}`)};
+  $('scclear').onclick=()=>{SC.sites=[];SC.act=0;scSave();scUI();scDraw()};
+  $('pSc').addEventListener('click',async e=>{const b=e.target.closest('[data-sci],[data-scx],[data-scs]');if(!b)return;
+    if(b.dataset.sci){SC.act=+b.dataset.sci;scUI();scDraw()}else if(b.dataset.scx){SC.sites.splice(+b.dataset.scx,1);SC.act=Math.min(SC.act,Math.max(0,SC.sites.length-1));scSave();scUI();scDraw()}
+    else{const [id,title]=b.dataset.scs.split('|');let blob,name,type;if(id==='csv'){type='text/csv';blob=new Blob([scCSV()],{type});name='TERAOM Site climate.csv'}else{type='image/png';blob=await scPNG(id,title);name=('TERAOM '+title+' '+(id==='scenso'||id==='scc7'?'':SC.sites[SC.act].n)).replace(/[^\w .-]/g,'').trim()+'.png'}$('scmsg').textContent=await saveFile(name,blob,type);audit('Downloaded site climate '+id)}});
+  const cv=$('scmap');let P=null,mv=0;cv.addEventListener('pointerdown',e=>{P=[e.clientX,e.clientY];mv=0;cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointermove',e=>{if(!P)return;const k=cv.clientWidth/360*SC.map.z,dx=e.clientX-P[0],dy=e.clientY-P[1];mv+=Math.abs(dx)+Math.abs(dy);SC.map.cx-=dx/k;SC.map.cy=Math.max(-85,Math.min(85,SC.map.cy+dy/k));P=[e.clientX,e.clientY];scMapDraw()});
+  cv.addEventListener('pointerup',e=>{P=null;if(mv>6)return;const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,W=cv.clientWidth,H=cv.clientHeight;const i=SC.sites.findIndex(s=>{const p=scProj(s.lon,s.lat,W,H);return Math.hypot(p[0]-x,p[1]-y)<10});
+    if(i>=0){SC.act=i;scUI();scDraw();return}const k=W/360*SC.map.z,lo=((SC.map.cx+(x-W/2)/k+540)%360)-180,la=SC.map.cy-(y-H/2)/k;if(Math.abs(la)>90)return;scAdd([{n:`${la.toFixed(3)}, ${lo.toFixed(3)}`,lat:+la.toFixed(4),lon:+lo.toFixed(4)}],'Map tap: ')});
+  cv.addEventListener('wheel',e=>{e.preventDefault();SC.map.z=Math.max(1,Math.min(40,SC.map.z*(e.deltaY<0?1.25:.8)));scMapDraw()},{passive:false});
+  $('sczin').onclick=()=>{SC.map.z=Math.min(40,SC.map.z*1.6);scMapDraw()};$('sczout').onclick=()=>{SC.map.z=Math.max(1,SC.map.z/1.6);scMapDraw()};$('sczs').onclick=()=>{const s=SC.sites[SC.act];if(s){SC.map.cx=s.lon;SC.map.cy=s.lat;SC.map.z=8;scMapDraw()}};
+  addEventListener('resize',()=>{if(!$('pSc').hidden){scDraw();scEnsoDraw($('scenso'))}});
+  (COAST110?Promise.resolve():fetch('data/coast110m.json').then(r=>r.json()).then(c=>{COAST110=c}).catch(()=>{})).then(()=>{scUI();scLoad();scEnso()})}
+function scUI(){scList();scMapDraw()}
+/* ---------- Copernicus CDS ERA5 route: build cdsapi requests for the user's own CDS account, then import the downloaded CSV ---------- */
+const CDSV=['2m_temperature','2m_dewpoint_temperature','10m_u_component_of_wind','10m_v_component_of_wind','total_precipitation','mean_sea_level_pressure'];
+function scCdsPy(){const [y0,y1]=SCPER[SC.per],S=SC.sites;if(!S.length)return'';const safe=s=>s.n.replace(/[^\w.-]+/g,'_').slice(0,40);
+  return `# TERAOM Site climate - ERA5 download from the Copernicus Climate Data Store (CDS)
+# Generated ${new Date().toISOString()} for ${S.length} site(s), ${y0}-${y1}.
+# 1. Register at https://cds.climate.copernicus.eu and accept the ERA5 licence on the dataset page (Download tab).
+# 2. Put your personal access token in ~/.cdsapirc:   url: https://cds.climate.copernicus.eu/api   key: <your token>
+#    Never paste the token into the TERAOM app or share it.
+# 3. pip install "cdsapi>=0.7.4"   then   python teraom_era5_cds.py
+# 4. In TERAOM > Site climate > "Import CDS CSV", upload each site's CSV.
+import cdsapi, zipfile, os, glob, shutil
+SITES = ${JSON.stringify(S.map(s=>({name:safe(s),lat:s.lat,lon:s.lon})),null,1)}
+VARIABLES = ${JSON.stringify(CDSV)}
+client = cdsapi.Client()
+for s in SITES:
+    out = f"ERA5_{s['name']}_${y0}-${y1}"
+    # Point time series (hourly, nearest 0.25 deg grid point)
+    request = {"variable": VARIABLES, "location": {"latitude": s["lat"], "longitude": s["lon"]},
+               "date": ["${y0}-01-01/${y1}-12-31"], "data_format": "csv"}
+    try:
+        f = client.retrieve("reanalysis-era5-single-levels-timeseries", request).download(out + ".download")
+        if zipfile.is_zipfile(f):
+            with zipfile.ZipFile(f) as z:
+                z.extractall(out); csvs = glob.glob(out + "/*.csv")
+                if csvs: shutil.move(csvs[0], out + ".csv")
+            os.remove(f)
+        else: os.replace(f, out + ".csv")
+        print("Saved", out + ".csv")
+    except Exception as e:
+        print("Time-series request failed for", s["name"], "-", e)
+        print("Fallback: use the 'reanalysis-era5-single-levels' request in teraom_era5_cds_area.json")
+`}
+function scCdsArea(){const [y0,y1]=SCPER[SC.per],S=SC.sites;if(!S.length)return'';const la=S.map(s=>s.lat),lo=S.map(s=>s.lon),r=v=>Math.round(v*4)/4;
+  return JSON.stringify({dataset:'reanalysis-era5-single-levels',note:'Gridded fallback for the box around your sites. Very large for long periods: split by year (one request per year) as CDS limits request size. Output NetCDF; convert with xarray.',
+    request:{product_type:['reanalysis'],variable:CDSV,year:[...Array(y1-y0+1)].map((_,i)=>String(y0+i)).slice(0,1),month:[...Array(12)].map((_,i)=>String(i+1).padStart(2,'0')),day:[...Array(31)].map((_,i)=>String(i+1).padStart(2,'0')),
+      time:['00:00','06:00','12:00','18:00'],area:[Math.min(90,r(Math.max(...la))+.5),Math.max(-180,r(Math.min(...lo))-.5),Math.max(-90,r(Math.min(...la))-.5),Math.min(180,r(Math.max(...lo))+.5)],data_format:'netcdf',download_format:'unarchived'},
+    repeat_for_years:[...Array(y1-y0+1)].map((_,i)=>String(y0+i))},null,1)}
+/* parse a CDS ERA5 time-series CSV (hourly) into daily series */
+function scCdsParse(txt){const L=txt.replace(/^\ufeff/,'').split(/\r?\n/).filter(l=>l.trim()&&!l.startsWith('#'));const h=L.shift().split(',').map(x=>x.trim().toLowerCase());
+  const c=k=>h.findIndex(x=>k.includes(x)),it=c(['valid_time','time','date','datetime']),iT=c(['t2m','2t','2m_temperature']),iD=c(['d2m','2d','2m_dewpoint_temperature']),iU=c(['u10','10u','10m_u_component_of_wind']),iV=c(['v10','10v','10m_v_component_of_wind']),iP=c(['tp','total_precipitation']),ila=c(['latitude','lat']),ilo=c(['longitude','lon']);
+  if(it<0||iT<0)throw new Error('No time or 2 m temperature column found (expected valid_time and t2m)');const day=new Map();let lat=NaN,lon=NaN;
+  for(const l of L){const f=l.split(',');const t=f[it].slice(0,10);if(!/^\d{4}-\d\d-\d\d$/.test(t))continue;let T=+f[iT];if(!isFinite(T))continue;if(T>150)T-=273.15;if(ila>=0){lat=+f[ila];lon=+f[ilo]}
+    let o=day.get(t);if(!o){o={t:[],td:[],w:[],p:0};day.set(t,o)}o.t.push(T);if(iD>=0){let d=+f[iD];if(d>150)d-=273.15;if(isFinite(d))o.td.push(d)}if(iU>=0&&iV>=0){const w=Math.hypot(+f[iU],+f[iV]);if(isFinite(w))o.w.push(w)}if(iP>=0){const p=+f[iP];if(isFinite(p))o.p+=p<1?p*1000:p}}
+  const D={time:[],tm:[],tx:[],tn:[],pr:[],rh:[],ws:[]},mean=a=>a.reduce((x,y)=>x+y,0)/a.length,rh=(T,Td)=>100*Math.exp(17.625*Td/(243.04+Td))/Math.exp(17.625*T/(243.04+T));
+  for(const [t,o] of [...day].sort()){if(o.t.length<20)continue;D.time.push(t);D.tm.push(mean(o.t));D.tx.push(Math.max(...o.t));D.tn.push(Math.min(...o.t));D.pr.push(iP>=0?o.p:null);D.rh.push(o.td.length?mean(o.t.map((T,i)=>Math.min(100,rh(T,o.td[i]??o.td[0])))):null);D.ws.push(o.w.length?Math.max(...o.w):null)}
+  if(!D.rh.some(v=>v!=null))D.rh=null;if(D.time.length<365)throw new Error('Less than a year of complete days in the file');return{D,lat,lon}}
+async function scCdsImport(f){try{const {D,lat,lon}=scCdsParse(await f.text());let s=isFinite(lat)?SC.sites.find(x=>Math.abs(x.lat-lat)<=.2&&Math.abs(x.lon-lon)<=.2):null;
+    if(!s){s=isFinite(lat)?{n:f.name.replace(/\.csv$/i,'').slice(0,60),lat:+lat.toFixed(3),lon:+lon.toFixed(3)}:SC.sites[SC.act];if(!s)throw new Error('Add the site first, or use a file with latitude and longitude columns');if(!SC.sites.includes(s)){SC.sites.push(s);scSave()}}
+    SC.data[scK(s)]={st:scStats(D),live:true,cds:true,src:`ERA5 from your Copernicus CDS download (${D.time[0]} to ${D.time[D.time.length-1]}, ${D.time.length} days)`};SC.act=SC.sites.indexOf(s);$('scmsg').textContent=`${f.name}: ${D.time.length} days imported for ${s.n}.`;audit('Imported CDS ERA5 file for '+s.n);scUI();scDraw()}
+  catch(e){$('scmsg').textContent=`${f.name}: ${e.message}`}}
+function scCdsInit(){$('sccdspy').onclick=async()=>{if(!SC.sites.length){$('scmsg').textContent='Add sites first.';return}$('scmsg').textContent=await saveFile('teraom_era5_cds.py',new Blob([scCdsPy()],{type:'text/x-python'}),'text/x-python')};
+  $('sccdsjs').onclick=async()=>{if(!SC.sites.length){$('scmsg').textContent='Add sites first.';return}$('scmsg').textContent=await saveFile('teraom_era5_cds_area.json',new Blob([scCdsArea()],{type:'application/json'}),'application/json')};
+  $('sccdsin').onchange=async e=>{for(const f of e.target.files){if(f.size>60e6){$('scmsg').textContent=f.name+' is over 60 MB; request a shorter period.';continue}await scCdsImport(f)}e.target.value=''}}
+
+
+/* ================= Early warning tab (TERAOM EWS) =================
+   Style reference: Copernicus CEMS EWDS live dashboards, UN Early Warnings for All (4 pillars), NOAA.
+   Site indicators: Open-Meteo forecast and marine (ECMWF/DWD/NOAA models), Copernicus CEMS GloFAS river discharge (via Open-Meteo flood API).
+   Events and official warnings: GDACS, USGS, NOAA NTWC/PTWC tsunami, NOAA NWS, UK Environment Agency (existing feeds),
+   MeteoAlarm national CAP feeds, NDMA SACHET (IMD, CWC, INCOIS), NASA FIRMS active fires. Official warnings always take precedence. */
+const EWL=['Green','Yellow','Amber','Red'],EWC=['#20b37a','#f0d429','#f08a24','#e0435c'];
+const EWT={wind_off:'Offshore wind farm',wind_on:'Onshore wind farm',solar:'Solar farm',og_off:'Offshore oil & gas',og_on:'Onshore oil & gas',port:'Port / harbour',coastal:'Coastal site',onshore:'Onshore site'};
+const EWH={off:'Official warnings',wind:'Wind & storm',wave:'Waves (marine)',coast:'Coastal water level',flood:'River flood (GloFAS)',fire:'Wildfire',heat:'Heat stress',eq:'Earthquake',ts:'Tsunami',tc:'Tropical cyclone'};
+const EWCOLS=['off','wind','wave','coast','flood','fire','heat','eq','ts','tc'];
+/* TERAOM default thresholds by site type (yellow, amber, red). Editable in a later release; documented in the ISO record. */
+const EWTH={gust:{wind_off:[17,25,32],wind_on:[17,25,32],solar:[17,22,28],og_off:[20,25,32],og_on:[17,22,28],port:[15,20,28],coastal:[17,25,32],onshore:[17,25,32]},
+  hs:{wind_off:[1.5,2.5,4],og_off:[3,5,8],port:[1.2,2,3.5],coastal:[2,3.5,5]},heat:[32,38,44]};
+const EWSEA=t=>['wind_off','og_off','port','coastal'].includes(t),EWLAND=t=>!['wind_off','og_off'].includes(t);
+/* official warning sources by country (rough boxes incl. territorial waters; national feeds cover the whole country, so items are flagged "check area") */
+const EWCC=[['IE',51.2,55.6,-11.5,-5.3],['GB',49.5,61.5,-9,2.9],['NL',50.7,55.8,2.5,7.3],['BE',49.5,51.6,2.4,6.4],['DK',54.5,58,7.5,15.3],['NO',57.5,71.5,3,31.5],['DE',47.2,55.3,5.8,15.1],
+  ['PT',36.8,42.2,-10.5,-6.1],['ES',35.9,43.9,-9.6,3.4],['FR',41.3,51.2,-5.5,9.6],['IT',36.6,47.1,6.6,18.6],['PL',49,55,14,24.2],['IN',6,35.6,68,97.5],['US',18,72,-180,-60],['AU',-45,-10,110,155]];
+const EWFEED={GB:'united-kingdom',IE:'ireland',NL:'netherlands',BE:'belgium',DK:'denmark',NO:'norway',DE:'germany',PT:'portugal',ES:'spain',FR:'france',IT:'italy',PL:'poland'};
+const EWOFF={GB:[['Met Office warnings','https://weather.metoffice.gov.uk/warnings-and-advice/uk-warnings'],['Check for flooding (EA)','https://check-for-flooding.service.gov.uk/']],
+  IN:[['IMD warnings','https://mausam.imd.gov.in/'],['NDMA SACHET','https://sachet.ndma.gov.in/'],['INCOIS ocean warnings','https://incois.gov.in/']],US:[['NWS alerts','https://www.weather.gov/alerts'],['NOAA tsunami','https://www.tsunami.gov'],['NHC','https://www.nhc.noaa.gov']],
+  AU:[['BoM warnings','https://www.bom.gov.au/australia/warnings/']],EU:[['MeteoAlarm','https://meteoalarm.org']],ALL:[['WMO Severe Weather Information Centre','https://severeweather.wmo.int'],['GDACS','https://www.gdacs.org'],['GloFAS','https://global-flood.emergency.copernicus.eu'],['GWIS fire danger','https://gwis.jrc.ec.europa.eu']]};
+const ewCC=(lat,lon)=>(EWCC.find(c=>lat>=c[1]&&lat<=c[2]&&lon>=c[3]&&lon<=c[4])||[null])[0];
+const EWA={wind:['Review lifting, transfer and work-at-height plans for the warned window.','Suspend crane lifts, vessel transfers and work at height; secure loose items and laydown areas.','Stop outdoor work; follow the site emergency plan; confirm turbine and plant storm modes.'],
+  wave:['Re-plan vessel transfers against the vessel and access-system limits.','Suspend crew transfers and over-side work; check mooring and sea-fastening.','No vessel operations; prepare to shelter or hold in port; review standby and evacuation cover.'],
+  coast:['Check tide times and low-lying access routes.','Move equipment and vehicles off quay edges and low ground; close flood barriers if fitted.','Follow official coastal flood warnings; keep people away from sea walls and quay edges.'],
+  flood:['Monitor river levels and access roads; check drainage and pumps.','Move equipment and stock above flood level; plan alternative access; brief crews.','Follow official flood warnings; protect or evacuate low-lying plant; do not drive through flood water.'],
+  fire:['Check vegetation clearance, fire breaks and hot-work permits.','Stop hot work outdoors; stage fire-fighting equipment; agree evacuation routes.','Follow fire service instructions; be ready to evacuate; isolate plant if advised.'],
+  heat:['Plan work for cooler hours; water, shade and rest breaks.','Limit strenuous outdoor work; buddy checks for heat illness; adjust PPE where safe.','Stop non-essential outdoor work; medical cover on call.'],
+  eq:['Check for aftershock advice and inspect structures before use.','Inspect foundations, cranes and pipelines before restart; check tsunami advice for coastal sites.','Follow emergency plan; account for all people; do not re-enter damaged structures.'],
+  ts:['Read the official tsunami statement for your coast.','Stay away from beaches, harbours and quays; vessels follow harbour master and coastguard advice.','Move to high ground or inland immediately if a warning applies to your coast; follow official orders.'],
+  tc:['Track the official advisories and confirm demobilisation triggers.','Secure site, prepare demobilisation of vessels and non-essential staff.','Follow official orders; complete evacuation or shelter-in-place plans.'],
+  off:['Read the official warning and check whether your area is included.','Apply the actions in the official warning; brief crews.','Follow official orders immediately.']};
+const EW={days:7,sites:null,res:{},events:[],off:[],at:null,live:false,sel:null,map:{z:1,cx:0,cy:20},src:new Set(),err:[]};
+const ewStore=()=>store.get('tmo_ews',[]);
+function ewSites(){const own=ewStore();const auto=[];try{for(const a of assetList()){if(!['wind','og','port','mine'].includes(a.type))continue;const t=a.type==='wind'?(a.st==='onshore'?'wind_on':'wind_off'):a.type==='og'?'og_off':a.type==='port'?'port':(a.sub==='solar'?'solar':'onshore');auto.push({n:a.n,lat:a.lat,lon:a.lon,t,auto:true})}}catch(e){}
+  for(const s of sites||[])auto.push({n:s.n||'Saved site',lat:s.lat,lon:s.lon,t:'coastal',auto:true});
+  const L=[...own,...auto.slice(0,Math.max(0,10-own.length))].filter((x,i,a)=>isFinite(x.lat)&&isFinite(x.lon)&&a.findIndex(y=>y.n===x.n)===i);
+  return L.length?L:[{n:'Hornsea (sample)',lat:53.9,lon:1.8,t:'wind_off'},{n:'Mumbai High (sample)',lat:19.4,lon:71.3,t:'og_off'},{n:'Bhadla Solar Park (sample)',lat:27.54,lon:71.92,t:'solar'},{n:'Port of Aberdeen (sample)',lat:57.14,lon:-2.07,t:'port'},{n:'Gulf of Mexico platform (sample)',lat:27.6,lon:-90.5,t:'og_off'},{n:'Assam onshore (sample)',lat:26.7,lon:94.2,t:'og_on'}]}
+const ewDist=(a,b,c,d)=>{const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
+const ewLv=(v,th)=>v==null||!isFinite(v)?0:v>=th[2]?3:v>=th[1]?2:v>=th[0]?1:0;
+const ewDay=i=>new Date(Date.now()+i*864e5).toISOString().slice(0,10);
+/* ---------- site indicators ---------- */
+async function ewSite(s){const o={},n=EW.days,ll=`latitude=${s.lat}&longitude=${s.lon}`,live=LIVE_OK(),day=[];for(let i=0;i<n;i++)day.push(ewDay(i));
+  let F,M,FL,FH;
+  if(live){const J=u=>omJSON(u).catch(e=>{EW.err.push(e.message);return null});
+    [F,M,FL,FH]=await Promise.all([J(`${OMB('forecast')}/v1/forecast?${ll}&daily=wind_gusts_10m_max,wind_speed_10m_max,apparent_temperature_max,temperature_2m_max,relative_humidity_2m_min,precipitation_sum&forecast_days=${n}&timezone=UTC&wind_speed_unit=ms`),
+      EWSEA(s.t)?J(`${OMB('marine')}/v1/marine?${ll}&daily=wave_height_max&hourly=sea_level_height_msl&past_days=30&forecast_days=${n}&timezone=UTC`):null,
+      EWLAND(s.t)?J(`${OMB('flood')}/v1/flood?${ll}&daily=river_discharge,river_discharge_median,river_discharge_max&forecast_days=${Math.max(n,10)}&ensemble=true`):null,
+      EWLAND(s.t)?J(`${OMB('flood')}/v1/flood?${ll}&daily=river_discharge&start_date=1984-01-01&end_date=${ewDay(-2)}`):null]);
+    if(F)EW.src.add('Open-Meteo forecast (ECMWF, DWD, NOAA, Met Office and other national models)');if(M)EW.src.add('Open-Meteo marine (ECMWF WAM, Météo-France, DWD)');if(FL)EW.src.add('Copernicus CEMS GloFAS via Open-Meteo flood API')}
+  if(!F)({F,M,FL,FH}=ewSampleSite(s,n));
+  const D=F.daily,g=D.wind_gusts_10m_max.slice(0,n),th=EWTH.gust[s.t];o.wind={lv:Math.max(...g.map(v=>ewLv(v,th))),val:Math.max(...g),u:'m/s gust',ser:g,th,day,txt:`Max gust ${Math.max(...g).toFixed(0)} m/s (thresholds ${th.join(' / ')})`};
+  const at=D.apparent_temperature_max.slice(0,n);o.heat={lv:Math.max(...at.map(v=>ewLv(v,EWTH.heat))),val:Math.max(...at),u:'°C feels-like',ser:at,th:EWTH.heat,day,txt:`Max feels-like ${Math.max(...at).toFixed(0)} °C`};
+  const fw=D.temperature_2m_max.slice(0,n).map((t,i)=>{const rh=D.relative_humidity_2m_min[i],w=D.wind_speed_10m_max[i],p=D.precipitation_sum[i]||0;return p>2?0:(t>=35&&rh<=15&&w>=10)?2:(t>=30&&rh<=25&&w>=8)?1:0}).slice(0,n);
+  o.fire={lv:EWLAND(s.t)?Math.max(...fw):0,val:null,txt:EWLAND(s.t)?`Fire weather (hot, dry, windy) ${['low','elevated','high'][Math.max(...fw)]}`:'Offshore',ser:fw,day};
+  if(M&&EWSEA(s.t)&&EWTH.hs[s.t]){const h=M.daily.wave_height_max.slice(-n),t2=EWTH.hs[s.t];o.wave={lv:Math.max(...h.map(v=>ewLv(v,t2))),val:Math.max(...h),u:'m Hs max',ser:h,th:t2,day,txt:`Max Hs ${Math.max(...h).toFixed(1)} m (thresholds ${t2.join(' / ')})`}}
+  if(M&&EWSEA(s.t)&&M.hourly?.sea_level_height_msl){const T=M.hourly.time,S=M.hourly.sea_level_height_msl,now=Date.now();let pmax=-1e9,fmax=-1e9;T.forEach((t,i)=>{const v=S[i];if(v==null)return;Date.parse(t+'Z')<now?pmax=Math.max(pmax,v):fmax=Math.max(fmax,v)});
+    const ex=fmax-pmax;o.coast={lv:ex>=.5?3:ex>=.25?2:ex>=.05?1:0,val:fmax,u:'m above MSL',txt:`Forecast peak ${fmax.toFixed(2)} m vs last-30-day peak ${pmax.toFixed(2)} m (tide + surge model, screening only)`}}
+  if(FL&&FH&&EWLAND(s.t)){const q=FH.daily.river_discharge.filter(v=>v!=null);if(q.length>3650&&Math.max(...q)>1){const ym={};FH.daily.time.forEach((t,i)=>{const v=FH.daily.river_discharge[i];if(v!=null){const y=t.slice(0,4);ym[y]=Math.max(ym[y]||0,v)}});
+      const am=Object.values(ym).sort((a,b)=>a-b),rp=T=>am[Math.min(am.length-1,Math.floor(am.length*(1-1/T)))];const Q=[rp(2),rp(5),rp(20)];
+      const mx=FL.daily.river_discharge_max||FL.daily.river_discharge,md=FL.daily.river_discharge_median||FL.daily.river_discharge,L0=Math.min(mx.length,Math.max(n,10));let lv=0;
+      for(let i=0;i<L0;i++){const a=mx[i]||0,b=md[i]||0;lv=Math.max(lv,(b>=Q[1]||a>=Q[2])?3:(b>=Q[0]||a>=Q[1])?2:a>=Q[0]?1:0)}
+      o.flood={lv,val:Math.max(...mx.slice(0,L0)),u:'m³/s',ser:mx.slice(0,L0),ser2:md.slice(0,L0),th:Q,day:FL.daily.time.slice(0,L0),txt:`Peak ensemble max ${Math.max(...mx.slice(0,L0)).toFixed(0)} m³/s; 2/5/20-year flows ${Q.map(x=>x.toFixed(0)).join(' / ')} m³/s (from GloFAS 1984 onward)`}}
+    else o.flood={lv:0,txt:'No significant river within 5 km of the site in GloFAS'}}
+  return o}
+function ewSampleSite(s,n){const k=Math.abs(Math.sin(s.lat*3.1+s.lon*1.7)),dd=[...Array(n)].map((_,i)=>i),base=(s.t==='og_off'&&s.lon<-80)?16:9;
+  const F={daily:{wind_gusts_10m_max:dd.map(i=>base+5*k+10*Math.exp(-((i-3)**2)/2)*(k>.6?1.3:.3)),wind_speed_10m_max:dd.map(i=>6+4*k),apparent_temperature_max:dd.map(i=>Math.max(-5,31-.42*Math.abs(s.lat)+12*(s.t==='solar')+2*Math.sin(i))),temperature_2m_max:dd.map(i=>Math.max(-5,30-.4*Math.abs(s.lat)+11*(s.t==='solar')+2*Math.sin(i))),
+    relative_humidity_2m_min:dd.map(()=>s.t==='solar'?12:55),precipitation_sum:dd.map(()=>s.t==='solar'?0:3)}};
+  const M={daily:{wave_height_max:dd.map(i=>.7+1.1*k+2.4*Math.exp(-((i-3)**2)/2)*(k>.6?1.2:.15))},hourly:{time:[...Array((30+n)*24)].map((_,h)=>new Date(Date.now()-30*864e5+h*36e5).toISOString().slice(0,16)),sea_level_height_msl:[...Array((30+n)*24)].map((_,h)=>1.6*Math.sin(h/12.42*2*Math.PI)+(h>30*24+60&&h<30*24+80&&k>.8?.3:0))}};
+  const ym=s.lat>20&&s.lat<30&&s.lon>90?1:0,FH={daily:{time:[...Array(40*365)].map((_,i)=>new Date(Date.UTC(1985,0,1)+i*864e5).toISOString().slice(0,10)),river_discharge:[...Array(40*365)].map((_,i)=>ym?8000+14000*Math.max(0,Math.sin(i/365*2*Math.PI-1.6))**3*(1+.4*Math.sin(i*.0007)):0)}};
+  const FL={daily:{time:dd.concat([7,8,9]).map(ewDay),river_discharge_max:dd.concat([7,8,9]).map(i=>ym?17000+3500*i:0),river_discharge_median:dd.concat([7,8,9]).map(i=>ym?14000+2600*i:0)}};
+  return{F,M,FL,FH}}
+/* ---------- events and official warnings ---------- */
+function ewTag(el,n){return(el.getElementsByTagName('cap:'+n)[0]||el.getElementsByTagName(n)[0])?.textContent?.trim()||''}
+const ewSev=t=>/extreme|red/i.test(t)?3:/severe|orange|amber/i.test(t)?2:/moderate|yellow/i.test(t)?1:1;
+async function ewOfficial(cc){const out=[];if(!HOSTED)return out;const X=async u=>new DOMParser().parseFromString(await hzGet(u,'text'),'text/xml');
+  try{if(EWFEED[cc]){const d=await X(`https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-${EWFEED[cc]}`);for(const e of d.getElementsByTagName('entry')){const exp=Date.parse(ewTag(e,'expires'));if(exp&&exp<Date.now())continue;
+      out.push({cc,lv:ewSev(ewTag(e,'severity')),ev:ewTag(e,'event')||ewTag(e,'title'),area:ewTag(e,'areaDesc'),on:ewTag(e,'onset')||ewTag(e,'effective'),exp:ewTag(e,'expires'),src:'MeteoAlarm (national met service)',url:e.getElementsByTagName('link')[0]?.getAttribute('href')||'https://meteoalarm.org'})}EW.src.add('MeteoAlarm national CAP warnings')}
+    if(cc==='IN'){const d=await X('https://sachet.ndma.gov.in/cap_public_website/rss/rss_india.xml');for(const e of [...d.getElementsByTagName('item')].slice(0,150)){const t=ewTag(e,'title'),ds=ewTag(e,'description');
+      out.push({cc,lv:ewSev(t+' '+ds),ev:t,area:(ds.match(/(?:for|over|in)\s+([A-Z][^.]{3,80})/)||[])[1]||'',on:ewTag(e,'pubDate'),src:'NDMA SACHET (IMD, CWC, INCOIS, state authorities)',url:ewTag(e,'link')||'https://sachet.ndma.gov.in'})}EW.src.add('NDMA SACHET CAP feed (IMD, CWC, INCOIS)')}}catch(e){EW.err.push('Official feed '+cc+': '+(e.message||e))}
+  return out}
+async function ewTsunami(){if(!HOSTED)return[{t:'Tsunami information statement (sample)',lat:38,lon:142,lv:1,at:new Date().toISOString(),src:'NOAA PTWC (sample)',url:'https://www.tsunami.gov'}];const out=[];
+  for(const f of ['PAAQ','PHEB'])try{const d=new DOMParser().parseFromString(await hzGet(`https://www.tsunami.gov/events/xml/${f}Atom.xml`,'text'),'text/xml');for(const e of d.getElementsByTagName('entry')){const up=Date.parse(ewTag(e,'updated'));if(Date.now()-up>36*36e5)continue;
+    const txt=(ewTag(e,'title')+' '+ewTag(e,'summary')).replace(/<[^>]+>/g,' ');out.push({t:ewTag(e,'title'),lat:+ewTag(e,'geo:lat')||+e.getElementsByTagName('geo:lat')[0]?.textContent,lon:+(e.getElementsByTagName('geo:long')[0]?.textContent),
+      lv:/warning/i.test(txt)&&!/no tsunami warning|not expected/i.test(txt)?3:/advisory|watch/i.test(txt)?2:1,at:new Date(up).toISOString(),src:f==='PAAQ'?'NOAA National Tsunami Warning Center':'NOAA Pacific Tsunami Warning Center',url:'https://www.tsunami.gov'})}EW.src.add('NOAA NTWC/PTWC tsunami feeds')}catch(e){EW.err.push('Tsunami feed: '+e.message)}return out}
+function ewEvents(s,TS){const o={},H=typeof HZ!=='undefined'?HZ:[],lvG=l=>/red/i.test(l)?3:/orange/i.test(l)?2:/green/i.test(l)?0:1,near=(h,km)=>ewDist(s.lat,s.lon,h.lat,h.lon)<=km;
+  const eq=H.filter(h=>h.type==='EQ'&&near(h,500)&&Date.now()-Date.parse(h.t)<72*36e5).map(h=>({...h,km:ewDist(s.lat,s.lon,h.lat,h.lon)}));
+  const eql=eq.reduce((m,h)=>Math.max(m,h.mag>=7&&h.km<500?3:h.mag>=6&&h.km<300?2:h.mag>=4.5&&h.km<300?1:0),0);o.eq={lv:eql,txt:eq.length?eq.map(h=>`${h.sev||''} ${h.name} · ${h.km.toFixed(0)} km`).slice(0,3).join('; '):'No M4.5+ within 300 km in 72 h (USGS, GDACS)',ev:eq};
+  const ts=(TS||[]).filter(e=>isFinite(e.lat)&&EWSEA(s.t)&&ewDist(s.lat,s.lon,e.lat,e.lon)<4000).concat(H.filter(h=>h.type==='TS'&&near(h,4000)).map(h=>({t:h.name,lv:2,src:h.src,url:h.url})));
+  o.ts={lv:EWSEA(s.t)?ts.reduce((m,e)=>Math.max(m,e.lv),0):0,txt:ts.length?ts.map(e=>e.t).slice(0,2).join('; '):EWSEA(s.t)?'No tsunami messages affecting this ocean in 36 h (NOAA)':'Inland site',ev:ts};
+  const tc=H.filter(h=>h.type==='TC'&&near(h,1200)).map(h=>({...h,km:ewDist(s.lat,s.lon,h.lat,h.lon)}));o.tc={lv:tc.reduce((m,h)=>Math.max(m,h.km<500?lvG(h.level):Math.max(0,lvG(h.level)-1)),0),txt:tc.length?tc.map(h=>`${h.name} (${h.level}) ${h.km.toFixed(0)} km`).join('; '):'No active tropical cyclone within 1,200 km (GDACS)',ev:tc};
+  const wf=H.filter(h=>h.type==='WF'&&near(h,60)).map(h=>({...h,km:ewDist(s.lat,s.lon,h.lat,h.lon)}));const fl=H.filter(h=>h.type==='FL'&&near(h,50));
+  return{o,wf,fl}}
+/* ---------- run ---------- */
+async function ewRun(){$('ewstatus').textContent='Checking sites and warning feeds…';EW.src=new Set();EW.err=[];EW.sites=ewSites();EW.live=LIVE_OK();
+  try{if(typeof hzLoad==='function'&&(!HZinfo.at||Date.now()-Date.parse(HZinfo.at)>15*6e4))await hzLoad()}catch(e){}
+  const ccs=[...new Set(EW.sites.map(s=>ewCC(s.lat,s.lon)).filter(Boolean))];const [TS,...OFF]=await Promise.all([ewTsunami(),...ccs.map(ewOfficial)]);EW.off=OFF.flat();EW.ts=TS;
+  if(!HOSTED)EW.off=[{cc:'GB',lv:1,ev:'Yellow wind warning (sample)',area:'Grampian; Orkney & Shetland',on:new Date().toISOString(),src:'MeteoAlarm / Met Office (sample)',url:'https://weather.metoffice.gov.uk/warnings-and-advice/uk-warnings'},{cc:'IN',lv:2,ev:'Orange alert: heavy rainfall (sample)',area:'Assam & Meghalaya',on:new Date().toISOString(),src:'NDMA SACHET / IMD (sample)',url:'https://sachet.ndma.gov.in'}];
+  let i=0;for(const s of EW.sites){$('ewstatus').textContent=`Checking ${s.n} (${++i} of ${EW.sites.length})…`;const r=await ewSite(s);const {o,wf,fl}=ewEvents(s,TS);Object.assign(r,o);
+    if(wf.length&&r.fire){r.fire.lv=Math.max(r.fire.lv,wf.some(h=>h.km<10)?3:wf.some(h=>h.km<25)?2:1);r.fire.txt+=` · active fire ${Math.min(...wf.map(h=>h.km)).toFixed(0)} km away (NASA FIRMS/GDACS)`}
+    if(fl.length&&r.flood){const l=Math.max(...fl.map(h=>/red/i.test(h.level)?3:/orange/i.test(h.level)?2:1));r.flood.lv=Math.max(r.flood.lv,l);r.flood.txt+=' · official flood warning nearby: '+fl[0].name}
+    const cc=ewCC(s.lat,s.lon),off=EW.off.filter(w=>w.cc===cc);r.off={lv:off.reduce((m,w)=>Math.max(m,w.lv),0),txt:off.length?`${off.length} national warning(s) in force; check if your area is included`:cc?'No national warnings found':'No official feed configured for this country; use the national met service link',ev:off,cc};
+    EW.res[s.n]=r}
+  EW.at=new Date();ewRender();$('ewstatus').textContent=`Updated ${EW.at.toISOString().slice(11,16)} UTC · ${EW.live?'live data':'SAMPLE DATA (preview): live feeds run in the hosted app'}${EW.err.length?' · some feeds failed: '+EW.err.slice(0,2).join('; '):''}`;audit('Early warning check run')}
+const ewMax=r=>Math.max(0,...EWCOLS.map(k=>r?.[k]?.lv||0));
+function ewRender(){const S=EW.sites,R=EW.res,cnt=[0,0,0,0];for(const s of S)cnt[ewMax(R[s.n])]++;
+  $('ewsum').innerHTML=EWL.map((l,i)=>`<div style="border-color:${EWC[i]}"><b>${cnt[i]}</b><small>${l}</small></div>`).join('')+`<div><b>${EW.off.length}</b><small>Official warnings</small></div>`;
+  $('ewtab').innerHTML=`<thead><tr><th>Site</th>${EWCOLS.map(k=>`<th>${k==='off'?'Official':EWH[k].split(' (')[0]}</th>`).join('')}</tr></thead><tbody>${[...S].sort((a,b)=>ewMax(R[b.n])-ewMax(R[a.n])).map(s=>{const r=R[s.n]||{};
+    return`<tr><th><button class="lnk" data-ews="${esc(s.n)}">${esc(s.n)}</button><small>${EWT[s.t]}</small></th>${EWCOLS.map(k=>{const c=r[k];if(!c)return'<td class="ewna">–</td>';return`<td><button class="ewcell" data-ewc="${esc(s.n)}|${k}" style="background:${EWC[c.lv]}" aria-label="${esc(s.n)}: ${EWH[k]} ${EWL[c.lv]}">${EWL[c.lv][0]}</button></td>`}).join('')}</tr>`}).join('')}</tbody>`;
+  $('ewoff').innerHTML=EW.off.length?[...EW.off].sort((a,b)=>b.lv-a.lv).slice(0,40).map(w=>`<li style="border-left:4px solid ${EWC[w.lv]}"><b>${esc(w.ev)}</b><small>${esc(w.cc)} · ${esc(w.area||'')}${w.on?' · from '+esc(String(w.on).slice(0,16)):''}${w.exp?' to '+esc(w.exp.slice(0,16)):''} · ${esc(w.src)} · <a href="${esc(w.url)}" target="_blank" rel="noopener">official page</a></small></li>`).join(''):'<li class="note">No official warnings found for the countries of your sites.</li>';
+  $('ewsrc').textContent='Sources used: '+[...EW.src].join(' · ')+(EW.src.size?'':'sample data');ewMapDraw();if(EW.sel)ewDetail(...EW.sel)}
+function ewDetail(n,k){EW.sel=[n,k];const s=EW.sites.find(x=>x.n===n),r=EW.res[n]||{},keys=k?[k]:EWCOLS.filter(x=>r[x]),cc=ewCC(s.lat,s.lon),links=[...(EWOFF[cc]||(EWFEED[cc]?EWOFF.EU:[])),...EWOFF.ALL];
+  const box=$('ewdet');box.hidden=false;box.innerHTML=`<h3>${esc(n)} · ${EWT[s.t]} · ${s.lat.toFixed(2)}°, ${s.lon.toFixed(2)}°</h3>
+   ${keys.map(x=>{const c=r[x],lv=c.lv;return`<div class="ewh" style="border-left:5px solid ${EWC[lv]}"><b>${x==='off'?'Official warnings':EWH[x]}: ${EWL[lv]}</b><p class="note" style="margin:2px 0">${esc(c.txt||'')}</p>${c.ser?`<canvas class="ewc" data-ewser="${x}" role="img" aria-label="${EWH[x]} forecast against thresholds"></canvas>`:''}
+     ${x==='off'&&c.ev?.length?`<ul class="ewlist">${c.ev.slice(0,8).map(w=>`<li><b>${esc(w.ev)}</b> <small>${esc(w.area||'')}</small></li>`).join('')}</ul>`:''}
+     ${lv?`<p style="margin:6px 0 2px"><b>Actions (${EWL[lv]})</b></p><ul class="ewlist">${EWA[x].slice(0,lv).map(a=>`<li>${esc(a)}</li>`).join('')}</ul>`:''}</div>`}).join('')}
+   <div class="row" style="flex-wrap:wrap;gap:6px;margin-top:8px"><button class="btn" type="button" id="ewack">Acknowledge</button><a class="btn" id="ewmail" target="_blank" rel="noopener">Share by email</a><a class="btn" id="ewwa" target="_blank" rel="noopener">Share by WhatsApp</a></div>
+   <p class="note">Official sources for this site: ${links.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join(' · ')}. Official warnings and your site emergency plan always take precedence over TERAOM indicators.</p>`;
+  const msg=`TERAOM early warning · ${n} (${EWT[s.t]})\n${keys.filter(x=>r[x].lv).map(x=>`${x==='off'?'Official':EWH[x]}: ${EWL[r[x].lv]} · ${r[x].txt}`).join('\n')||'All indicators Green'}\nChecked ${EW.at?.toISOString().slice(0,16).replace('T',' ')} UTC. Follow official warnings and the site emergency plan.`;
+  $('ewmail').href='mailto:?subject='+encodeURIComponent('TERAOM early warning: '+n)+'&body='+encodeURIComponent(msg);$('ewwa').href='https://wa.me/?text='+encodeURIComponent(msg);
+  $('ewack').onclick=()=>{audit(`Early warning acknowledged: ${n} ${keys.join(',')}`);$('ewack').textContent='Acknowledged '+new Date().toISOString().slice(11,16)+' UTC';$('ewack').disabled=true};
+  box.querySelectorAll('[data-ewser]').forEach(cv=>ewChart(cv,r[cv.dataset.ewser]));box.scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'})}
+function ewChart(cv,c){const dpr=devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#0b1a21';g.fillRect(0,0,W,H);
+  const v=c.ser.map(Number),th=c.th||[],L=44,T=10,B=22,pw=W-L-8,ph=H-T-B,hi=Math.max(...v,...th,1)*1.1,lo=Math.min(0,...v),X=i=>L+(i+.5)/v.length*pw,Y=x=>T+(hi-x)/(hi-lo)*ph;
+  th.forEach((t,i)=>{g.strokeStyle=EWC[i+1];g.setLineDash([5,4]);g.beginPath();g.moveTo(L,Y(t));g.lineTo(L+pw,Y(t));g.stroke();g.setLineDash([]);g.fillStyle=EWC[i+1];g.font='10px Overpass,sans-serif';g.textAlign='right';g.fillText(t>=100?t.toFixed(0):t,L-4,Y(t)+3)});
+  const bw=pw/v.length*.6;v.forEach((x,i)=>{g.fillStyle=EWC[ewLv(x,th.length?th:[1,2,3])];g.fillRect(X(i)-bw/2,Y(x),bw,Y(lo)-Y(x))});
+  if(c.ser2){g.strokeStyle='#e8f1f4';g.lineWidth=2;g.beginPath();c.ser2.forEach((x,i)=>i?g.lineTo(X(i),Y(x)):g.moveTo(X(i),Y(x)));g.stroke()}
+  g.fillStyle='#9db4bd';g.font='10px Overpass,sans-serif';g.textAlign='center';(c.day||[]).forEach((d,i)=>{if(v.length<=10||i%2===0)g.fillText(String(d).slice(5),X(i),H-6)});g.textAlign='left';g.fillText(c.u||'',L+2,T+8);if(c.ser2)g.fillText('bars: ensemble max · line: ensemble median',L+70,T+8)}
+/* ---------- map ---------- */
+function ewProj(lon,lat,W,H){const M=EW.map,k=W/360*M.z;return[W/2+(((lon-M.cx+540)%360)-180)*k,H/2+(M.cy-lat)*k]}
+function ewFit(){const S=EW.sites||[];if(!S.length)return;const la=S.map(s=>s.lat),lo=S.map(s=>s.lon),cv=$('ewmap'),W=cv.clientWidth||600,H=cv.clientHeight||300;EW.map.cx=(Math.min(...lo)+Math.max(...lo))/2;EW.map.cy=(Math.min(...la)+Math.max(...la))/2;
+  EW.map.z=Math.max(1,Math.min(30,Math.min(360/((Math.max(...lo)-Math.min(...lo))+8),360*H/W/((Math.max(...la)-Math.min(...la))+6))))}
+function ewMapDraw(){const cv=$('ewmap');if(!cv||!cv.clientWidth)return;const dpr=devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#0a2a38';g.fillRect(0,0,W,H);
+  const coast=(EW.map.z>3&&COAST50?.length?COAST50:COAST110)||[];g.strokeStyle='rgba(232,241,244,.6)';g.lineWidth=.7;g.beginPath();for(const r of coast){let px=null;for(let i=0;i<r.length;i+=2){const p=ewProj(r[i],r[i+1],W,H);if(px===null||Math.abs(p[0]-px)>W/3)g.moveTo(...p);else g.lineTo(...p);px=p[0]}}g.stroke();
+  const ev=[...(typeof HZ!=='undefined'?HZ:[]),...(EW.ts||[]).map(e=>({...e,type:'TS',level:['Green','Yellow','Orange','Red'][e.lv]}))];const ic={EQ:'◉',TC:'🌀',FL:'≋',WF:'▲',VO:'▲',TS:'≈',WX:'!',DR:'○'};
+  g.font='12px Overpass,sans-serif';g.textAlign='center';for(const h of ev){if(!isFinite(h.lat))continue;const p=ewProj(h.lon,h.lat,W,H);if(p[0]<-10||p[0]>W+10||p[1]<-10||p[1]>H+10)continue;g.fillStyle=/red/i.test(h.level)?EWC[3]:/orange/i.test(h.level)?EWC[2]:/yellow/i.test(h.level)?EWC[1]:'#9db4bd';g.fillText(ic[h.type]||'•',p[0],p[1]+4)}
+  for(const s of EW.sites||[]){const p=ewProj(s.lon,s.lat,W,H),lv=ewMax(EW.res[s.n]);g.fillStyle=EWC[lv];g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.arc(p[0],p[1],7,0,7);g.fill();g.stroke();g.fillStyle='#e8f1f4';g.font='700 11px Overpass,sans-serif';g.textAlign='left';g.fillText(s.n,p[0]+10,p[1]+4)}}
+/* ---------- UI ---------- */
+let ewInit=false;function ewPane(){if(ewInit){ewMapDraw();return}ewInit=true;$('ewsite_t').innerHTML=Object.entries(EWT).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+  $('ewrun').onclick=ewRun;$('ewdays').onchange=e=>{EW.days=+e.target.value;ewRun()};
+  $('ewadd').onclick=()=>{const n=$('ewsite_n').value.trim(),la=+$('ewsite_la').value,lo=+$('ewsite_lo').value;if(!n||$('ewsite_la').value===''||!isFinite(la)||!isFinite(lo)||Math.abs(la)>90||Math.abs(lo)>180){$('ewstatus').textContent='Enter a site name, latitude and longitude.';return}
+    const L=ewStore().filter(x=>x.n!==n);L.unshift({n,lat:la,lon:lo,t:$('ewsite_t').value});store.set('tmo_ews',L.slice(0,20));audit('Early warning site added: '+n);ewRun().then(ewFit).then(ewMapDraw)};
+  $('ewclear').onclick=()=>{store.set('tmo_ews',[]);EW.res={};ewRun()};
+  $('pEws').addEventListener('click',e=>{const b=e.target.closest('[data-ewc],[data-ews]');if(!b)return;if(b.dataset.ewc){const [n,k]=b.dataset.ewc.split('|');ewDetail(n,k)}else ewDetail(b.dataset.ews,null)});
+  $('ewzin').onclick=()=>{EW.map.z=Math.min(40,EW.map.z*1.6);ewMapDraw()};$('ewzout').onclick=()=>{EW.map.z=Math.max(1,EW.map.z/1.6);ewMapDraw()};$('ewfit').onclick=()=>{ewFit();ewMapDraw()};
+  const cv=$('ewmap');let P=null;cv.addEventListener('pointerdown',e=>{P=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});cv.addEventListener('pointermove',e=>{if(!P)return;const k=cv.clientWidth/360*EW.map.z;EW.map.cx-=(e.clientX-P[0])/k;EW.map.cy=Math.max(-85,Math.min(85,EW.map.cy+(e.clientY-P[1])/k));P=[e.clientX,e.clientY];ewMapDraw()});
+  cv.addEventListener('pointerup',e=>{const moved=P&&false;P=null;const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;for(const s of EW.sites||[]){const p=ewProj(s.lon,s.lat,cv.clientWidth,cv.clientHeight);if(Math.hypot(p[0]-x,p[1]-y)<12){ewDetail(s.n,null);return}}});
+  cv.addEventListener('wheel',e=>{e.preventDefault();EW.map.z=Math.max(1,Math.min(40,EW.map.z*(e.deltaY<0?1.25:.8)));ewMapDraw()},{passive:false});addEventListener('resize',()=>{if(!$('pEws').hidden)ewMapDraw()});
+  (COAST110?Promise.resolve():fetch('data/coast110m.json').then(r=>r.json()).then(c=>{COAST110=c}).catch(()=>{})).then(async()=>{EW.sites=ewSites();ewFit();await ewRun();ewFit();ewMapDraw()})}
+
+/* ================= Climate tab: TERAOM Climate Pulse (style reference: Copernicus Climate Pulse) =================
+   Series: global = C3S Climate Pulse ERA5 CSVs; Niño regions = NOAA CPC indices (1991–2020 base); My site = ERA5 via Open-Meteo (air) / NOAA OISST via ERDDAP (sea).
+   Map field: sea = NOAA OISST v2.1 (ERDDAP, anomalies vs 1971–2000); air = ERA5 via Open-Meteo on request (1991–2020). Sample data when not hosted. */
+const CLSRC={pulse:'https://sites.ecmwf.int/data/climatepulse/data/series/',t2f:'era5_daily_series_2t_global.csv',sstf:'era5_daily_series_sst_60S-60N_ocean.csv',
+  cpcm:'https://www.cpc.ncep.noaa.gov/data/indices/sstoi.indices',cpcw:'https://www.cpc.ncep.noaa.gov/data/indices/wksst9120.for',erd:'https://coastwatch.pfeg.noaa.gov/erddap/griddap/'};
+const CLV={t2:{n:'Air temperature',s:'Surface air temperature (2 m)',ic:'🌡'},sst:{n:'Sea temperature',s:'Sea surface temperature',ic:'🌊'}};
+const CLR={glob:{n:'Global',d:'Air: whole globe · Sea: 60°S–60°N',box:[-60,60,-180,180]},n34:{n:'Niño 3.4',d:'5°S–5°N, 170°W–120°W',box:[-5,5,-170,-120]},
+  n12:{n:'Niño 1+2',d:'10°S–0°, 90°W–80°W',box:[-10,0,-90,-80]},n3:{n:'Niño 3',d:'5°S–5°N, 150°W–90°W',box:[-5,5,-150,-90]},n4:{n:'Niño 4',d:'5°S–5°N, 160°E–150°W',box:[-5,5,160,210]},
+  site:{n:'My site',d:'Any position: zoom the map or pick a saved site',box:null}};
+const CLRES={d:'Daily',m:'Monthly',y:'Annual'},MON='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+const CL={v:'sst',r:'glob',res:'d',ano:false,year:null,hi:[],site:{n:'Aberdeen offshore',lat:57.2,lon:-1.5},opt:{mean:true,all:true,trend:true,band:false},
+  map:{mode:'map',z:1,cx:0,cy:10,rot:[-150,0],date:null,mon:null,field:null,fsrc:'',busy:false,pick:false},data:null,cache:{},msg:''};
+const clKey=()=>CL.r==='site'?`${CL.v}|site|${CL.site.lat.toFixed(2)},${CL.site.lon.toFixed(2)}`:`${CL.v}|${CL.r}`;
+const clFmt=(x,d=2)=>x==null||!isFinite(x)?'–':(x>0&&CL.ano?'+':'')+x.toFixed(d);
+function clRow(t,v,c,a){const d=new Date(t),y=d.getUTCFullYear(),leap=(y%4===0&&y%100!==0)||y%400===0;return{t,y,m:d.getUTCMonth(),doy:Math.floor((t-Date.UTC(y,0,1))/864e5),yl:leap?366:365,v,c,a}}
+/* ---------- parsers ---------- */
+function clParsePulse(txt){const L=txt.split(/\r?\n/).filter(l=>l.trim()&&l[0]!=='#');const h=L.shift().split(',').map(s=>s.trim());const ic=h.findIndex(x=>/^clim/i.test(x)),ia=h.findIndex(x=>/^ano/i.test(x));
+  return L.map(l=>{const f=l.split(',');return clRow(Date.parse(f[0]+'T00:00:00Z'),+f[1],ic>0?+f[ic]:NaN,ia>0?+f[ia]:NaN)}).filter(r=>isFinite(r.t)&&isFinite(r.v))}
+function clParseCPCm(txt,reg){const col={n12:2,n3:4,n4:6,n34:8}[reg];return txt.split(/\n/).map(l=>l.trim().split(/\s+/)).filter(f=>/^\d{4}$/.test(f[0])&&f.length>=10)
+  .map(f=>clRow(Date.UTC(+f[0],+f[1]-1,15),+f[col],+f[col]-+f[col+1],+f[col+1])).filter(r=>isFinite(r.v)&&r.v>-90)}
+function clParseCPCw(txt,reg){const k={n12:0,n3:1,n34:2,n4:3}[reg],MO='JANFEBMARAPRMAYJUNJULAUGSEPOCTNOVDEC',out=[];
+  for(const l of txt.split(/\n/)){const m=l.match(/^\s*(\d{2})([A-Z]{3})(\d{4})(.*)$/);if(!m)continue;const n=m[4].match(/-?\d+\.\d/g);if(!n||n.length<8)continue;
+    const v=+n[k*2],a=+n[k*2+1];out.push(clRow(Date.UTC(+m[3],MO.indexOf(m[2])/3,+m[1]),v,v-a,a))}return out}
+function clParseErd(txt,vn){const L=txt.trim().split(/\r?\n/),h=L[0].split(','),iv=h.indexOf(vn),it=h.indexOf('time');return L.slice(2).map(l=>{const f=l.split(',');return{t:Date.parse(f[it]),v:+f[iv],lat:+f[h.indexOf('latitude')],lon:+f[h.indexOf('longitude')]}}).filter(r=>isFinite(r.v))}
+/* 1991–2020 day-of-year climatology (31-day smoothed) for series without one */
+function clAddClim(rows){const s=new Array(366).fill(0),n=new Array(366).fill(0);for(const r of rows)if(r.y>=1991&&r.y<=2020){const k=Math.min(365,Math.round(r.doy/r.yl*365));s[k]+=r.v;n[k]++}
+  if(n.reduce((a,b)=>a+b,0)<300)return rows;const raw=s.map((x,i)=>n[i]?x/n[i]:NaN),cl=raw.map((_,i)=>{let a=0,c=0;for(let j=-15;j<=15;j++){const v=raw[(i+j+366)%366];if(isFinite(v)){a+=v;c++}}return c?a/c:NaN});
+  for(const r of rows){const c=cl[Math.min(365,Math.round(r.doy/r.yl*365))];r.c=c;r.a=r.v-c}return rows}
+/* ---------- sample series (deterministic, clearly labelled) ---------- */
+function clSample(v,r,site){const out=[],start=v==='sst'?Date.UTC(1979,0,1):Date.UTC(1940,0,1),end=Date.now()-3*864e5;
+  const lat=r==='site'?site.lat:r==='glob'?0:-2,base=v==='sst'?(r==='glob'?20.4:r==='site'?Math.max(-1.5,28-0.0068*lat*lat-0.0013*lat*lat*Math.abs(lat)/10):r==='n12'?23.5:r==='n3'?26:r==='n4'?28.6:27.3):(r==='glob'?14.2:r==='site'?27-0.0085*lat*lat:26.5);
+  const amp=v==='sst'?(r==='glob'?.35:r==='site'?Math.min(6,.05*Math.abs(lat)+.3):1.1):(r==='glob'?1.9:r==='site'?Math.min(14,.22*Math.abs(lat)+1):1),ph=r==='glob'?(v==='sst'?-.35:-1.6):lat<0?Math.PI:0,
+    enso=r==='glob'?.18:r==='site'?.25:1.3,rate=r==='site'?.028:.019;
+  for(let t=start;t<end;t+=864e5){const d=new Date(t),y=d.getUTCFullYear()+d.getUTCMonth()/12,doy=(t-Date.UTC(d.getUTCFullYear(),0,1))/864e5;
+    const tr=(y-2005.5)*rate,e=enso*(Math.sin(y*1.55)*.6+Math.sin(y*2.71+1)*.4+(y>2026.3?1.4:0)),dn=t/864e5,n=(v==='sst'?.05:.35)*(Math.sin(dn*.21+y)+.6*Math.sin(dn*.067+2*y));
+    const clim=base+amp*Math.cos(2*Math.PI*(doy-200)/365+ph);out.push(clRow(t,clim+tr+e*.6+n,NaN,NaN))}
+  return clAddClim(out)}
+/* ---------- live loaders ---------- */
+async function clLive(v,r,site){
+  if(r==='glob')return clParsePulse(await hzGet(CLSRC.pulse+(v==='sst'?CLSRC.sstf:CLSRC.t2f),'text'));
+  if(r!=='site'){if(v!=='sst')throw new Error('Niño regions are sea surface temperature indices');
+    const [m,w]=await Promise.all([hzGet(CLSRC.cpcm,'text'),hzGet(CLSRC.cpcw,'text').catch(()=>'')]);const R=clParseCPCm(m,r);R.weekly=clParseCPCw(w,r);return R}
+  const end=new Date(Date.now()-7*864e5).toISOString().slice(0,10);
+  if(v==='t2'){const j=await omJSON(`${OMB('archive')}/v1/archive?latitude=${site.lat}&longitude=${site.lon}&start_date=1940-01-01&end_date=${end}&daily=temperature_2m_mean&timezone=UTC`);
+    return clAddClim(j.daily.time.map((d,i)=>clRow(Date.parse(d+'T00:00:00Z'),j.daily.temperature_2m_mean[i],NaN,NaN)).filter(x=>isFinite(x.v)))}
+  const q=(ds,a,b)=>`${CLSRC.erd}${ds}.csv?sst[(${a}):1:(${b})][(0.0)][(${site.lat})][(${site.lon})]`;
+  const fin=clParseErd(await hzGet(q('ncdcOisst21Agg_LonPM180','1981-09-01T12:00:00Z','last'),'text'),'sst');if(!fin.length)throw new Error('That position is on land for sea temperature. Move it offshore.');
+  let nrt=[];try{nrt=clParseErd(await hzGet(q('ncdcOisst21NrtAgg_LonPM180',new Date(fin[fin.length-1].t+864e5).toISOString().slice(0,10)+'T12:00:00Z','last'),'text'),'sst')}catch(e){}
+  return clAddClim([...fin,...nrt].map(x=>clRow(Date.UTC(new Date(x.t).getUTCFullYear(),new Date(x.t).getUTCMonth(),new Date(x.t).getUTCDate()),x.v,NaN,NaN)))}
+async function clGet(){const k=clKey();if(CL.cache[k])return CL.cache[k];let rows=null,src='',sample=false;
+  if(LIVE_OK()){try{rows=await clLive(CL.v,CL.r,CL.site);src=clSrcName(CL.v,CL.r)}catch(e){CL.msg=(e.message||'Live data unavailable')+'. Showing sample data.'}}
+  if(!rows||!rows.length){rows=clSample(CL.v,CL.r,CL.site);src='Sample data (preview): live sources load in the hosted app';sample=true;if(CL.r!=='glob'&&CL.r!=='site'&&CL.v==='t2')src+=' · Niño indices are sea temperature only'}
+  const D={rows,weekly:rows.weekly||null,src,sample,kind:CL.r==='glob'||CL.r==='site'||sample?'daily':'monthly'};return CL.cache[k]=D}
+function clSrcName(v,r){return r==='glob'?'ERA5 via Copernicus Climate Pulse · Credit: C3S/ECMWF':r==='site'?(v==='t2'?'ERA5 reanalysis via Open-Meteo':'NOAA OISST v2.1 via ERDDAP'):'NOAA CPC Niño indices (OISST, 1991–2020 base)'}
+/* ---------- aggregation, ranks, trend ---------- */
+function clSeries(D,res){let R=D.rows;if(res==='d'&&D.kind==='monthly'&&D.weekly&&D.weekly.length)return{rows:D.weekly,unit:'Weekly'};
+  if(res==='d')return{rows:R,unit:D.kind==='monthly'?'Monthly':'Daily'};const g=new Map();
+  for(const r of R){const k=res==='m'?r.y*12+r.m:r.y;let o=g.get(k);if(!o){o={y:r.y,m:res==='m'?r.m:0,v:0,c:0,a:0,n:0,cn:0};g.set(k,o)}o.v+=r.v;o.n++;if(isFinite(r.c)){o.c+=r.c;o.a+=r.a;o.cn++}}
+  const per=D.kind==='monthly'?(res==='m'?1:12):(res==='m'?28:360),last=R[R.length-1];
+  return{rows:[...g.values()].map(o=>({y:o.y,m:o.m,t:Date.UTC(o.y,o.m,15),v:o.v/o.n,c:o.cn?o.c/o.cn:NaN,a:o.cn?o.a/o.cn:NaN,n:o.n,part:o.n<per,ytd:o.y===last.y&&res==='y'})).filter(o=>!o.part||o.ytd),unit:res==='m'?'Monthly':'Annual'}}
+function clAnnual(D){return clSeries(D,'y').rows}
+function clRanks(D){const A=clAnnual(D).filter(o=>!o.ytd||o.n>=(D.kind==='monthly'?6:180));const s=[...A].sort((a,b)=>b.v-a.v);return A.map(o=>({...o,rank:s.indexOf(o)+1,of:A.length}))}
+function clTrend(A,from){const P=A.filter(o=>o.y>=from&&!o.ytd);if(P.length<8)return null;const n=P.length,mx=P.reduce((s,o)=>s+o.y,0)/n,my=P.reduce((s,o)=>s+o.v,0)/n;
+  let sxy=0,sxx=0;for(const o of P){sxy+=(o.y-mx)*(o.v-my);sxx+=(o.y-mx)**2}const b=sxy/sxx;return{per:b*10,b,a:my-b*mx,from:P[0].y,to:P[n-1].y}}
+/* ---------- chart ---------- */
+const clYearCol=(y,y0,y1)=>{const f=(y-y0)/Math.max(1,y1-y0);return `hsla(${205-f*175},${40+f*30}%,${55+f*10}%,${.18+f*.32})`};
+const CLHI=['#ff2f92','#ffd166','#4cc9f0','#80ed99','#c77dff','#ff8c42'];
+function clDraw(cv,light){const D=CL.data;if(!D)return;const S=clSeries(D,CL.res),R=S.rows,dpr=devicePixelRatio||1,W=cv.clientWidth||cv.width/dpr,H=cv.clientHeight||cv.height/dpr;
+  if(!light){cv.width=W*dpr;cv.height=H*dpr}const g=cv.getContext('2d');g.setTransform(light?cv.width/W:dpr,0,0,light?cv.height/H:dpr,0,0);
+  const ink=light?'#14232b':'#e8f1f4',mute=light?'#5b6f78':'#9db4bd',grid=light?'#dde5e9':'#244250';g.fillStyle=light?'#fff':'#13262f';g.fillRect(0,0,W,H);
+  const L=48,Rm=14,T=light?54:16,B=30,pw=W-L-Rm,ph=H-T-B,val=o=>CL.ano?o.a:o.v,ann=CL.res==='y';
+  if(light){g.fillStyle=ink;g.font='800 18px Overpass,sans-serif';g.fillText(clTitle(),L,24);g.fillStyle=mute;g.font='12px Overpass,sans-serif';g.fillText(clSub(S.unit)+' · TERAOM Climate',L,42)}
+  let pts=R.filter(o=>isFinite(val(o)));if(!pts.length){g.fillStyle=mute;g.fillText('No data for this choice.',L,T+20);return}
+  const ys=Math.min(...pts.map(o=>o.y)),ye=Math.max(...pts.map(o=>o.y));let x0,x1,X;
+  if(ann){x0=ys;x1=ye;X=o=>L+(o.y-x0)/Math.max(1,x1-x0)*pw}else if(CL.res==='m'){X=o=>L+(o.m+.5)/12*pw}else{X=o=>L+(o.doy+.5)/(o.yl||365)*pw}
+  let lo=Infinity,hi=-Infinity;for(const o of pts){const v=val(o);if(v<lo)lo=v;if(v>hi)hi=v}if(CL.opt.mean&&!CL.ano)for(const o of pts)if(isFinite(o.c)){lo=Math.min(lo,o.c);hi=Math.max(hi,o.c)}
+  const pad=(hi-lo)*.06||.5;lo-=pad;hi+=pad;const Y=v=>T+(hi-v)/(hi-lo)*ph;
+  g.strokeStyle=grid;g.lineWidth=1;g.fillStyle=mute;g.font='11px Overpass,sans-serif';g.textAlign='right';const st=clNice((hi-lo)/5);
+  for(let v=Math.ceil(lo/st)*st;v<=hi;v+=st){g.beginPath();g.moveTo(L,Y(v));g.lineTo(L+pw,Y(v));g.stroke();g.fillText(v.toFixed(st<.1?2:st<1?1:0),L-6,Y(v)+4)}
+  g.textAlign='center';if(ann){const sp=clNice((x1-x0)/8);for(let y=Math.ceil(x0/sp)*sp;y<=x1;y+=sp)g.fillText(y,X({y}),H-10)}else for(let m=0;m<12;m++)g.fillText(MON[m],L+(m+.5)/12*pw,H-10);
+  if(CL.ano){g.strokeStyle=mute;g.setLineDash([2,3]);g.beginPath();g.moveTo(L,Y(0));g.lineTo(L+pw,Y(0));g.stroke();g.setLineDash([])}
+  const hit=[];const line=(arr,col,w,dash)=>{g.strokeStyle=col;g.lineWidth=w;g.setLineDash(dash||[]);g.beginPath();let pen=false;for(const o of arr){const v=val(o);if(!isFinite(v)){pen=false;continue}const x=X(o),y=Y(v);pen?g.lineTo(x,y):g.moveTo(x,y);pen=true}g.stroke();g.setLineDash([])};
+  if(ann){const tr=CL.opt.trend?clTrend(pts.map(o=>({...o,v:val(o)})),1979):null;line(pts,ink===('#14232b')?'#8a1538':'#ff6fb5',2);
+    for(const o of pts){const sel=o.y===CL.year;g.fillStyle=sel?'#ff2f92':(light?'#8a1538':'#ffb3d6');g.beginPath();g.arc(X(o),Y(val(o)),sel?5:2.2,0,7);g.fill();hit.push({x:X(o),y:Y(val(o)),o})}
+    if(tr){g.strokeStyle=light?'#2a6f97':'#4cc9f0';g.setLineDash([6,4]);g.lineWidth=1.5;g.beginPath();g.moveTo(X({y:tr.from}),Y(tr.a+tr.b*tr.from));g.lineTo(X({y:tr.to}),Y(tr.a+tr.b*tr.to));g.stroke();g.setLineDash([])}
+    const s=pts.find(o=>o.y===CL.year);if(s){g.fillStyle=ink;g.font='700 12px Overpass,sans-serif';g.textAlign='center';g.fillText(`${s.y}${s.ytd?' (to date)':''}`,X(s),Y(val(s))-24);g.fillText(`${clFmt(val(s))} °C`,X(s),Y(val(s))-10)}}
+  else{const by=new Map();for(const o of pts){if(!by.has(o.y))by.set(o.y,[]);by.get(o.y).push(o)}
+    if(CL.opt.all)for(const [y,a] of by)if(!CL.hi.includes(y)&&y!==CL.year)line(a,clYearCol(y,ys,ye),1);
+    if(CL.opt.mean&&!CL.ano){const ref=by.get(ye)||by.get(ye-1);const m=(by.get(2020)||ref).map(o=>({...o,v:o.c}));line(m,ink,1.6,[6,4])}
+    const hs=[CL.year,...CL.hi.filter(y=>y!==CL.year)];hs.forEach((y,i)=>{const a=by.get(y);if(a){line(a,CLHI[i%CLHI.length],i?2:3);for(const o of a)hit.push({x:X(o),y:Y(val(o)),o})}});
+    g.textAlign='left';g.font='700 11px Overpass,sans-serif';let lx=L+6;for(const [i,y] of hs.entries()){if(!by.get(y))continue;g.fillStyle=CLHI[i%CLHI.length];g.fillText('━ '+y,lx,T+12);lx+=g.measureText('━ '+y).width+12}
+    if(CL.opt.mean&&!CL.ano){g.fillStyle=ink;g.fillText('┅ 1991–2020 average',lx,T+12)}}
+  if(light){g.fillStyle=mute;g.font='11px Overpass,sans-serif';g.textAlign='left';g.fillText('Data: '+D.src,L,H-1)}
+  cv._hit=hit;cv._X=X;cv._L=L;cv._pw=pw}
+function clNice(x){const p=10**Math.floor(Math.log10(x||1)),f=x/p;return (f<1.5?1:f<3?2:f<7?5:10)*p}
+function clTitle(){const reg=CL.r==='site'?(CL.site.n||`${CL.site.lat.toFixed(2)}, ${CL.site.lon.toFixed(2)}`):CLR[CL.r].n+(CL.r==='glob'?(CL.v==='sst'?' (60°S–60°N)':''):'');return `${CLV[CL.v].s} · ${reg}`}
+function clSub(unit){return `${unit||CLRES[CL.res]} ${CL.ano?'anomaly vs 1991–2020':'average'} · ${CL.data?.src||''}`}
+/* ---------- map (canvas, zoom/pan, map or globe) ---------- */
+function clProj(lon,lat,W,H){const M=CL.map;if(M.mode==='globe'){const R=Math.min(W,H)/2*.92*M.z,l0=M.rot[0]*Math.PI/180,p0=M.rot[1]*Math.PI/180,l=lon*Math.PI/180,p=lat*Math.PI/180;
+    const c=Math.sin(p0)*Math.sin(p)+Math.cos(p0)*Math.cos(p)*Math.cos(l-l0);if(c<0)return null;return[W/2+R*Math.cos(p)*Math.sin(l-l0),H/2-R*(Math.cos(p0)*Math.sin(p)-Math.sin(p0)*Math.cos(p)*Math.cos(l-l0))]}
+  const k=W/360*M.z;let dl=((lon-M.cx+540)%360)-180;return[W/2+dl*k,H/2+(M.cy-lat)*k]}
+function clUnproj(x,y,W,H){const M=CL.map;if(M.mode==='globe'){const R=Math.min(W,H)/2*.92*M.z,px=(x-W/2)/R,py=(H/2-y)/R,rho=Math.hypot(px,py);if(rho>1)return null;const c=Math.asin(rho),p0=M.rot[1]*Math.PI/180;
+    const lat=Math.asin(Math.cos(c)*Math.sin(p0)+(rho?py*Math.sin(c)*Math.cos(p0)/rho:0)),lon=M.rot[0]+Math.atan2(px*Math.sin(c),rho*Math.cos(c)*Math.cos(p0)-py*Math.sin(c)*Math.sin(p0))*180/Math.PI;return[((lon+540)%360)-180,lat*180/Math.PI]}
+  const k=W/360*M.z;return[((M.cx+(x-W/2)/k+540)%360)-180,M.cy-(y-H/2)/k]}
+function clView(W,H){if(CL.map.mode==='globe')return[-90,90,-180,180];const a=clUnproj(0,0,W,H),b=clUnproj(W,H,W,H),k=W/360*CL.map.z;const span=W/k;
+  return[Math.max(-89.875,b[1]),Math.min(89.875,a[1]),span>=359?-180:CL.map.cx-span/2,span>=359?180:CL.map.cx+span/2]}
+function clColor(v,ano){if(!isFinite(v))return null;if(ano){const t=Math.max(-1,Math.min(1,v/4));const s=Math.abs(t)**.75;return t<0?`rgb(${Math.round(245-200*s)},${Math.round(245-140*s)},${Math.round(250-30*s)})`:`rgb(${Math.round(250-60*s)},${Math.round(240-215*s)},${Math.round(230-200*s)})`}
+  const f=Math.max(0,Math.min(1,(v+2)/34)),stops=[[0,[40,30,120]],[.25,[40,110,190]],[.5,[90,200,190]],[.7,[245,220,110]],[.85,[240,120,60]],[1,[150,20,50]]];
+  for(let i=1;i<stops.length;i++)if(f<=stops[i][0]){const [a,ca]=stops[i-1],[b,cb]=stops[i],u=(f-a)/(b-a);return`rgb(${ca.map((c,j)=>Math.round(c+(cb[j]-c)*u)).join(',')})`}return'rgb(150,20,50)'}
+function clMapDraw(cv,light){const dpr=devicePixelRatio||1,W=cv.clientWidth||cv.width/dpr,H=cv.clientHeight||cv.height/dpr;if(!light){cv.width=W*dpr;cv.height=H*dpr}
+  const g=cv.getContext('2d');g.setTransform(light?cv.width/W:dpr,0,0,light?cv.height/H:dpr,0,0);const M=CL.map,F=M.field;
+  g.fillStyle=light?'#fff':'#0b1a21';g.fillRect(0,0,W,H);if(M.mode==='globe'){const R=Math.min(W,H)/2*.92*M.z;g.fillStyle=light?'#eef3f6':'#0a2a38';g.beginPath();g.arc(W/2,H/2,R,0,7);g.fill()}else{g.fillStyle=light?'#eef3f6':'#0a2a38';g.fillRect(0,0,W,H)}
+  if(F&&!PJ.on)for(const c of F.cells){const col=clColor(CL.ano?c.a:c.v,CL.ano);if(!col)continue;const h=F.d/2,q=[clProj(c.lon-h,c.lat+h,W,H),clProj(c.lon+h,c.lat+h,W,H),clProj(c.lon+h,c.lat-h,W,H),clProj(c.lon-h,c.lat-h,W,H)];
+    if(q.some(p=>!p))continue;if(M.mode==='map'&&Math.abs(q[0][0]-q[1][0])>W/2)continue;g.fillStyle=col;g.beginPath();g.moveTo(...q[0]);for(const p of q.slice(1))g.lineTo(...p);g.closePath();g.fill();g.strokeStyle=col;g.lineWidth=.6;g.stroke()}
+  const coast=(M.z>2.5&&COAST50?.length?COAST50:COAST110)||[];pjDraw(g,W,H,light);const fillLand=CL.v==='sst'&&M.mode==='map'&&!PJ.on;
+  if(fillLand&&COAST110){g.fillStyle=light?'#d9dfe2':'#1d3440';g.beginPath();for(const r of COAST110){let pen=false,px=null;for(let i=0;i<r.length;i+=2){const p=clProj(r[i],r[i+1],W,H);if(px!==null&&Math.abs(p[0]-px)>W/2){pen=false}pen?g.lineTo(...p):g.moveTo(...p);pen=true;px=p[0]}g.closePath()}g.fill('evenodd')}
+  g.strokeStyle=light?'#56656c':'rgba(232,241,244,.75)';g.lineWidth=.7;g.beginPath();
+  for(const r of coast){let pen=false,px=null;for(let i=0;i<r.length;i+=2){const p=clProj(r[i],r[i+1],W,H);if(!p||(px!==null&&Math.abs(p[0]-px)>W/3)){pen=false;px=p?p[0]:null;if(!p)continue}pen?g.lineTo(...p):g.moveTo(...p);pen=true;px=p[0]}}g.stroke();
+  if(!PJ.on)for(const [k,R0] of Object.entries(CLR)){if(!R0.box||k==='glob')continue;const [a,b,c,d]=R0.box,pts=[];for(let i=0;i<=20;i++)pts.push([c+(d-c)*i/20,b]);for(let i=0;i<=20;i++)pts.push([d-(d-c)*i/20,a]);
+    g.strokeStyle=k===CL.r?'#ff2f92':(light?'rgba(20,35,43,.45)':'rgba(255,255,255,.4)');g.lineWidth=k===CL.r?2.2:1;g.beginPath();let pen=false,px=null;for(const [lo,la] of pts){const p=clProj(lo>180?lo-360:lo,la,W,H);if(!p||(px!==null&&Math.abs(p[0]-px)>W/3)){pen=false;px=p?p[0]:null;if(!p)continue}pen?g.lineTo(...p):g.moveTo(...p);pen=true;px=p[0]}g.closePath();g.stroke()}
+  const s=clProj(CL.site.lon,CL.site.lat,W,H);if(s){g.fillStyle='#ff2f92';g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.arc(s[0],s[1],6,0,7);g.fill();g.stroke();g.fillStyle=light?'#14232b':'#fff';g.font='700 12px Overpass,sans-serif';g.textAlign='left';g.fillText(CL.site.n||'Site',s[0]+9,s[1]-8)}
+  if(light){g.fillStyle='#14232b';g.font='800 16px Overpass,sans-serif';g.fillText(PJ.on?`Projected air temperature change · ${PJPATH.find(p=>p[0]===PJ.path)[1]}${PJ.path.startsWith('gwl')?'':' · '+PJPER[PJ.per]} · vs ${PJBL[PJ.bl]}`:`${CLV[CL.v].s} ${CL.ano?'anomaly':''} · ${clMapPeriodLabel()}`,12,22);g.font='11px Overpass,sans-serif';g.fillStyle='#5b6f78';g.fillText(PJ.on?'IPCC AR6 WGI Atlas regional CMIP6 (CC BY 4.0) · TERAOM Climate':F?F.src:'',12,H-8)}}
+/* ---------- map field ---------- */
+function clMapPeriod(){const M=CL.map,y=CL.year||new Date().getUTCFullYear(),now=Date.now()-2*864e5;let a,b;
+  if(CL.res==='d'){const d=M.date?Date.parse(M.date+'T12:00:00Z'):Math.min(now,Date.UTC(y,11,31,12));a=b=d}
+  else if(CL.res==='m'){const m=M.mon??(y===new Date().getUTCFullYear()?new Date(now).getUTCMonth():0);a=Date.UTC(y,m,1,12);b=Math.min(now,Date.UTC(y,m+1,0,12))}
+  else{a=Date.UTC(y,0,1,12);b=Math.min(now,Date.UTC(y,11,31,12))}return[a,Math.max(a,b)]}
+function clMapPeriodLabel(){const [a,b]=clMapPeriod(),d=new Date(a);return CL.res==='d'?d.toISOString().slice(0,10):CL.res==='m'?`${MON[d.getUTCMonth()]} ${d.getUTCFullYear()}`:`${d.getUTCFullYear()}${b<Date.UTC(d.getUTCFullYear(),11,31)?' to date':''}`}
+function clFieldSample(view){const [la0,la1,lo0,lo1]=view,[a]=clMapPeriod(),doy=(a-Date.UTC(new Date(a).getUTCFullYear(),0,1))/864e5,yr=new Date(a).getUTCFullYear();
+  const d=Math.max(1,clNice(Math.max(la1-la0,(lo1-lo0)/2)/36)),cells=[];
+  for(let lat=Math.floor(la0/d)*d+d/2;lat<la1;lat+=d)for(let lon=Math.floor(lo0/d)*d+d/2;lon<lo1;lon+=d){const L=((lon+540)%360)-180,sea=CL.v==='sst',seas=Math.cos(2*Math.PI*(doy-200)/365+(lat<0?Math.PI:0));
+    const v=sea?Math.max(-1.8,Math.min(31,28-.0068*lat*lat+Math.min(6,.05*Math.abs(lat))*seas*(CL.res==='y'?0:1)+1.2*Math.sin(L/40))):27-.0085*lat*lat+Math.min(14,.22*Math.abs(lat))*seas*(CL.res==='y'?0:1)+3*Math.sin(L/50)*Math.cos(lat/30);
+    const nino=(yr>=2026?2.4:.6)*Math.exp(-((lat/9)**2)-(((L+125)/45)**2)),a2=(yr-1995)*.02+.3*Math.sin(L/23+lat/17)+(sea?nino:.012*Math.max(0,lat-40)*2.5+nino*.5);cells.push({lat,lon:L,v:v+a2,a:a2})}
+  return{cells,d,src:'Sample field (preview). Live: NOAA OISST (sea) or ERA5 via Open-Meteo (air)',sample:true}}
+async function clFieldSST(view){const [a,b]=clMapPeriod(),fin=Date.now()-16*864e5;const nrt=b>fin&&a>=Date.UTC(2020,0,1);const ds=nrt?'ncdcOisst21NrtAgg_LonPM180':'ncdcOisst21Agg_LonPM180';
+  const [la0,la1,lo0,lo1]=view,s=Math.max(1,Math.ceil(Math.max((la1-la0)/0.25/40,(lo1-lo0)/0.25/80))),ts=CL.res==='d'?1:CL.res==='m'?5:30,iso=t=>new Date(t).toISOString().slice(0,10)+'T12:00:00Z';
+  const t1=nrt?(b>Date.now()-4*864e5?'last':iso(b)):iso(Math.min(b,fin)),t0=CL.res==='d'&&t1==='last'?'last':iso(a),sl=`[(${t0}):${ts}:(${t1})][(0.0)][(${la0.toFixed(3)}):${s}:(${la1.toFixed(3)})][(${Math.max(-179.875,lo0).toFixed(3)}):${s}:(${Math.min(179.875,lo1).toFixed(3)})]`;
+  const txt=await hzGet(`${CLSRC.erd}${ds}.csv?sst${sl},anom${sl}`,'text');const L=txt.trim().split(/\r?\n/),h=L[0].split(','),is=h.indexOf('sst'),ia=h.indexOf('anom'),g=new Map();
+  for(const l of L.slice(2)){const f=l.split(','),v=+f[is],an=+f[ia];if(!isFinite(v))continue;const k=f[2]+','+f[3];let o=g.get(k);if(!o){o={lat:+f[2],lon:+f[3],v:0,a:0,n:0};g.set(k,o)}o.v+=v;o.a+=an;o.n++}
+  return{cells:[...g.values()].map(o=>({lat:o.lat,lon:o.lon,v:o.v/o.n,a:o.a/o.n})),d:.25*s,src:`NOAA OISST v2.1 (${nrt?'preliminary':'final'}) via ERDDAP · anomalies vs 1971–2000 · ${clMapPeriodLabel()}`}}
+async function clFieldT2(view){const [la0,la1,lo0,lo1]=view,[a,b]=clMapPeriod(),nx=7,ny=5,dx=(lo1-lo0)/nx,dy=(la1-la0)/ny,P=[];for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)P.push([la0+dy*(j+.5),((lo0+dx*(i+.5)+540)%360)-180]);
+  const iso=t=>new Date(t).toISOString().slice(0,10),end=Math.min(b,Date.now()-7*864e5);const j=await omJSON(`${OMB('archive')}/v1/archive?latitude=${P.map(p=>p[0].toFixed(2))}&longitude=${P.map(p=>p[1].toFixed(2))}&start_date=1991-01-01&end_date=${iso(end)}&daily=temperature_2m_mean&timezone=UTC`);
+  const A=Array.isArray(j)?j:[j],m0=new Date(a).getUTCMonth(),m1=new Date(end).getUTCMonth(),d0=(a-Date.UTC(new Date(a).getUTCFullYear(),0,1))/864e5,d1=(end-Date.UTC(new Date(end).getUTCFullYear(),0,1))/864e5;
+  const cells=A.map((r,i)=>{let s=0,n=0,cs=0,cn=0;r.daily.time.forEach((t,k)=>{const v=r.daily.temperature_2m_mean[k];if(v==null)return;const T=Date.parse(t+'T12:00:00Z'),y=new Date(T).getUTCFullYear(),doy=(T-Date.UTC(y,0,1))/864e5;
+    if(T>=a-864e5&&T<=end+864e5){s+=v;n++}if(y>=1991&&y<=2020&&doy>=d0-.5&&doy<=d1+.5){cs+=v;cn++}});return{lat:P[i][0],lon:P[i][1],v:n?s/n:NaN,a:n&&cn?s/n-cs/cn:NaN}});
+  return{cells,d:Math.max(dx,dy),src:`ERA5 via Open-Meteo · ${nx}×${ny} points in view · anomalies vs 1991–2020 · ${clMapPeriodLabel()}`}}
+let clFT=null;async function clField(force){const M=CL.map,cv=$('clmap'),W=cv.clientWidth,H=cv.clientHeight;if(!W)return;if(PJ.on){clMapDraw(cv);return}const view=clView(W,H);
+  if(!LIVE_OK()){M.field=clFieldSample(view);clMapDraw(cv);clLegend();return}
+  if(CL.v==='t2'&&!force){if(!M.field||M.field.sample)M.field=clFieldSample(view);M.field.src=(M.field.sample?'Sample field. ':'')+'Press "Load field for this view" for ERA5 air temperature.';clMapDraw(cv);clLegend();return}
+  M.busy=true;$('clfmsg').textContent='Loading map field…';try{M.field=CL.v==='sst'?await clFieldSST(view):await clFieldT2(view);$('clfmsg').textContent=''}catch(e){M.field=clFieldSample(view);$('clfmsg').textContent='Live map field unavailable; showing a sample.'}M.busy=false;clMapDraw(cv);clLegend()}
+function clFieldSoon(){clearTimeout(clFT);clFT=setTimeout(()=>clField(false),900)}
+function clLegend(){const el=$('cllegend');if(PJ.on){el.innerHTML=pjLegend();return}const ano=CL.ano,ticks=ano?[-4,-2,-1,-.5,0,.5,1,2,4]:[-2,4,10,16,22,28,32];
+  el.innerHTML=`<span class="note">${CLV[CL.v].s} ${ano?'anomaly':''} (°C)</span><div class="clbar" style="background:linear-gradient(90deg,${(ano?[-4,-2,-1,0,1,2,4]:[-2,6,14,22,28,32]).map(v=>clColor(v,ano)).join(',')})"></div><div class="clticks">${ticks.map(t=>`<span>${t}</span>`).join('')}</div><p class="note" style="margin:4px 0 0">${esc(CL.map.field?.src||'')}</p>`}
+/* ---------- UI ---------- */
+function clThumb(cv,box){const g=cv.getContext('2d'),W=cv.width,H=cv.height;g.fillStyle='#0a2a38';g.fillRect(0,0,W,H);g.strokeStyle='rgba(232,241,244,.6)';g.lineWidth=.6;g.beginPath();
+  for(const r of COAST110||[]){let pen=false,px=null;for(let i=0;i<r.length;i+=2){const x=(r[i]+180)/360*W,y=(90-r[i+1])/180*H;if(px!==null&&Math.abs(x-px)>W/2)pen=false;pen?g.lineTo(x,y):g.moveTo(x,y);pen=true;px=x}}g.stroke();
+  if(box){const [a,b,c,d]=box;g.fillStyle='rgba(255,47,146,.35)';g.strokeStyle='#ff2f92';g.lineWidth=1.5;const x=((c+180)%360+360)%360/360*W,w=(d-c)/360*W,y=(90-b)/180*H,h=Math.max(2,(b-a)/180*H);g.fillRect(x,y,w,h);g.strokeRect(x,y,w,h)}}
+function clRegionsUI(){const el=$('clregs');el.innerHTML=Object.entries(CLR).map(([k,r])=>`<button class="clreg" data-clr="${k}" aria-pressed="${k===CL.r}"><canvas width="96" height="48" aria-hidden="true"></canvas><span><b>${esc(r.n)}</b><small>${esc(k==='site'?`${CL.site.n||'Custom'} · ${CL.site.lat.toFixed(2)}°, ${CL.site.lon.toFixed(2)}°`:r.d)}</small></span></button>`).join('');
+  el.querySelectorAll('canvas').forEach((c,i)=>{const k=Object.keys(CLR)[i];clThumb(c,k==='glob'?(CL.v==='sst'?[-60,60,-180,180]:[-90,90,-180,180]):k==='site'?[CL.site.lat-4,CL.site.lat+4,CL.site.lon-6,CL.site.lon+6]:CLR[k].box)})}
+function clSync(){for(const b of document.querySelectorAll('[data-clv]'))b.setAttribute('aria-pressed',b.dataset.clv===CL.v);for(const b of document.querySelectorAll('[data-clres]'))b.setAttribute('aria-pressed',b.dataset.clres===CL.res);
+  $('clabs').setAttribute('aria-pressed',!CL.ano);$('clano').setAttribute('aria-pressed',CL.ano);$('clyear').textContent=CL.year||'–';for(const k of ['mean','all','trend'])$('clo'+k).checked=CL.opt[k];
+  $('clmapm').setAttribute('aria-pressed',CL.map.mode==='map');$('clglobe').setAttribute('aria-pressed',CL.map.mode==='globe');$('clpick').setAttribute('aria-pressed',CL.map.pick);
+  $('clmapper').innerHTML=CL.res==='d'?`<label class="note">Map day <input type="date" id="cldate" value="${new Date(clMapPeriod()[0]).toISOString().slice(0,10)}" max="${new Date(Date.now()-2*864e5).toISOString().slice(0,10)}" min="1981-09-01"></label>`:CL.res==='m'?`<label class="note">Map month <select id="clmon">${MON.map((m,i)=>`<option value="${i}"${new Date(clMapPeriod()[0]).getUTCMonth()===i?' selected':''}>${m} ${CL.year}</option>`).join('')}</select></label>`:`<span class="note">Map year ${CL.year}</span>`;
+  $('clt2btn').hidden=CL.v!=='t2'||!LIVE_OK();clRegionsUI();clLegend()}
+async function clRefresh(){$('clstatus').textContent='Loading series…';CL.msg='';CL.data=await clGet();const A=clAnnual(CL.data),ys=[...new Set(CL.data.rows.map(r=>r.y))];
+  if(!CL.year||!ys.includes(CL.year))CL.year=ys[ys.length-1];if(!CL.hi.length){const rk=clRanks(CL.data),top=rk.find(o=>o.rank===1);CL.hi=[CL.year-1,top&&top.y!==CL.year?top.y:CL.year-2].filter(y=>ys.includes(y))}
+  CL.years=ys;clSync();clDraw($('clc'));clStats();clRank();$('clstatus').textContent=(CL.msg?CL.msg+' ':'')+'Source: '+CL.data.src;$('clchips').innerHTML=CL.hi.map((y,i)=>`<button class="chip" data-clun="${y}" style="border-color:${CLHI[(i+1)%CLHI.length]}" aria-label="Remove ${y}">${y} ✕</button>`).join('');
+  $('clc').setAttribute('aria-label',`${clTitle()}, ${clSub()}. Selected year ${CL.year}.`);clField(false)}
+function clStats(){const D=CL.data,R=D.rows,last=R[R.length-1],rk=clRanks(D),sel=rk.find(o=>o.y===CL.year),tr=clTrend(clAnnual(D),1979),tr2=clTrend(clAnnual(D),1991);
+  const same=R.filter(r=>D.kind==='monthly'?r.m===last.m:Math.abs(r.doy-last.doy)<1),srt=[...same].sort((a,b)=>b.v-a.v),dr=srt.indexOf(last)+1;
+  $('clstats').innerHTML=`<div><small>Latest (${new Date(last.t).toISOString().slice(0,10)})</small><b>${last.v.toFixed(2)} °C</b><span>${isFinite(last.a)?(last.a>0?'+':'')+last.a.toFixed(2)+' °C vs 1991–2020':''}</span></div>
+   <div><small>Rank of latest ${D.kind==='monthly'?'month':'day'}</small><b>${dr} of ${srt.length}</b><span>warmest = 1, same ${D.kind==='monthly'?'month':'calendar day'} since ${same[0]?.y}</span></div>
+   <div><small>${CL.year}${sel?.ytd?' to date':''}</small><b>${sel?sel.v.toFixed(2)+' °C':'–'}</b><span>${sel?`rank ${sel.rank} of ${sel.of}`+(isFinite(sel.a)?` · ${(sel.a>0?'+':'')+sel.a.toFixed(2)} °C`:''):''}</span></div>
+   <div><small>Trend (annual means)</small><b>${tr?(tr.per>0?'+':'')+tr.per.toFixed(2)+' °C/decade':'–'}</b><span>${tr?`${tr.from}–${tr.to}`:''}${tr2?` · since 1991: ${(tr2.per>0?'+':'')+tr2.per.toFixed(2)}`:''}</span></div>`}
+function clRank(){const rk=clRanks(CL.data).sort((a,b)=>a.rank-b.rank);$('clranktb').innerHTML=rk.map(o=>`<tr${o.y===CL.year?' class="sel"':''}><td>${o.rank}</td><td><button class="lnk" data-cly="${o.y}">${o.y}${o.ytd?' (to date)':''}</button></td><td>${o.v.toFixed(2)}</td><td>${isFinite(o.a)?(o.a>0?'+':'')+o.a.toFixed(2):'–'}</td></tr>`).join('')}
+function clCSV(){const D=CL.data,S=clSeries(D,CL.res),hd=[`# TERAOM Climate export · ${clTitle()}`,`# ${S.unit} values, °C. Anomalies vs 1991–2020.`,`# Source: ${D.src}`,`# Generated ${new Date().toISOString()} · teraom.co.uk${D.sample?' · SAMPLE DATA, not for operational use':''}`];
+  const rows=S.rows.map(o=>[CL.res==='d'?new Date(o.t).toISOString().slice(0,10):CL.res==='m'?`${o.y}-${String(o.m+1).padStart(2,'0')}`:o.y,o.v.toFixed(3),isFinite(o.c)?o.c.toFixed(3):'',isFinite(o.a)?o.a.toFixed(3):'',o.ytd?'year to date':''].join(','));
+  return '\ufeff'+hd.join('\n')+'\nperiod,value_C,clim_1991_2020_C,anomaly_C,note\n'+rows.join('\n')+'\n'}
+async function clPNG(which){const c=document.createElement('canvas');c.width=1600;c.height=900;const g=c.getContext('2d');c.style.width='800px';c.style.height='450px';
+  Object.defineProperty(c,'clientWidth',{value:800});Object.defineProperty(c,'clientHeight',{value:450});which==='map'?clMapDraw(c,true):clDraw(c,true);return new Promise(ok=>c.toBlob(b=>ok(b),'image/png'))}
+async function clSave(k){const base=`TERAOM Climate ${CLV[CL.v].n} ${CL.r==='site'?'site':CLR[CL.r].n} ${CLRES[CL.res]}`.replace(/[^\w .-]/g,'');let blob,name,type;
+  try{if(k==='csv'){type='text/csv';blob=new Blob([clCSV()],{type});name=base+'.csv'}else if(k==='png'||k==='mappng'){type='image/png';blob=await clPNG(k==='mappng'?'map':'chart');name=base+(k==='mappng'?' map':'')+'.png'}
+    else if(k==='mapcsv'){const F=CL.map.field;if(!F)return;type='text/csv';blob=new Blob(['\ufeff# TERAOM Climate map field · '+F.src+'\nlat,lon,value_C,anomaly_C\n'+F.cells.map(c=>[c.lat.toFixed(3),c.lon.toFixed(3),c.v.toFixed(2),isFinite(c.a)?c.a.toFixed(2):''].join(',')).join('\n')],{type});name=base+' map.csv'}
+    $('clfmsg').textContent=await saveFile(name,blob,type);audit('Downloaded climate '+k)}catch(e){$('clfmsg').textContent='That file could not be created.'}}
+function clHash(){return `#climate?v=${CL.v}&r=${CL.r}&res=${CL.res}&y=${CL.year}&mode=${CL.ano?'ano':'abs'}${CL.r==='site'?`&lat=${CL.site.lat.toFixed(3)}&lon=${CL.site.lon.toFixed(3)}`:''}`}
+function clFromHash(){const q=new URLSearchParams(location.hash.split('?')[1]||'');if(CLV[q.get('v')])CL.v=q.get('v');if(CLR[q.get('r')])CL.r=q.get('r');if(CLRES[q.get('res')])CL.res=q.get('res');if(+q.get('y'))CL.year=+q.get('y');CL.ano=q.get('mode')==='ano';
+  const la=+q.get('lat'),lo=+q.get('lon');if(q.get('lat')&&isFinite(la)&&isFinite(lo)&&Math.abs(la)<=90&&Math.abs(lo)<=180)CL.site={n:'Shared site',lat:la,lon:lo}}
+function clZoomTo(lat,lon,z){const M=CL.map;M.cx=lon;M.cy=lat;M.rot=[lon,Math.max(-60,Math.min(60,lat))];M.z=z;clMapDraw($('clmap'));clFieldSoon()}
+function clSetSite(lat,lon,n){CL.site={n:n||`${lat.toFixed(2)}°, ${lon.toFixed(2)}°`,lat,lon};CL.r='site';if(PJ.G){PJ.sel=pjRegionAt(lon,lat)||PJ.sel;pjPanel()}CL.hi=[];clZoomTo(lat,lon,Math.max(CL.map.z,6));clRefresh()}
+let clInit=false;function climatePane(){if(clInit){clDraw($('clc'));clMapDraw($('clmap'));return}clInit=true;
+  $('clsite').innerHTML='<option value="">Choose a saved site or asset…</option>'+rpLocs().map((l,i)=>`<option value="${i}">${esc(l[0])}</option>`).join('');
+  $('climate').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+    if(d.clv){CL.v=d.clv;CL.hi=[];CL.map.field=null;clRefresh()}else if(d.clres){CL.res=d.clres;CL.map.date=CL.map.mon=null;clSync();clDraw($('clc'));clField(false)}
+    else if(d.clr){if(d.clr==='site'){CL.r='site';CL.hi=[];clZoomTo(CL.site.lat,CL.site.lon,6);clRefresh()}else{CL.r=d.clr;CL.hi=[];const b=CLR[d.clr].box;clZoomTo(d.clr==='glob'?10:(b[0]+b[1])/2,d.clr==='glob'?0:(((b[2]+b[3])/2+540)%360)-180,d.clr==='glob'?1:2.2);clRefresh()}}
+    else if(d.cly){CL.year=+d.cly;CL.map.date=CL.map.mon=null;clRefresh()}else if(d.clun){CL.hi=CL.hi.filter(y=>y!==+d.clun);clRefresh()}
+    else if(d.cls)clSave(d.cls);else if(d.clz){const M=CL.map;M.z=Math.max(1,Math.min(40,M.z*(d.clz==='+'?1.6:1/1.6)));clMapDraw($('clmap'));clFieldSoon()}});
+  $('clabs').onclick=()=>{CL.ano=false;clSync();clDraw($('clc'));clMapDraw($('clmap'))};$('clano').onclick=()=>{CL.ano=true;clSync();clDraw($('clc'));clMapDraw($('clmap'))};
+  const step=d=>{const ys=CL.years||[],i=ys.indexOf(CL.year);CL.year=d==='first'?ys[0]:d==='last'?ys[ys.length-1]:ys[Math.max(0,Math.min(ys.length-1,i+d))];CL.map.date=CL.map.mon=null;clRefresh()};
+  $('clfirst').onclick=()=>step('first');$('clprev').onclick=()=>step(-1);$('clnext').onclick=()=>step(1);$('cllast').onclick=()=>step('last');
+  for(const k of ['mean','all','trend'])$('clo'+k).onchange=e=>{CL.opt[k]=e.target.checked;clDraw($('clc'))};
+  $('cladd').onclick=()=>{const y=+$('claddy').value;if(CL.years?.includes(y)&&!CL.hi.includes(y)&&y!==CL.year){CL.hi.push(y);clRefresh()}else $('clstatus').textContent='Enter a year in the data range that is not already shown.'};
+  $('clsite').onchange=e=>{const l=rpLocs()[+e.target.value];if(l)clSetSite(+l[1],+l[2],l[0])};
+  $('clgo').onclick=()=>{const la=+$('cllat').value,lo=+$('cllon').value;if(!isFinite(la)||!isFinite(lo)||Math.abs(la)>90||Math.abs(lo)>180||$('cllat').value===''){$('clstatus').textContent='Enter a valid latitude and longitude.';return}clSetSite(la,lo)};
+  $('clme').onclick=()=>{if(!navigator.geolocation){$('clstatus').textContent='Location is not available on this device.';return}$('clstatus').textContent='Asking for your location… it is used once and not stored.';
+    navigator.geolocation.getCurrentPosition(p=>clSetSite(+p.coords.latitude.toFixed(3),+p.coords.longitude.toFixed(3),'My location'),()=>$('clstatus').textContent='Location was not shared.',{maximumAge:6e5,timeout:1e4})};
+  $('clmapm').onclick=()=>{CL.map.mode='map';clSync();clMapDraw($('clmap'));clFieldSoon()};$('clglobe').onclick=()=>{CL.map.mode='globe';CL.map.z=Math.min(CL.map.z,3);clSync();clMapDraw($('clmap'));clFieldSoon()};
+  $('clpick').onclick=()=>{CL.map.pick=!CL.map.pick;clSync();$('clfmsg').textContent=CL.map.pick?'Tap the map to set your site.':''};$('clreset').onclick=()=>clZoomTo(10,0,1);$('clzsite').onclick=()=>clZoomTo(CL.site.lat,CL.site.lon,8);
+  $('clt2btn').onclick=()=>clField(true);$('clshare').onclick=async()=>{const u=location.href.split('#')[0]+clHash();try{await navigator.clipboard.writeText(u);$('clfmsg').textContent='Link copied.'}catch(e){$('clfmsg').textContent=u}};
+  $('climate').addEventListener('change',e=>{if(e.target.id==='cldate'){CL.map.date=e.target.value;clField(false)}if(e.target.id==='clmon'){CL.map.mon=+e.target.value;clField(false)}});
+  for(const [b,el] of [['clfs1','clcard'],['clfs2','clmapcard']])$(b).onclick=()=>{const n=$(el);document.fullscreenElement?document.exitFullscreen():n.requestFullscreen?.().then(()=>setTimeout(()=>{clDraw($('clc'));clMapDraw($('clmap'))},120))};
+  /* chart hover */const cv=$('clc'),tip=$('cltip');cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=null,bd=900;for(const h of cv._hit||[]){const d=(h.x-x)**2+(h.y-y)**2;if(d<bd){bd=d;best=h}}
+    if(!best){tip.hidden=true;return}const o=best.o;tip.hidden=false;tip.style.left=Math.min(r.width-150,best.x+10)+'px';tip.style.top=Math.max(0,best.y-46)+'px';
+    tip.innerHTML=`<b>${CL.res==='y'?o.y:CL.res==='m'?MON[o.m]+' '+o.y:new Date(o.t).toISOString().slice(0,10)}</b><br>${o.v.toFixed(2)} °C${isFinite(o.a)?` · ${(o.a>0?'+':'')+o.a.toFixed(2)} °C anomaly`:''}`});cv.addEventListener('pointerleave',()=>tip.hidden=true);
+  /* map interaction: drag pan/rotate, wheel and pinch zoom, tap to read or pick */const mv=$('clmap'),P=new Map();let moved=0,pd=0;
+  mv.addEventListener('pointerdown',e=>{mv.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);moved=0;if(P.size===2){const [a,b]=[...P.values()];pd=Math.hypot(a[0]-b[0],a[1]-b[1])}});
+  mv.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;const p=P.get(e.pointerId),dx=e.clientX-p[0],dy=e.clientY-p[1];P.set(e.pointerId,[e.clientX,e.clientY]);const M=CL.map,W=mv.clientWidth,H=mv.clientHeight;
+    if(P.size===2){const [a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd){M.z=Math.max(1,Math.min(40,M.z*d/pd))}pd=d;moved+=5}
+    else{moved+=Math.abs(dx)+Math.abs(dy);if(M.mode==='globe'){const R=Math.min(W,H)/2*.92*M.z;M.rot[0]-=dx/R*57.3;M.rot[1]=Math.max(-85,Math.min(85,M.rot[1]+dy/R*57.3))}else{const k=W/360*M.z;M.cx-=dx/k;M.cy=Math.max(-85,Math.min(85,M.cy+dy/k))}}
+    clMapDraw(mv)});
+  const up=e=>{P.delete(e.pointerId);if(P.size<2)pd=0;if(moved>6){clFieldSoon();return}if(e.type!=='pointerup')return;const r=mv.getBoundingClientRect(),ll=clUnproj(e.clientX-r.left,e.clientY-r.top,mv.clientWidth,mv.clientHeight);if(!ll)return;
+    if(CL.map.pick){CL.map.pick=false;clSetSite(+ll[1].toFixed(3),+ll[0].toFixed(3));return}
+    if(PJ.on){const a=pjRegionAt(ll[0],ll[1]);if(a){PJ.sel=a;pjPanel();clMapDraw(mv);$('clfmsg').textContent=PJ.G.find(g=>g.a===a).n+' selected. See the table below the map.'}return}const F=CL.map.field;let best=null,bd=1e9;for(const c of F?.cells||[]){const d=(c.lat-ll[1])**2+(((c.lon-ll[0]+540)%360)-180)**2;if(d<bd){bd=d;best=c}}
+    $('clfmsg').innerHTML=`${ll[1].toFixed(2)}°, ${ll[0].toFixed(2)}°${best&&bd<(F.d*1.5)**2?` · ${best.v.toFixed(1)} °C${isFinite(best.a)?`, anomaly ${(best.a>0?'+':'')+best.a.toFixed(2)} °C`:''}`:''} · <button class="lnk" id="clhere">Show this site's chart</button>`;$('clhere').onclick=()=>clSetSite(+ll[1].toFixed(3),+ll[0].toFixed(3))};
+  mv.addEventListener('pointerup',up);mv.addEventListener('pointercancel',up);
+  mv.addEventListener('wheel',e=>{e.preventDefault();const M=CL.map;M.z=Math.max(1,Math.min(40,M.z*(e.deltaY<0?1.25:.8)));clMapDraw(mv);clFieldSoon()},{passive:false});
+  pjInit();addEventListener('resize',()=>{if(!$('pClim').hidden){clDraw($('clc'));clMapDraw($('clmap'));if(PJ.on&&PJ.sel)pjChart($('pjc'),PJ.sel)}});
+  (COAST110?Promise.resolve():fetch('data/coast110m.json').then(r=>r.json()).then(c=>{COAST110=c}).catch(()=>{})).then(()=>clRefresh())}
+if(/^#climate/.test(location.hash))setTimeout(()=>{clFromHash();showTab('pClim')},600);
+
+/* ---------- Projections layer: IPCC AR6 WGI Atlas regions × CMIP6 (pathways and global warming levels) ---------- */
+const PJ={on:false,path:'gwl2',per:'long',bl:'pi',stat:1,sfc:'landsea',D:null,G:null,sel:null};
+const PJPATH=[['gwl1.5','+1.5 °C global warming'],['gwl2','+2 °C global warming'],['gwl3','+3 °C global warming'],['gwl4','+4 °C global warming'],
+  ['ssp119','SSP1-1.9 pathway'],['ssp126','SSP1-2.6 pathway'],['ssp245','SSP2-4.5 pathway'],['ssp370','SSP3-7.0 pathway'],['ssp585','SSP5-8.5 pathway']];
+const PJPER={near:'Near term 2021–2040',mid:'Medium term 2041–2060',long:'Long term 2081–2100'},PJBL={pi:'1850–1900 (pre-industrial)',rp:'1995–2014 (recent past)'};
+/* IPCC AR6 WGI SPM Table SPM.1: assessed global surface temperature change vs 1850–1900, best estimate (very likely range) */
+const SPM1={ssp119:{near:[1.5,1.2,1.7],mid:[1.6,1.2,2.0],long:[1.4,1.0,1.8]},ssp126:{near:[1.5,1.2,1.8],mid:[1.7,1.3,2.2],long:[1.8,1.3,2.4]},ssp245:{near:[1.5,1.2,1.8],mid:[2.0,1.6,2.5],long:[2.7,2.1,3.5]},
+  ssp370:{near:[1.5,1.2,1.8],mid:[2.1,1.7,2.6],long:[3.6,2.8,4.6]},ssp585:{near:[1.6,1.3,1.9],mid:[2.4,1.9,3.0],long:[4.4,3.3,5.7]}};
+const PJSC={ssp126:'#1d6fb8',ssp245:'#f2b134',ssp370:'#e0435c',ssp585:'#8b1c2c'};
+async function pjLoad(){if(PJ.D)return;$('pjmsg').textContent='Loading IPCC AR6 regional projections…';[PJ.D,PJ.G]=await Promise.all(['data/ar6_tas.json','data/ar6_regions.json'].map(u=>fetch(u).then(r=>r.json())));
+  for(const g of PJ.G){let a=0,x=0,y=0;for(const r of g.r)for(let i=0;i<r.length-1;i++){const [x0,y0]=r[i],[x1,y1]=r[i+1],c=x0*y1-x1*y0;a+=c;x+=(x0+x1)*c;y+=(y0+y1)*c}g.cx=a?x/(3*a):g.r[0][0][0];g.cy=a?y/(3*a):g.r[0][0][1]}$('pjmsg').textContent=''}
+function pjIn(lon,lat,g){let ins=false;for(const r of g.r)for(let i=0,j=r.length-1;i<r.length;j=i++){const [xi,yi]=r[i],[xj,yj]=r[j];if((yi>lat)!==(yj>lat)&&lon<(xj-xi)*(lat-yi)/(yj-yi)+xi)ins=!ins}return ins}
+function pjRegionAt(lon,lat){if(!PJ.G)return null;const m=PJ.G.filter(g=>pjIn(lon,lat,g));return(m.find(g=>g.t!=='Ocean')||m[0]||null)?.a||null}
+function pjKey(){return PJ.path.startsWith('gwl')?PJ.path:`${PJ.path}_${PJ.per}`}
+function pjVal(a){if(!PJ.D)return null;if(PJ.path==='ssp119')return null;const R=PJ.D.regions[a];if(!R)return null;const V=(PJ.sfc==='sea'&&R.sea?.[PJ.bl]?.[pjKey()]?R.sea:R.landsea);return V?.[PJ.bl]?.[pjKey()]||null}
+function pjColor(v){if(v==null||!isFinite(v))return null;const f=Math.max(0,Math.min(1,v/8)),st=[[0,[255,247,214]],[.15,[254,217,118]],[.3,[253,141,60]],[.5,[227,26,28]],[.75,[128,0,38]],[1,[60,0,40]]];
+  for(let i=1;i<st.length;i++)if(f<=st[i][0]){const [a,ca]=st[i-1],[b,cb]=st[i],u=(f-a)/(b-a);return`rgb(${ca.map((c,j)=>Math.round(c+(cb[j]-c)*u)).join(',')})`}return'rgb(60,0,40)'}
+function pjDraw(g,W,H,light){if(!PJ.on||!PJ.G)return;for(const R of PJ.G){const v=pjVal(R.a),col=v?pjColor(v[PJ.stat]):null;g.fillStyle=col||(light?'#e3e8ea':'rgba(120,140,150,.25)');g.strokeStyle=R.a===PJ.sel?'#ff2f92':(light?'#fff':'rgba(11,26,33,.9)');g.lineWidth=R.a===PJ.sel?2.5:.8;
+    g.beginPath();for(const r of R.r){let pen=false,px=null;for(const [lo,la] of r){const p=clProj(lo,la,W,H);if(!p||(px!==null&&Math.abs(p[0]-px)>W/3)){pen=false;px=p?p[0]:null;if(!p)continue}pen?g.lineTo(...p):g.moveTo(...p);pen=true;px=p[0]}g.closePath()}g.fill('evenodd');g.stroke()}
+  if(CL.map.z>=1.4||CL.map.mode==='globe'){g.font='700 10px Overpass,sans-serif';g.textAlign='center';for(const R of PJ.G){const p=clProj(R.cx,R.cy,W,H);if(!p)continue;const v=pjVal(R.a);g.fillStyle=v&&v[PJ.stat]>4.5?'#fff':'#14232b';g.fillText(R.a,p[0],p[1]);if(v&&CL.map.z>=2.2)g.fillText((v[PJ.stat]>0?'+':'')+v[PJ.stat].toFixed(1),p[0],p[1]+11)}}}
+function pjLegend(){const L=[0,1,2,3,4,6,8];return`<span class="note">Projected change in near-surface air temperature (°C) vs ${PJBL[PJ.bl]} · ${['P10 (low end)','Median','P90 (high end)'][PJ.stat]} of CMIP6 models</span><div class="clbar" style="background:linear-gradient(90deg,${L.map(pjColor).join(',')})"></div><div class="clticks">${L.map(t=>`<span>${t}</span>`).join('')}</div>
+  <p class="note" style="margin:4px 0 0">${PJ.path==='ssp119'?'SSP1-1.9 is not in the open AR6 Atlas regional dataset, so regions are grey. Global values below are from IPCC AR6 WGI Table SPM.1. Gridded SSP1-1.9 is in the C3S Atlas on the Climate Data Store.':'Source: IPCC AR6 WGI Atlas, regionally aggregated CMIP6 (IPCC-WG1/Atlas, CC BY 4.0), as also used by the C3S Atlas. Tap a region for its full table.'}</p>`}
+function pjPanel(){const el=$('pjpanel');if(!PJ.on){el.hidden=true;return}el.hidden=false;const a=PJ.sel||'world',G=PJ.G?.find(g=>g.a===a),R=PJ.D?.regions[a];if(!R){el.innerHTML='';return}
+  const nm=a==='world'?'World (CMIP6 global mean)':`${G?.n||a} (${a}${G?' · '+G.t:''})`,f=v=>v?`<b>${v[1]>0?'+':''}${v[1].toFixed(1)}</b> <small>(${v[0].toFixed(1)} to ${v[2].toFixed(1)}; ${v[3]} runs)</small>`:'–';
+  const V=(PJ.sfc==='sea'&&R.sea?.[PJ.bl]?.gwl2?R.sea:R.landsea)[PJ.bl];
+  const rows=['ssp126','ssp245','ssp370','ssp585'].map(s=>`<tr><th>${PJPATH.find(p=>p[0]===s)[1].replace(' pathway','')}</th>${['near','mid','long'].map(p=>`<td>${f(V[`${s}_${p}`])}</td>`).join('')}</tr>`).join('');
+  const glob=['ssp119','ssp126','ssp245','ssp370','ssp585'].map(s=>`<tr><th>${s.toUpperCase().replace('SSP','SSP').replace(/(\d)(\d)(\d)$/,'$1-$2.$3')}</th>${['near','mid','long'].map(p=>{const x=SPM1[s][p];return`<td><b>+${x[0]}</b> <small>(${x[1]}–${x[2]})</small></td>`}).join('')}</tr>`).join('');
+  el.innerHTML=`<h3>${esc(nm)}</h3><p class="note">Change in annual mean near-surface air temperature (°C) vs ${PJBL[PJ.bl]}: median (P10 to P90; number of CMIP6 model runs). ${PJ.sfc==='sea'?'Air temperature over the sea part of the region.':'Land and sea.'}</p>
+   <div class="row" style="gap:6px;flex-wrap:wrap">${['1.5','2','3','4'].map(l=>`<div class="pjgwl"><small>+${l} °C world</small>${f(V['gwl'+l])}</div>`).join('')}</div>
+   <div style="overflow-x:auto"><table class="cltab pjt"><thead><tr><th>Pathway</th><th>2021–2040</th><th>2041–2060</th><th>2081–2100</th></tr></thead><tbody>${rows}</tbody></table></div>
+   <canvas id="pjc" class="clchart" style="height:240px" role="img" aria-label="Projected temperature change for ${esc(nm)} under four pathways, 1950 to 2100"></canvas>
+   <details><summary class="note"><b>Global assessed values, IPCC AR6 WGI Table SPM.1</b> (vs 1850–1900, very likely range)</summary><table class="cltab pjt"><thead><tr><th>Scenario</th><th>2021–2040</th><th>2041–2060</th><th>2081–2100</th></tr></thead><tbody>${glob}</tbody></table>
+   <p class="note">These assessed global values combine models with observational constraints, so they are lower at the high end than the raw CMIP6 ensemble shown on the map.</p></details>`;
+  setTimeout(()=>pjChart($('pjc'),a),20)}
+function pjChart(cv,a){const R=PJ.D?.regions[a];if(!cv||!R)return;const dpr=devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);
+  g.fillStyle='#13262f';g.fillRect(0,0,W,H);const S=(PJ.sfc==='sea'&&R.sea?.series?.ssp245?.[1]?.some(v=>v!=null)?R.sea:R.landsea).series,L=40,T=18,B=24,pw=W-L-10,ph=H-T-B,X=y=>L+(y-1950)/150*pw;
+  let lo=0,hi=1;for(const s in S)for(const arr of [S[s][0],S[s][2]])for(const v of arr)if(v!=null){lo=Math.min(lo,v/100);hi=Math.max(hi,v/100)}const Y=v=>T+(hi-v)/(hi-lo)*ph;
+  g.strokeStyle='#244250';g.fillStyle='#9db4bd';g.font='11px Overpass,sans-serif';g.textAlign='right';const st=clNice((hi-lo)/5);for(let v=Math.ceil(lo/st)*st;v<=hi;v+=st){g.beginPath();g.moveTo(L,Y(v));g.lineTo(L+pw,Y(v));g.stroke();g.fillText(v.toFixed(st<1?1:0),L-5,Y(v)+4)}
+  g.textAlign='center';for(let y=1950;y<=2100;y+=25)g.fillText(y,X(y),H-6);
+  for(const [s,col] of Object.entries(PJSC)){const [p10,p50,p90]=S[s];g.fillStyle=col+'33';g.beginPath();let st0=true;for(let i=65;i<151;i++){if(p90[i]==null)continue;st0?g.moveTo(X(1950+i),Y(p90[i]/100)):g.lineTo(X(1950+i),Y(p90[i]/100));st0=false}for(let i=150;i>=65;i--)if(p10[i]!=null)g.lineTo(X(1950+i),Y(p10[i]/100));g.fill();
+    g.strokeStyle=col;g.lineWidth=2;g.beginPath();st0=true;for(let i=64;i<151;i++){if(p50[i]==null)continue;st0?g.moveTo(X(1950+i),Y(p50[i]/100)):g.lineTo(X(1950+i),Y(p50[i]/100));st0=false}g.stroke()}
+  const h=S.ssp245[1];g.strokeStyle='#e8f1f4';g.lineWidth=2;g.beginPath();for(let i=0;i<65;i++)if(h[i]!=null)i?g.lineTo(X(1950+i),Y(h[i]/100)):g.moveTo(X(1950+i),Y(h[i]/100));g.stroke();
+  g.textAlign='left';g.font='700 11px Overpass,sans-serif';let lx=L+4;for(const [s,col] of [['hist','#e8f1f4'],...Object.entries(PJSC)]){const t=s==='hist'?'Historical':s.toUpperCase().replace(/(\d)(\d)(\d)$/,'$1-$2.$3');g.fillStyle=col;g.fillText('━ '+t,lx,T+2);lx+=g.measureText('━ '+t).width+10}
+  g.fillStyle='#9db4bd';g.font='10px Overpass,sans-serif';g.fillText('Change vs 1995–2014 (°C), median and P10–P90 of CMIP6 runs',L+4,T+16)}
+function pjCSV(){const rows=PJ.G.map(g=>{const v=pjVal(g.a);return[g.a,'"'+g.n+'"',g.t,v?v[0]:'',v?v[1]:'',v?v[2]:'',v?v[3]:''].join(',')});
+  return`\ufeff# TERAOM Climate projections · ${PJPATH.find(p=>p[0]===PJ.path)[1]}${PJ.path.startsWith('gwl')?'':' · '+PJPER[PJ.per]} · change vs ${PJBL[PJ.bl]} · ${PJ.sfc==='sea'?'air temperature over sea':'land and sea'}\n# Source: ${PJ.D.meta.source}\n# Cite: Iturbide et al. (2022) and IPCC AR6 WGI Atlas; global SPM.1 values: IPCC (2021) SPM\nregion,name,type,p10_C,median_C,p90_C,model_runs\n${rows.join('\n')}\n`}
+function pjUI(){const el=$('pjctl');el.hidden=!PJ.on;$('pjstrat').hidden=!PJ.on;$('pjon').setAttribute('aria-pressed',PJ.on);$('pjoff').setAttribute('aria-pressed',!PJ.on);$('clmapper').hidden=PJ.on;
+  $('pjper').disabled=PJ.path.startsWith('gwl');$('pjpath').value=PJ.path;$('pjper').value=PJ.per;$('pjbl').value=PJ.bl;$('pjstat').value=PJ.stat;$('pjsfc').value=PJ.sfc;
+  $('cllegend').innerHTML=PJ.on?pjLegend():$('cllegend').innerHTML;if(!PJ.on)clLegend();pjPanel();clMapDraw($('clmap'))}
+async function pjToggle(on){PJ.on=on;if(on){try{await pjLoad()}catch(e){$('pjmsg').textContent='Projection data could not be loaded.';PJ.on=false}
+  if(PJ.on&&!PJ.sel)PJ.sel=CL.r==='site'?(pjRegionAt(CL.site.lon,CL.site.lat)||'world'):CL.r==='glob'?'world':'EPO'}pjUI()}
+function pjInit(){$('pjon').onclick=()=>pjToggle(true);$('pjoff').onclick=()=>pjToggle(false);
+  for(const [id,k,num] of [['pjpath','path'],['pjper','per'],['pjbl','bl'],['pjstat','stat',1],['pjsfc','sfc']])$(id).onchange=e=>{PJ[k]=num?+e.target.value:e.target.value;pjUI()};
+  $('pjcsv').onclick=async()=>{if(!PJ.D)return;$('clfmsg').textContent=await saveFile('TERAOM Climate projections '+pjKey()+' '+PJ.bl+'.csv',new Blob([pjCSV()],{type:'text/csv'}),'text/csv');audit('Downloaded climate projections '+pjKey())}}
 
 /* ================= Reports: Historic / Present / Forecast, plot, trend, print and download ================= */
 const RPP={hs:{n:'Significant wave height',s:'Hs',u:'m',api:'marine',v:'wave_height',lim:()=>lim().hs,d:1},tp:{n:'Peak / mean wave period',s:'Tp',u:'s',api:'marine',v:'wave_period',lim:()=>lim().tp,d:1},
@@ -2405,7 +3307,7 @@ $('t').oninput=e=>setT(+e.target.value);
 let timer=null;$('play').onclick=()=>{if(timer){clearInterval(timer);timer=null;$('play').textContent='▶';$('play').setAttribute('aria-label','Play forecast');return}
   $('play').textContent='❚❚';$('play').setAttribute('aria-label','Pause forecast');timer=setInterval(()=>setT((T+1)%NT),RM?1200:450)};
 function showTab(id){for(const b of $('tabs').children){const on=b.dataset.p===id;b.setAttribute('aria-selected',on)}for(const p of document.querySelectorAll('.pane'))p.hidden=p.id!==id;
-  if(id==='pSeason')enso();if(id==='pAssets')assetsPane();if(id==='pMission')mission();if(id==='pVes')vesselsPane();if(id==='pJourney')journey();if(id==='pEm')emergency();if(id==='pTrip'){apUI();$('tcust').hidden=TRIP.tpl!=='custom';if(!editX)expForm(null);tripUI()}if(id==='pPriv')plog();if(id==='pAlerts'){alerts();hzUI()}if(id==='pRep'){rpLocUI();if(RPD)setTimeout(()=>rpDraw($('rpc'),RPD),30)}if(id==='pRoute')planRoute();if(id==='pSite')site()}
+  if(id==='pSeason')enso();if(id==='pAssets')assetsPane();if(id==='pMission')mission();if(id==='pVes')vesselsPane();if(id==='pJourney')journey();if(id==='pEm')emergency();if(id==='pTrip'){apUI();$('tcust').hidden=TRIP.tpl!=='custom';if(!editX)expForm(null);tripUI()}if(id==='pPriv')plog();if(id==='pAlerts'){alerts();hzUI()}if(id==='pRep'){rpLocUI();if(RPD)setTimeout(()=>rpDraw($('rpc'),RPD),30)}if(id==='pRoute')planRoute();if(id==='pSite')site();if(id==='pClim')climatePane();if(id==='pEws')ewPane();if(id==='pSc')scPane();if(id==='pFiles')sfPane()}
 $('tabs').onclick=e=>{const b=e.target.closest('[data-p]');if(b)showTab(b.dataset.p)};
 
 async function load(){

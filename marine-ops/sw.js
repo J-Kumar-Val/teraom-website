@@ -1,7 +1,7 @@
-/* TERAOM Marine Ops service worker — release TMO-REL-2026-005 (1.2.1)
+/* TERAOM Marine Ops service worker — release TMO-REL-2026-009 (1.6.0)
    App shell works offline. Forecasts, hazards and other live data always come from the network, never stale cache. */
-const CACHE = 'tmo-1.2.1';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './data/coast110m.json', './data/coast50m.json', './data/islands10m.json',
+const CACHE = 'tmo-1.6.0';
+const SHELL = ['./', './index.html', './manifest.webmanifest', './data/coast110m.json', './data/coast50m.json', './data/islands10m.json', './data/ar6_tas.json', './data/ar6_regions.json',
   './icons/icon-192.png', './icons/icon-512.png',
   './vendor/fonts/overpass-latin-400-normal.woff2', './vendor/fonts/overpass-latin-600-normal.woff2', './vendor/fonts/overpass-latin-800-normal.woff2',
   './vendor/jspdf-4.2.1/jspdf.umd.min.js', './vendor/fflate-0.8.4/fflate.js'];
