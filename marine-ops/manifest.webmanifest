@@ -7,8 +7,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#0b1a21",
-  "theme_color": "#0b1a21",
+  "background_color": "#07152b",
+  "theme_color": "#07152b",
   "lang": "en-GB",
   "categories": ["weather", "navigation", "business", "productivity"],
   "icons": [
